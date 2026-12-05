@@ -8,7 +8,22 @@ O profissional preenche o formulário, e o app monta o texto corrido (Subjetivo,
 ## Tecnologia
 
 - Angular 19 (componentes standalone, signals, OnPush) e PWA (funciona offline depois do primeiro acesso)
-- `src/app/core/soapp-core.ts`: núcleo clínico (esquema do formulário, cálculos, texto corrido, leitura de exames e gerador de PDF). É uma porta fiel do HTML original ([referencia/](referencia/)); as correções desta versão estão marcadas com `SOAPP v1:`.
+- `src/app/core/nucleo/`: núcleo clínico (porta fiel do HTML original, em [referencia/](referencia/)), dividido em módulos:
+
+  | Módulo | Conteúdo |
+  |---|---|
+  | `esquema-construtores`, `esquema-regras`, `esquema-opcoes`, `esquema-secoes`, `esquema-normaliza` | Perguntas do formulário, regras de visibilidade e opções |
+  | `nutricao`, `gestante-subjetivo`, `gestante-1tri` | Perfis específicos (Nutrição na APS e gestante) |
+  | `sinalizacoes` | Sinalizações de continuidade e metas pactuadas |
+  | `util` | Números, datas e capitalização |
+  | `calculos` | IMC, riscos, alertas e risco cardiovascular |
+  | `avaliacao-plano`, `texto-corrido` | Textos de Avaliação/Plano e de Subjetivo/Objetivo |
+  | `seguimento` | Registro de respostas e leitura da consulta anterior |
+  | `exames-leitura`, `exames-sigtap` | Leitura de laudos em PDF e tabela SIGTAP |
+  | `pdf` | Gerador do documento PDF |
+
+  `src/app/core/soapp-core.ts` reexporta tudo, em ordem de carregamento. As correções desta versão estão marcadas com `SOAPP v1:`.
+- `src/app/core/tipos.ts`: tipos do esquema do formulário (seção, item, parte e opção).
 - `src/app/core/estado.ts`: separa o que foi digitado do "estado efetivo". Itens ocultos ficam fora do texto e do PDF, mas o que foi digitado não se perde.
 - `src/app/core/visao.ts`: decide quais seções e itens aparecem, em que ordem e com qual numeração.
 - pdf.js e as fontes são servidos pelo próprio site, sem CDN.
@@ -18,9 +33,14 @@ O profissional preenche o formulário, e o app monta o texto corrido (Subjetivo,
 ```bash
 npm install
 npm start        # desenvolvimento em http://localhost:4200
-npm test         # testes do núcleo clínico
+npm test         # testes do núcleo clínico (inclui 400 consultas de referência)
 npm run build    # gera dist/soapp/browser
 ```
+
+## Testes
+
+- `tests/nucleo.test.ts`: casos clínicos específicos (cortes de PA e IMC, pé diabético, PDF, seguimento).
+- `tests/golden.test.ts`: 400 consultas sorteadas a partir do esquema ([tests/cenarios.ts](tests/cenarios.ts)) passam pelo núcleo. Os cálculos, textos, itens exibidos e o PDF têm que bater com [tests/referencia-golden.json](tests/referencia-golden.json). Uma reorganização de código não pode mudar nada. Se uma mudança de resultado for **intencional** (por exemplo, um corte clínico novo), confira o que mudou e regrave com `GRAVAR_REFERENCIA=1 npm test`.
 
 ## Publicação (Netlify)
 
@@ -40,6 +60,6 @@ Com o repositório conectado ao Netlify, cada push na `main` publica uma nova ve
 
 ## Pendências conhecidas
 
-- O núcleo clínico ainda é um arquivo único sem tipos; o próximo passo é dividi-lo em módulos tipados com testes.
+- Os módulos do núcleo ainda não têm tipos internos (`// @ts-nocheck`); os tipos cobrem por enquanto o esquema do formulário. O próximo passo é tipar módulo a módulo, começando pelos pequenos (`util`, `esquema-regras`).
 - A TFG ainda é escolhida pela etnia (equação antiga); vale adotar o CKD-EPI 2021, que não usa raça.
 - Há cortes de HDL, colesterol e LDL inconsistentes entre o alerta e o texto, e o risco cardiovascular procura opções de AVC/IAM que não existem no formulário.

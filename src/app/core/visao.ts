@@ -4,11 +4,11 @@
 import * as Nucleo from './soapp-core';
 // o núcleo clínico não é tipado (porta fiel do original); tratado como any
 const C: any = Nucleo;
-import { Dados } from './estado';
+import { Dados, Item, Parte, Secao } from './tipos';
 
 export interface ItemVista {
   key: string;
-  it: any;
+  it: Item;
   n: string;
   label: string;
   off: boolean;
@@ -19,7 +19,7 @@ export interface ItemVista {
 }
 export interface SecaoVista {
   key: string;
-  sec: any;
+  sec: Secao;
   id: string;
   title: string;
   header: { title: string; note?: string; secId: string; group: string } | null;
@@ -30,18 +30,18 @@ export interface SecaoVista {
 const SUBJ_NUM = ['saude', 'acomp', 'neuro', 'estilo', 'comorb'];
 const G_SEG = ['Subjetivo', 'Objetivo', 'Plano'];
 const BASE_GROUPS = ['Tipo', 'Cadastro', 'Antecedentes', 'Seguimento'];
-const pid = (it: any) => (it.parts.find((p: any) => p.id) || {}).id;
+const pid = (it: Item) => it.parts.find((p) => p.id)?.id;
 
-export function isWide(item: any, sec: any): boolean {
+export function isWide(item: Item, sec: Secao): boolean {
   if (sec.labs) return false;
   let count = 0, sub = false, multi = false, other = 0;
-  item.parts.forEach((p: any) => {
+  item.parts.forEach((p: Parte) => {
     if (p.t === 'single' || p.t === 'multi') {
       count += p.opts.length;
       if (p.t === 'multi') multi = true;
-      p.opts.forEach((o: any) => { if (typeof o !== 'string') sub = true; });
+      p.opts.forEach((o) => { if (typeof o !== 'string') sub = true; });
     } else if (p.t !== 'note') other++;
-    if (p.long || p.w === 'xl' || p.inline) multi = true;
+    if (('long' in p && p.long) || ('w' in p && p.w === 'xl') || ('inline' in p && p.inline)) multi = true;
   });
   return multi || sub || count > 3 || other > 1 || (count > 0 && other > 0) || item.parts.length > 2;
 }
@@ -75,7 +75,7 @@ export function seguimento(d: Dados): Seguimento {
 
 export function montarVisao(raw: Dados, d: Dados, c: any, sg: Seguimento): SecaoVista[] {
   const t1 = C.tri1(d);
-  const secs: any[] = t1 ? C.secoesDoc(d) : C.SECTIONS;
+  const secs: Secao[] = t1 ? C.secoesDoc(d) : C.SECTIONS;
   const recM = (sg.pv && sg.pv.rec) || {};
   const prevDet: Record<string, string> = {};
   (sg.pv ? sg.pv.sigs : []).forEach((x: any) => { prevDet[x.label] = x.det; });
@@ -95,7 +95,7 @@ export function montarVisao(raw: Dados, d: Dados, c: any, sg: Seguimento): Secao
   // cabeçalho de grupo: o groupTitle mais próximo (inclusive) dentro da mesma sequência de grupo
   let hdr: SecaoVista['header'] = null;
   const out: SecaoVista[] = [];
-  secs.forEach((sec: any, si: number) => {
+  secs.forEach((sec, si) => {
     if (sec.groupTitle) hdr = { title: sec.groupTitle, note: sec.groupNote, secId: sec.id, group: sec.group };
     else if (hdr && hdr.group !== sec.group) hdr = null;
     const curHdr = hdr;
@@ -107,13 +107,13 @@ export function montarVisao(raw: Dados, d: Dados, c: any, sg: Seguimento): Secao
     if (!esfVisivel(d, sec.id, sec.group, t1)) return;
     if ((sec.id === 'gestsub' || sec.id === 'obst1t') && !t1) return;
 
-    let items: any[] = sec.items;
+    let items: Item[] = sec.items;
     if (sec.id === 'medidas' && t1) items = C.ordMedidas(d, items);
-    if (sec.onlyFilled && !raw.labsAll) items = items.filter((it: any) => C.itemIds(it).some((id: string) => raw[id]));
+    if (sec.onlyFilled && !raw.labsAll) items = items.filter((it) => C.itemIds(it).some((id: string) => raw[id]));
 
     const vis: ItemVista[] = [];
     let mN = 0;
-    items.forEach((it: any, ii: number) => {
+    items.forEach((it, ii) => {
       if (it.hideIf && it.hideIf(d)) return;
       const pids: string[] = C.itemIds(it);
       let prev = '';
@@ -139,7 +139,7 @@ export function montarVisao(raw: Dados, d: Dados, c: any, sg: Seguimento): Secao
         if (ids.length) prev = 'Resposta anterior: ' + ids.map((id) => String(recM[id]).split('|').join(', ')).join(' / ');
       }
       let n = it.n, label = it.label;
-      if (sec.id === 'medidas' && t1) { n = 'M' + (++mN); label = C.ROT_T1[pid(it)] || it.label; }
+      if (sec.id === 'medidas' && t1) { n = 'M' + (++mN); const k = pid(it); label = (k && C.ROT_T1[k]) || it.label; }
       vis.push({
         key: sec.id + '-' + si + '-' + ii, it, n, label, prev,
         off: !!(it.off && it.off(d)), wide: isWide(it, sec), head: it.head, head2: it.head2,
@@ -161,11 +161,11 @@ export function montarVisao(raw: Dados, d: Dados, c: any, sg: Seguimento): Secao
     }));
   }
   // cabeçalho só na primeira seção visível de cada grupo
-  let last: any = null;
+  let last: SecaoVista['header'] = null;
   out.forEach((s) => { if (s.header === last) s.header = null; else last = s.header; });
   return out;
 }
 
-function vazia(sec: any, si: number, header: SecaoVista['header']): SecaoVista {
+function vazia(sec: Secao, si: number, header: SecaoVista['header']): SecaoVista {
   return { key: sec.id + '-' + si, sec, id: sec.id, title: sec.title, header, items: [], dim: false };
 }

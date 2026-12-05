@@ -1,0 +1,3602 @@
+{
+ "c1": {
+  "calc": "24577808b665f027",
+  "narr": "cb01367b48682363",
+  "aval": "dfebf5ba6a637240",
+  "perfis": "4006b091d7206d21",
+  "seg": "a6126b4f915cf0ba",
+  "visao": "37a397f5e60c6696",
+  "pdf": "01fe296c7de4ca51"
+ },
+ "c2": {
+  "calc": "16d09060435d78b4",
+  "narr": "4de9756cce6a5423",
+  "aval": "ad1adcf9f83ddabe",
+  "perfis": "e458b6c9eb336446",
+  "seg": "47d9992ef1d1d42d",
+  "visao": "2455edc7c42ad130",
+  "pdf": "902c6bc03968da23"
+ },
+ "c3": {
+  "calc": "c4ea9feb82adc615",
+  "narr": "b6efc5e96b832026",
+  "aval": "518b6e595d846d57",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "54cf3f209f377cf6",
+  "visao": "2ffa41eb9ce8e520",
+  "pdf": "b2507ca1b2c14ca7"
+ },
+ "c4": {
+  "calc": "57614b8cfd53326a",
+  "narr": "4d65b818249062ab",
+  "aval": "eb21d9db84a64da4",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "8edda3db79476f9c",
+  "visao": "ce5b11cf18084976",
+  "pdf": "05b27989d1212273"
+ },
+ "c5": {
+  "calc": "95a2f0b1c6bce237",
+  "narr": "67a69a8a769fa080",
+  "aval": "c75e98f1528f9f88",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "72a29f38fba6ed34",
+  "visao": "4b529181c1062938",
+  "pdf": "29d9d0b0e8c906c3"
+ },
+ "c6": {
+  "calc": "a420e2d1bbd1189a",
+  "narr": "a5b0cbbd5bbe6a45",
+  "aval": "a780d613e7bb89fd",
+  "perfis": "05de98c781c324bf",
+  "seg": "c28e8f20488f30be",
+  "visao": "a0d95a862aee7c6f",
+  "pdf": "79ac7bbbe6b7b6ca"
+ },
+ "c7": {
+  "calc": "3a22957b4bbb4018",
+  "narr": "a92c553040b7b2cb",
+  "aval": "65ac50b732b44e7e",
+  "perfis": "e392511040031bf2",
+  "seg": "d14a46936287a51d",
+  "visao": "e2df8cf4dea75d25",
+  "pdf": "9d704658f5c69ed2"
+ },
+ "c8": {
+  "calc": "34dacf3ed9026fc8",
+  "narr": "717fefc62f8dfd56",
+  "aval": "e32f822f13a454c5",
+  "perfis": "a480c6f41c3e5a97",
+  "seg": "0a1124db9ce29327",
+  "visao": "d00f80736012a8a7",
+  "pdf": "ba3acfb98c340a48"
+ },
+ "c9": {
+  "calc": "5201834ac28dba6c",
+  "narr": "f20b765167fbbeea",
+  "aval": "ddc96a81938394d4",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "d0d463daa1483866",
+  "visao": "017aacc1499f5c30",
+  "pdf": "92344cf8d597186c"
+ },
+ "c10": {
+  "calc": "28b87e49eef13f05",
+  "narr": "94bb40c7a55dce57",
+  "aval": "9cfca084da183531",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "e4ef9970c37553e0",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "674a408fe9115b03"
+ },
+ "c11": {
+  "calc": "54734f61f6bb0ad6",
+  "narr": "9425364fedfbb723",
+  "aval": "0e5365a9beddcd0a",
+  "perfis": "f56196f9e08ae117",
+  "seg": "42ebf8e4a6ce33c8",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "4d238fdd9abbb6a2"
+ },
+ "c12": {
+  "calc": "9a62654b1c83c17e",
+  "narr": "baa52ca6e2c87146",
+  "aval": "a6544ea2ffcdb8d2",
+  "perfis": "4006b091d7206d21",
+  "seg": "d205fa66a764b8cc",
+  "visao": "36318bba15284ad8",
+  "pdf": "32ab6309ed6c5f0b"
+ },
+ "c13": {
+  "calc": "721e6e673b2ba3f7",
+  "narr": "617cbedef798ad2d",
+  "aval": "92e4fbf43b62fde8",
+  "perfis": "4006b091d7206d21",
+  "seg": "8357ac4b5e69b47e",
+  "visao": "31a71d1ee40fd287",
+  "pdf": "ed4ace015a476033"
+ },
+ "c14": {
+  "calc": "85ad62ccb5c06921",
+  "narr": "0a8033e202dc79b5",
+  "aval": "c77aaf80028a73e8",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "267aca70d97bbac5",
+  "visao": "6eea5b8cd8e1c975",
+  "pdf": "deebc0a37d3b6128"
+ },
+ "c15": {
+  "calc": "9809f48ca65e7b7f",
+  "narr": "ea7e3a2e015acd4b",
+  "aval": "5077142c602aef33",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "e862dd97285ed8cc",
+  "visao": "a0c28d4be76667b6",
+  "pdf": "54ec9fa6cda6cbb6"
+ },
+ "c16": {
+  "calc": "9ce80fb62cfccc68",
+  "narr": "8af0e99abe7b153a",
+  "aval": "aac6724203116a96",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "0fed1f770afeafe1",
+  "visao": "6eea5b8cd8e1c975",
+  "pdf": "312d531a20d97da3"
+ },
+ "c17": {
+  "calc": "5d8a5b496aa481da",
+  "narr": "5b2445c29212d4c9",
+  "aval": "d2848900f0ba7a15",
+  "perfis": "f56196f9e08ae117",
+  "seg": "412ed9d007772a3d",
+  "visao": "f8f448b9c1894923",
+  "pdf": "ead6f0d66909d2e3"
+ },
+ "c18": {
+  "calc": "25f89423e6c5bb89",
+  "narr": "d8e5b985f5c822b0",
+  "aval": "3a9e25343df388b0",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "3e9e4764ce60e138",
+  "visao": "4544dd5fbf5b9725",
+  "pdf": "7602ad0567a3931f"
+ },
+ "c19": {
+  "calc": "67ac0ee32438974d",
+  "narr": "bb285932d4e680ea",
+  "aval": "3a69a7377f57a681",
+  "perfis": "ff63718c9e59cc25",
+  "seg": "a506e681d41645f9",
+  "visao": "07b1ade207476c80",
+  "pdf": "7dda70b531593fd8"
+ },
+ "c20": {
+  "calc": "e65cfd312b25714b",
+  "narr": "dba7590108d35289",
+  "aval": "61fa6bef7ce862f8",
+  "perfis": "05de98c781c324bf",
+  "seg": "658d878cc50ca79a",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "3fbc66094413cd4c"
+ },
+ "c21": {
+  "calc": "29ebe58fe32ce042",
+  "narr": "eb589ac8b7a4395d",
+  "aval": "7c558c8b32b916b4",
+  "perfis": "eac529a322588029",
+  "seg": "d0042f1a3e365c5e",
+  "visao": "db670bd6b4d2f42b",
+  "pdf": "3da844c7afb32c9f"
+ },
+ "c22": {
+  "calc": "d3f17338af4c4ac1",
+  "narr": "e1f3129b297a59c7",
+  "aval": "00fd21f091ca4295",
+  "perfis": "caf3c2bd78bc4a3e",
+  "seg": "6efad5360c005c80",
+  "visao": "b494817a978b3546",
+  "pdf": "11416699f9182fa8"
+ },
+ "c23": {
+  "calc": "76259b324308df67",
+  "narr": "2e02aef67c8dc99e",
+  "aval": "c9380af3d8a5bb54",
+  "perfis": "05de98c781c324bf",
+  "seg": "22fa32886fb48748",
+  "visao": "fa70d632dba5d15d",
+  "pdf": "023babb4ca55bfb6"
+ },
+ "c24": {
+  "calc": "4116f4c1bad19511",
+  "narr": "8dd878b5ab638bea",
+  "aval": "e54ecea4c9eef358",
+  "perfis": "05de98c781c324bf",
+  "seg": "fedb741c96c6a973",
+  "visao": "017aacc1499f5c30",
+  "pdf": "e559dc0918096201"
+ },
+ "c25": {
+  "calc": "3a7ec4090b5f3471",
+  "narr": "343380213da1cde6",
+  "aval": "3fcba8ada0ae78e3",
+  "perfis": "05de98c781c324bf",
+  "seg": "9142e6d0869db250",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "448e567b243bd85f"
+ },
+ "c26": {
+  "calc": "105bb4a47eeb54b6",
+  "narr": "6e1931189c8e8506",
+  "aval": "6a21578657f6e6f5",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "3e76f5c04162dd7e",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "92bc8e88cf77dae7"
+ },
+ "c27": {
+  "calc": "503d0db83e47420d",
+  "narr": "88c0ab2ee14ffa54",
+  "aval": "29f02cc1ebf0eebd",
+  "perfis": "e392511040031bf2",
+  "seg": "a30ae78ec929026f",
+  "visao": "589dd57c5364774b",
+  "pdf": "cd0c50d8469a49bd"
+ },
+ "c28": {
+  "calc": "8a4655c8b44f7705",
+  "narr": "8d39aedcb3434de9",
+  "aval": "8006d80be84921f0",
+  "perfis": "e392511040031bf2",
+  "seg": "dc225f6ef2a8f4f4",
+  "visao": "947d2e264c2693b3",
+  "pdf": "7888bd546c86129a"
+ },
+ "c29": {
+  "calc": "988126c1cc00af6b",
+  "narr": "3d29b870118e03fe",
+  "aval": "e62f226d5f822c23",
+  "perfis": "cc59d05f957a0d9d",
+  "seg": "64f0b0ac65acb204",
+  "visao": "8325624cd96cee8a",
+  "pdf": "c1a0fac1800095bb"
+ },
+ "c30": {
+  "calc": "f3ce140a867a6f65",
+  "narr": "3b8b0a3967e7feb2",
+  "aval": "55470b77c993c94c",
+  "perfis": "00f921833cdfb45e",
+  "seg": "2a50982a23d70c14",
+  "visao": "017aacc1499f5c30",
+  "pdf": "2f8c542150f4b3d3"
+ },
+ "c31": {
+  "calc": "4e0879ac0a4be03b",
+  "narr": "de9a7219d629c3bc",
+  "aval": "c9143a4c58da4792",
+  "perfis": "05de98c781c324bf",
+  "seg": "d004cf62995c86d4",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "f592d0b9b8ed89e5"
+ },
+ "c32": {
+  "calc": "8653a043f4677838",
+  "narr": "be1942b740ef9237",
+  "aval": "7e87c7f137d305b7",
+  "perfis": "822a3b555186c834",
+  "seg": "e2a2efab860e93bf",
+  "visao": "08377f642d5136d0",
+  "pdf": "a9df61d851255b31"
+ },
+ "c33": {
+  "calc": "0234002ac64fbec2",
+  "narr": "2377f2860e2464c6",
+  "aval": "4c31ea9924509661",
+  "perfis": "f56196f9e08ae117",
+  "seg": "e68c2365eab0892b",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "beb49a4de44e01e1"
+ },
+ "c34": {
+  "calc": "45657da3f035cc57",
+  "narr": "ecd1b956349d5f2e",
+  "aval": "a72f9dc8c902ff47",
+  "perfis": "165acf12bed15f64",
+  "seg": "c1492f5b84b6ae16",
+  "visao": "08377f642d5136d0",
+  "pdf": "5170528fb28da8ce"
+ },
+ "c35": {
+  "calc": "75f19dc66abf6096",
+  "narr": "168f805acdafcf56",
+  "aval": "4bc6e81731d130cb",
+  "perfis": "05de98c781c324bf",
+  "seg": "12e1e310e6a29cc9",
+  "visao": "c4c01a0758376e04",
+  "pdf": "5dd9d2dea5c0e896"
+ },
+ "c36": {
+  "calc": "9f251acf9ff25e89",
+  "narr": "02632640016b4e77",
+  "aval": "6acf103d91d52379",
+  "perfis": "ff63718c9e59cc25",
+  "seg": "6e8973c5eb537941",
+  "visao": "6bdd71bc7beeb724",
+  "pdf": "724107236d726fd9"
+ },
+ "c37": {
+  "calc": "319a4d4fb141b957",
+  "narr": "c976ab5ee7f3a040",
+  "aval": "d0173b583f232666",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "4355d7e027eb8da3",
+  "visao": "017aacc1499f5c30",
+  "pdf": "931d4b5eba3a2e11"
+ },
+ "c38": {
+  "calc": "b59de2cc82c6afd0",
+  "narr": "c4010baa10fc3259",
+  "aval": "94cb17a182562e90",
+  "perfis": "cc59d05f957a0d9d",
+  "seg": "f8e7b2dd94e20437",
+  "visao": "017aacc1499f5c30",
+  "pdf": "1af2ca6513fc4e91"
+ },
+ "c39": {
+  "calc": "0f83178379449cc5",
+  "narr": "7aac147daaad6d33",
+  "aval": "49de7f6348a7ee48",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "b53f25321888d594",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "5d068fa41d293001"
+ },
+ "c40": {
+  "calc": "b973f455a132e1c2",
+  "narr": "bd888ad5a501911b",
+  "aval": "95a61f717bb8bc64",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "9eed0a77f2f372bd",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "2e1c1528f15a860a"
+ },
+ "c41": {
+  "calc": "b758ad430f7ceb70",
+  "narr": "e6e80de3984078af",
+  "aval": "fc835b52c858a537",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "5fb74fc7dabb50c0",
+  "visao": "91492d48f55f7239",
+  "pdf": "6925d60c61233f99"
+ },
+ "c42": {
+  "calc": "c1e6f4c902a4430c",
+  "narr": "2e4daf494ce56971",
+  "aval": "52a50b25d9314b0d",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "3a6e1b1c7be605d4",
+  "visao": "4266927586650372",
+  "pdf": "139f245de6363849"
+ },
+ "c43": {
+  "calc": "1c52a970c3b9bd35",
+  "narr": "a5cc58d0a3406a37",
+  "aval": "51efe4fe7a56bab8",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "23fbed75d4aece95",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "aa9c27fbaf128ae7"
+ },
+ "c44": {
+  "calc": "d7b5fbc1cfda0b41",
+  "narr": "7b87fcd072279c93",
+  "aval": "98bf66110d4fd4d0",
+  "perfis": "a763f829653d0201",
+  "seg": "2ba5ebf5a1a56598",
+  "visao": "00de3cf7a1b8fbba",
+  "pdf": "b8c9211c7ce5f599"
+ },
+ "c45": {
+  "calc": "6d5d2e17f0061ace",
+  "narr": "ca4dcf5e200e1e8e",
+  "aval": "64534c0b2d8228ed",
+  "perfis": "f56196f9e08ae117",
+  "seg": "5e5769f6e2aadcfa",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "066f2a4404f20c96"
+ },
+ "c46": {
+  "calc": "0a5bb2e08a3366ff",
+  "narr": "0de035a5e83203c5",
+  "aval": "8772317aad5d830e",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "a58fe5730dbe3689",
+  "visao": "08377f642d5136d0",
+  "pdf": "d3c7b236ff1ef540"
+ },
+ "c47": {
+  "calc": "8694fadd78174899",
+  "narr": "c5e4572951ca8dde",
+  "aval": "b46c92be8e2b4cc8",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "0d46f938cc06c0d0",
+  "visao": "19ff5894610c8ab5",
+  "pdf": "a9554169d81895b9"
+ },
+ "c48": {
+  "calc": "47848abd55deb3b3",
+  "narr": "d2e4723d11795afa",
+  "aval": "dbd3a0ddf5454cdf",
+  "perfis": "1d38dda4baf29afb",
+  "seg": "b2e78123c5dea70d",
+  "visao": "e2d9dc67c8578ff6",
+  "pdf": "08568846ca0c3a0d"
+ },
+ "c49": {
+  "calc": "706bd37b7e63f37c",
+  "narr": "9f0ffecc3a5194a6",
+  "aval": "76a6b14c45ea41ba",
+  "perfis": "05de98c781c324bf",
+  "seg": "95903898e60c1ef5",
+  "visao": "c5d2fd1ff619f732",
+  "pdf": "d124af436858983d"
+ },
+ "c50": {
+  "calc": "4870018b1320e2bd",
+  "narr": "adeb4f98881133b3",
+  "aval": "b628e70fafb0686e",
+  "perfis": "38a8634d766114bd",
+  "seg": "9b4fd375c5274c5d",
+  "visao": "30a53f61c6496216",
+  "pdf": "0d981a7ed0f41e4b"
+ },
+ "c51": {
+  "calc": "39b5cd799b060ab5",
+  "narr": "352a67784e5c7d14",
+  "aval": "0ce8ad937ef8eec8",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "8cdc19eaf1d8c5ce",
+  "visao": "8325624cd96cee8a",
+  "pdf": "5fc35b4110771c95"
+ },
+ "c52": {
+  "calc": "a2ea3ab615942e46",
+  "narr": "ee47b43c486a4efe",
+  "aval": "1b3a7ef4a33e3054",
+  "perfis": "ae40a52562ae6285",
+  "seg": "9761fc4b1409527a",
+  "visao": "a00595b000cd051f",
+  "pdf": "4af28b38196b8526"
+ },
+ "c53": {
+  "calc": "23d1f73bd7deb43f",
+  "narr": "00dc80177ba9ad87",
+  "aval": "784b0854cc2c5bd1",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "17a594ec1bcc7f1a",
+  "visao": "a962dd47545f0db1",
+  "pdf": "93a6dbb995d2f578"
+ },
+ "c54": {
+  "calc": "d492345520b1d101",
+  "narr": "a425a09e0dd36141",
+  "aval": "31024f6f972d644e",
+  "perfis": "165acf12bed15f64",
+  "seg": "8c98cc18ec0df6c8",
+  "visao": "04fbf0cc2896cf38",
+  "pdf": "d433775fd85829c5"
+ },
+ "c55": {
+  "calc": "6bed74b16bfe8b6e",
+  "narr": "1bfa6b8c89c1127f",
+  "aval": "1eb331b9a6d9943a",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "35fedbffa94ebb53",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "b455e6f7ebf067c8"
+ },
+ "c56": {
+  "calc": "b239a0b3dd80905b",
+  "narr": "6d6cdfc91baeb973",
+  "aval": "5a9f83f0346c97cb",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "277a9cd3494a80d8",
+  "visao": "4266927586650372",
+  "pdf": "6b8907297a21ce89"
+ },
+ "c57": {
+  "calc": "b32c854e4cdd5959",
+  "narr": "6e10287de6acd2fe",
+  "aval": "581c5aed679b5157",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "e33ce84f08c1d0b4",
+  "visao": "8c78b68a72140016",
+  "pdf": "af5ab1d83951d6d8"
+ },
+ "c58": {
+  "calc": "7ff7a0c282c78cf5",
+  "narr": "39221d77e9e11ab7",
+  "aval": "ff2cacff592cf5d5",
+  "perfis": "f56196f9e08ae117",
+  "seg": "648a9ea4c0b0012f",
+  "visao": "f65fbdefcf750682",
+  "pdf": "c93e8fa74b15a268"
+ },
+ "c59": {
+  "calc": "a7ce84e2e304f686",
+  "narr": "55d6e39e7e85701a",
+  "aval": "a0e71847d6b3e7f3",
+  "perfis": "c28f1f08eacde591",
+  "seg": "9e1a77183f9b10ac",
+  "visao": "feea6f7c604f6ed3",
+  "pdf": "ceecc227f5df276e"
+ },
+ "c60": {
+  "calc": "4aa660f82a2e6c81",
+  "narr": "a6f8f6f56efb9b0c",
+  "aval": "df7ba49180140a75",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "b32274abd1a35aba",
+  "visao": "8c0082038553cc93",
+  "pdf": "76720fcaf569dc38"
+ },
+ "c61": {
+  "calc": "347f177cc0be3282",
+  "narr": "5497b13827fd1810",
+  "aval": "99c3b6ab3a6ae2f7",
+  "perfis": "4006b091d7206d21",
+  "seg": "08fbfafd9a3fddb1",
+  "visao": "c5d2fd1ff619f732",
+  "pdf": "a6233baa5ba3de7a"
+ },
+ "c62": {
+  "calc": "31a73060d1f989af",
+  "narr": "15ae54bf43bde2a2",
+  "aval": "51661839ac6da1ff",
+  "perfis": "f1d2ee9a2117cb34",
+  "seg": "547b62136f63e575",
+  "visao": "3879c0cebd01d66e",
+  "pdf": "268d2a04ca412ae5"
+ },
+ "c63": {
+  "calc": "a57e169c426e71e3",
+  "narr": "edc1e7d499c0f5da",
+  "aval": "36906bbac141829e",
+  "perfis": "e458b6c9eb336446",
+  "seg": "b49fbc4e8369c6c9",
+  "visao": "6f2209e003802524",
+  "pdf": "b8be71d2c2acc451"
+ },
+ "c64": {
+  "calc": "adcaac4525a01c5e",
+  "narr": "05b3936939c38cb8",
+  "aval": "5663da34eaa35bf4",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "ac86b5394408e234",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "0483fd36cd1cd8e1"
+ },
+ "c65": {
+  "calc": "c46f4ccc5b329977",
+  "narr": "22028d1dc9920f5e",
+  "aval": "a6d111c2716f5751",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "af815a0f921b91c7",
+  "visao": "e4733ea5692ab7b7",
+  "pdf": "39b87b567832db8b"
+ },
+ "c66": {
+  "calc": "f05fc58252296fd5",
+  "narr": "e0862138bd53fe7f",
+  "aval": "8b0cba6d2c53a264",
+  "perfis": "c28f1f08eacde591",
+  "seg": "54613bf1dd6a2336",
+  "visao": "30a53f61c6496216",
+  "pdf": "cdd6a9338614dcf7"
+ },
+ "c67": {
+  "calc": "a468753fe49b8910",
+  "narr": "d98db96ef19d9faa",
+  "aval": "835f582bf4a76439",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "896517464f0c1b67",
+  "visao": "4266927586650372",
+  "pdf": "41a197782969914a"
+ },
+ "c68": {
+  "calc": "fb0ec9249a6ce2a0",
+  "narr": "6142a4e09a6cc878",
+  "aval": "0be28578db594fde",
+  "perfis": "822a3b555186c834",
+  "seg": "ee3929fb0a9b0250",
+  "visao": "60176c2a2d5acb53",
+  "pdf": "8f38ef002b0cc3f0"
+ },
+ "c69": {
+  "calc": "c047463f06229b50",
+  "narr": "0fd8ef7cb0f9a1c6",
+  "aval": "da8930f468ca58d3",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "2af60fdb5be66526",
+  "visao": "91492d48f55f7239",
+  "pdf": "32876b84548ad73b"
+ },
+ "c70": {
+  "calc": "2df17ccdd8e02ade",
+  "narr": "6e885ad6c8556f8c",
+  "aval": "b87c045dbd6c68cd",
+  "perfis": "a763f829653d0201",
+  "seg": "b4cdeef508223ee4",
+  "visao": "c416dc5d180a61e2",
+  "pdf": "8cd6eb56fe2d94d0"
+ },
+ "c71": {
+  "calc": "6e2125670993700d",
+  "narr": "b442eba9443869f5",
+  "aval": "3995d4698fbac62a",
+  "perfis": "4006b091d7206d21",
+  "seg": "80d807c89a4d3dc5",
+  "visao": "029c8cf902c8fd90",
+  "pdf": "25f307f26c7c9cd2"
+ },
+ "c72": {
+  "calc": "2dd1f063b14175e9",
+  "narr": "21f7fe877e2ffc48",
+  "aval": "c393833ac753d084",
+  "perfis": "d9960f6d5c223f40",
+  "seg": "1e6b0c609c604ed1",
+  "visao": "5cfb35f72af4396b",
+  "pdf": "7a15aa452a8b1dc6"
+ },
+ "c73": {
+  "calc": "52699edcabac22d9",
+  "narr": "33391f8f63cf1ae5",
+  "aval": "6aac04c4c6bb13a5",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "c76a41c8b8e931ce",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "81536eb1dfaf56f2"
+ },
+ "c74": {
+  "calc": "fc974aaebf27a188",
+  "narr": "8a6d6e40e0541b51",
+  "aval": "7761f9d3e2dce411",
+  "perfis": "e392511040031bf2",
+  "seg": "0aff0914c983343e",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "ed8501b3836c7964"
+ },
+ "c75": {
+  "calc": "587bf13ac1076525",
+  "narr": "172a4cfb8261107e",
+  "aval": "54b8d1e3ec0c3b92",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "94276b06b8118cf5",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "d1bfd72d14e87b2d"
+ },
+ "c76": {
+  "calc": "c10ca5e0939d0b06",
+  "narr": "8910116257cbe331",
+  "aval": "6ea6f537d4a0f2c6",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "4656faf2870922a0",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "0beafa1b06f207a0"
+ },
+ "c77": {
+  "calc": "a798b53f2ccda63a",
+  "narr": "91882ad533a292af",
+  "aval": "92a26fe7f38b3c9d",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "f4a85c4a3d45433a",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "abeaedf096fbeb83"
+ },
+ "c78": {
+  "calc": "42a2b50b22f51dcc",
+  "narr": "8daf0861903e0b0e",
+  "aval": "4ad1d862e2e71802",
+  "perfis": "4a0c5df506d70ae0",
+  "seg": "beed15486089e139",
+  "visao": "c7a61b92b1259bb6",
+  "pdf": "c731f25bbc4ad2c0"
+ },
+ "c79": {
+  "calc": "f8d92b6e2f6ed5a7",
+  "narr": "d43cde76c5018883",
+  "aval": "02ce318d13b288d8",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "f1532e7d3b0be403",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "89c7da97bdaca6ee"
+ },
+ "c80": {
+  "calc": "b2b0132cdc85df1a",
+  "narr": "1357dd033a51130d",
+  "aval": "a774ab0e5fa92ad2",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "9f06f5c92506df9e",
+  "visao": "5eefab7033d8f7e8",
+  "pdf": "586369e9b9a9cf41"
+ },
+ "c81": {
+  "calc": "230b1d4c1bfabcd5",
+  "narr": "653818b6745b497e",
+  "aval": "dab3bda0c978c68c",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "c0bb088fc896c9ab",
+  "visao": "9de29e14222591dc",
+  "pdf": "8c04192ed1e2a14b"
+ },
+ "c82": {
+  "calc": "8d102d307368c0f9",
+  "narr": "4f633e99aef5fd51",
+  "aval": "34fdf6f8cd7f813b",
+  "perfis": "e392511040031bf2",
+  "seg": "4150fe22bbee70c5",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "cdc732ce2977a896"
+ },
+ "c83": {
+  "calc": "05048bf748632271",
+  "narr": "9f68ae45e0373abb",
+  "aval": "864df62404cd18e1",
+  "perfis": "4006b091d7206d21",
+  "seg": "b3e74ee1e8ed9037",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "c5fb21da515d417a"
+ },
+ "c84": {
+  "calc": "43e2ac33b55c2595",
+  "narr": "ff53a76c4032c5c4",
+  "aval": "e852ecaa31f5bfaa",
+  "perfis": "e392511040031bf2",
+  "seg": "3a39e39b8045287d",
+  "visao": "c5d2fd1ff619f732",
+  "pdf": "40826a915b989c7c"
+ },
+ "c85": {
+  "calc": "ce6c351b7a7581f7",
+  "narr": "86a512682418e1ea",
+  "aval": "667c2ebcb41c409f",
+  "perfis": "e392511040031bf2",
+  "seg": "78438feb3eecc783",
+  "visao": "7081914c01e020e7",
+  "pdf": "a9df8b5fbf3cc252"
+ },
+ "c86": {
+  "calc": "2d2e7025d72c888e",
+  "narr": "6d3e04b4fdb19f65",
+  "aval": "8e8d056c4ff89e70",
+  "perfis": "05de98c781c324bf",
+  "seg": "3202b60373395132",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "f9c808f3e7dafafa"
+ },
+ "c87": {
+  "calc": "c2fba5ed6e7523a8",
+  "narr": "3b913db2300a42e7",
+  "aval": "cc15a7adb1cdc0b5",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "54988c363e84ba07",
+  "visao": "ce5b11cf18084976",
+  "pdf": "4c02887f43e751e5"
+ },
+ "c88": {
+  "calc": "72229cde1135e5e8",
+  "narr": "f989010a8f1cb31c",
+  "aval": "95d863cae128f758",
+  "perfis": "e458b6c9eb336446",
+  "seg": "5a1dcb2937603af6",
+  "visao": "3a3db1c6f6512327",
+  "pdf": "1e992f59a3b0b5f0"
+ },
+ "c89": {
+  "calc": "62da20f774c089d8",
+  "narr": "6c6911dce4e02011",
+  "aval": "e784da06a8ec1306",
+  "perfis": "4006b091d7206d21",
+  "seg": "42d217271d3fd887",
+  "visao": "6c00d96de9ec3fc0",
+  "pdf": "35e59fb1f1b3bf17"
+ },
+ "c90": {
+  "calc": "67d746df63ee9d8a",
+  "narr": "b6155eee390ebd06",
+  "aval": "5d995994cd32031f",
+  "perfis": "c28f1f08eacde591",
+  "seg": "38ed07ca8c7055f7",
+  "visao": "30a53f61c6496216",
+  "pdf": "516b4b546384f9c5"
+ },
+ "c91": {
+  "calc": "a5a39ad415f5f6b5",
+  "narr": "d886a4d0c7790321",
+  "aval": "26c3a70abcef8a13",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "8074c5312b3db106",
+  "visao": "6eea5b8cd8e1c975",
+  "pdf": "8d571c1052880f6c"
+ },
+ "c92": {
+  "calc": "ad78d47c27fb6b6b",
+  "narr": "1ca781ba8132f597",
+  "aval": "5300d6dbb01b5e93",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "c7f5d707fa521070",
+  "visao": "44db5d4bc8b0db73",
+  "pdf": "319df45d6072f252"
+ },
+ "c93": {
+  "calc": "f400128d8c13d90c",
+  "narr": "d7be19875a2c6242",
+  "aval": "9e1bdb635ffc03ec",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "f24152ed8fb36c5f",
+  "visao": "98d5f10dcc6522f6",
+  "pdf": "b88a205d97dfe50b"
+ },
+ "c94": {
+  "calc": "62350e133757094b",
+  "narr": "ae2de72538bfe995",
+  "aval": "9727e1eb1fd8c7a0",
+  "perfis": "f56196f9e08ae117",
+  "seg": "540dabdb9d394748",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "5cd7328ee0a320f3"
+ },
+ "c95": {
+  "calc": "7d1d921b531844f3",
+  "narr": "d528014ba9598f7b",
+  "aval": "330a60bd039f95c5",
+  "perfis": "4250ba53dcd7bb8b",
+  "seg": "750ae2d7284dfd93",
+  "visao": "5c2ad338ea20280d",
+  "pdf": "54668a072b881c81"
+ },
+ "c96": {
+  "calc": "86c809c0ee4c00fd",
+  "narr": "f17a5719e4bcabe6",
+  "aval": "11f1e21a69c360fe",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "6301903e716be7f1",
+  "visao": "2920d3d34d119b29",
+  "pdf": "1488b6fda348a3c6"
+ },
+ "c97": {
+  "calc": "cfe12fab91e87ddc",
+  "narr": "8e19af016198609d",
+  "aval": "6932e156dc2995f7",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "12fd034157fde602",
+  "visao": "2911867bd49296f2",
+  "pdf": "b41c3f1a98c17c12"
+ },
+ "c98": {
+  "calc": "bb0001517f0979c0",
+  "narr": "acaa17ca5515b63f",
+  "aval": "7d35b21793450df5",
+  "perfis": "822a3b555186c834",
+  "seg": "38e283879e01659a",
+  "visao": "dbab51eeedb6f39f",
+  "pdf": "453bd499741469b4"
+ },
+ "c99": {
+  "calc": "36211de9feaec7ec",
+  "narr": "a76ab3d07594efd0",
+  "aval": "bf66da2fccfe5347",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "2e8220b21e68469f",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "ae547c66dfa94ced"
+ },
+ "c100": {
+  "calc": "445122360fc4654d",
+  "narr": "3924340adef6b142",
+  "aval": "06167fc9b51d2b55",
+  "perfis": "f56196f9e08ae117",
+  "seg": "3f5df1e8382d758e",
+  "visao": "4266927586650372",
+  "pdf": "ca55115853e052fa"
+ },
+ "c101": {
+  "calc": "f4f8f7e73feedb1e",
+  "narr": "cef123c6e0c83fce",
+  "aval": "243c4905c4a38a25",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "f7cf9a20479b1a3c",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "ea01dbddc0a2f003"
+ },
+ "c102": {
+  "calc": "05225b969cf596be",
+  "narr": "dd690230e188a321",
+  "aval": "1a101741cb7b92a5",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "464dd508783d0f7c",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "4c7ef88fc698374c"
+ },
+ "c103": {
+  "calc": "92dcbec6c2ab72f8",
+  "narr": "8a6bd7ca7b608716",
+  "aval": "2c2b599529c75a14",
+  "perfis": "c28f1f08eacde591",
+  "seg": "b9cff9b807384cc9",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "a8f8ce28490d8915"
+ },
+ "c104": {
+  "calc": "13e3b17bb2393725",
+  "narr": "9b8511c5ddcb69cd",
+  "aval": "e1754319d8927dba",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "723ff3c75ab12863",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "1a46869b4c94f0ac"
+ },
+ "c105": {
+  "calc": "9a3c07fe2f05f91e",
+  "narr": "3f8bc2b52041e4a1",
+  "aval": "f45ba1be1c9c39e1",
+  "perfis": "05de98c781c324bf",
+  "seg": "d48bc1a946e335ff",
+  "visao": "37a397f5e60c6696",
+  "pdf": "c76925b48a0db8bf"
+ },
+ "c106": {
+  "calc": "fc4a2dd816eb4580",
+  "narr": "a9d0c821a8d4a181",
+  "aval": "8ef563863f25ab18",
+  "perfis": "c28f1f08eacde591",
+  "seg": "fe892185a322625f",
+  "visao": "b2415199d6a02669",
+  "pdf": "4c47e27c044ad7ac"
+ },
+ "c107": {
+  "calc": "1db0f4c558890b12",
+  "narr": "c2cc1678aa185b3b",
+  "aval": "677ed0933e4962fb",
+  "perfis": "4006b091d7206d21",
+  "seg": "7d800599c0c9c99f",
+  "visao": "d2535b5f772640c7",
+  "pdf": "b31dd4920df3023e"
+ },
+ "c108": {
+  "calc": "e8674abf57f797e3",
+  "narr": "9ce8c60efffc8a4c",
+  "aval": "b2a1a6743269aee8",
+  "perfis": "4006b091d7206d21",
+  "seg": "0dfb5691a97d7262",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "aa9c8fc8e914985d"
+ },
+ "c109": {
+  "calc": "17286863169f6f34",
+  "narr": "cbeeccc65d210e44",
+  "aval": "3fb283fda70b0ec9",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "6c09b917d47e409a",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "233872487dad3193"
+ },
+ "c110": {
+  "calc": "51fa2b63362bc560",
+  "narr": "ab3b24ce7d0707c1",
+  "aval": "de98491c08dd1828",
+  "perfis": "e392511040031bf2",
+  "seg": "a9a4fe375b19b160",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "05a14e6cc9ffceef"
+ },
+ "c111": {
+  "calc": "62bc2a7548243ce8",
+  "narr": "853015c1b76e7758",
+  "aval": "de02ebffa60706ea",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "c27ed08a54889046",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "86b38cca5c0d5451"
+ },
+ "c112": {
+  "calc": "5915a13b30b0de2e",
+  "narr": "e88858fd060fbfdb",
+  "aval": "2916453d8db6a38a",
+  "perfis": "f56196f9e08ae117",
+  "seg": "a5bd0c75bf6baf76",
+  "visao": "6f00e910c6c0a6c6",
+  "pdf": "5588a364e7cf816f"
+ },
+ "c113": {
+  "calc": "a952e861e4870155",
+  "narr": "5a219802fb433644",
+  "aval": "226fb970d0d9c817",
+  "perfis": "ffb4f8f0031c1d68",
+  "seg": "81784c98240c0317",
+  "visao": "35d63836bb186ed6",
+  "pdf": "3982000da636b8cc"
+ },
+ "c114": {
+  "calc": "c95db0b7213ca039",
+  "narr": "db0dbf529591dd91",
+  "aval": "4553d834a27aea61",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "cb4a5e7be46cdfd7",
+  "visao": "4266927586650372",
+  "pdf": "02ac8dc3674ee275"
+ },
+ "c115": {
+  "calc": "da85b032983dc9ba",
+  "narr": "8a7b475163dbb76d",
+  "aval": "6bc83b2de97a36aa",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "2edce43c6b3a9597",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "bcbe01b7954c30f9"
+ },
+ "c116": {
+  "calc": "817800828dad400a",
+  "narr": "fbfb7e5d99da6527",
+  "aval": "d10672bb5bfac091",
+  "perfis": "54c047293e2b6950",
+  "seg": "1b2110c769a7f3d5",
+  "visao": "c0699e210819898b",
+  "pdf": "724b8fa68bbac1fa"
+ },
+ "c117": {
+  "calc": "1f7be811d0cc248e",
+  "narr": "578ac24a170b3f66",
+  "aval": "5fbb62864d7c050d",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "a86afe5cbf7d12a6",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "214efac2956b3a1d"
+ },
+ "c118": {
+  "calc": "fa5d40acf557f331",
+  "narr": "ee7b8f3e419635bb",
+  "aval": "8cce36be1e515763",
+  "perfis": "38a8634d766114bd",
+  "seg": "20c1a86ee2586988",
+  "visao": "41f1ae406359263e",
+  "pdf": "4f39fcbce42637fe"
+ },
+ "c119": {
+  "calc": "da50061d2740ee86",
+  "narr": "bef4a8c9c17bcc47",
+  "aval": "74492e93611a72ec",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "101a75e93896fd3d",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "0e8a845e145b6dca"
+ },
+ "c120": {
+  "calc": "7548fced8824ced5",
+  "narr": "96b89adf495426ba",
+  "aval": "7c9603360c5d1ba7",
+  "perfis": "822a3b555186c834",
+  "seg": "ad5cf72938d3339c",
+  "visao": "8c78b68a72140016",
+  "pdf": "ff756c432c71a704"
+ },
+ "c121": {
+  "calc": "4fecd84a9aed2e26",
+  "narr": "3c79a34dc1399413",
+  "aval": "f1328f490ef41e09",
+  "perfis": "05de98c781c324bf",
+  "seg": "9aa975b0c84fca87",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "a05f2b15f0bec4a3"
+ },
+ "c122": {
+  "calc": "3255ed80514facb1",
+  "narr": "4629947532819af3",
+  "aval": "41f03d43463b7b33",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "92a4c63701db4827",
+  "visao": "91492d48f55f7239",
+  "pdf": "f2f1aaaa65d46952"
+ },
+ "c123": {
+  "calc": "14f01a4f9370e94b",
+  "narr": "aa8b5dcd951cc0bb",
+  "aval": "5efa853e9c9bc318",
+  "perfis": "4c93f493fa8325a2",
+  "seg": "252f1cf647a374cf",
+  "visao": "d3795c5e69dd60b2",
+  "pdf": "21a7bca3c684332c"
+ },
+ "c124": {
+  "calc": "79f2bb0b96ecad1c",
+  "narr": "a58dea43a3b14ab3",
+  "aval": "88a1cd13cf8e6aca",
+  "perfis": "c28f1f08eacde591",
+  "seg": "0af1228aed05b541",
+  "visao": "6fce291fb5b839aa",
+  "pdf": "0dd2351d671d7d0f"
+ },
+ "c125": {
+  "calc": "328b57332e84a223",
+  "narr": "2f1951ecd2a62279",
+  "aval": "2ed1ffe8d30b9932",
+  "perfis": "4006b091d7206d21",
+  "seg": "67df46091ae5ae09",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "162986d446cabbf9"
+ },
+ "c126": {
+  "calc": "7d75e31f7cd227d8",
+  "narr": "c3ec2af4ff3ff010",
+  "aval": "865518b6279e2ed4",
+  "perfis": "165acf12bed15f64",
+  "seg": "9dd08bd40c00b7fc",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "9b3ac947e97254e9"
+ },
+ "c127": {
+  "calc": "ffd94fca86a823bf",
+  "narr": "4fa7b0b0f08fbd41",
+  "aval": "dfafa3b6dc3ab13e",
+  "perfis": "f56196f9e08ae117",
+  "seg": "33756ff49d2a326e",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "2ef69dede60fe84e"
+ },
+ "c128": {
+  "calc": "334bcaee023b887a",
+  "narr": "899938a28b57ea8d",
+  "aval": "cadc7ffea257ecc5",
+  "perfis": "05de98c781c324bf",
+  "seg": "f2af3d9ca924fc3c",
+  "visao": "37a397f5e60c6696",
+  "pdf": "8a1ffcc27a41e9a5"
+ },
+ "c129": {
+  "calc": "46ce95cf401e772d",
+  "narr": "4c3d057fc3efe10b",
+  "aval": "1456ff03f2527f01",
+  "perfis": "f56196f9e08ae117",
+  "seg": "1b983df684cf7f5b",
+  "visao": "f402c40a584a08d8",
+  "pdf": "61543a61d71b2c23"
+ },
+ "c130": {
+  "calc": "6048283eeb1eaf05",
+  "narr": "3034833aa63cefe1",
+  "aval": "ad1d560166be6875",
+  "perfis": "e392511040031bf2",
+  "seg": "3c22dfeb106aecd5",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "a0010e529508164f"
+ },
+ "c131": {
+  "calc": "435ece67ecd69d8b",
+  "narr": "e315cb510a5af6b6",
+  "aval": "3680957d492aaef0",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "38e47e0b6b237bbb",
+  "visao": "4b529181c1062938",
+  "pdf": "164446268f4f9158"
+ },
+ "c132": {
+  "calc": "4aa8997a5a6fbaa9",
+  "narr": "089454e27296f410",
+  "aval": "3a8e41a067c7e9d9",
+  "perfis": "f56196f9e08ae117",
+  "seg": "db7df8f2532a905d",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "f46c1c1299b887e0"
+ },
+ "c133": {
+  "calc": "55320431e8222556",
+  "narr": "b8a3b8d949bd3fc5",
+  "aval": "5a06f5e026bbeca5",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "0b79408b7e0882c0",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "e74d930651d2e19a"
+ },
+ "c134": {
+  "calc": "2b145ea1d9f31e02",
+  "narr": "5cd02b271a7c54e8",
+  "aval": "034ae56bb3e6712c",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "dba890dc9f1acb93",
+  "visao": "6e66aa7c175345bf",
+  "pdf": "a1872fb5b118b59a"
+ },
+ "c135": {
+  "calc": "f2a880063db66b17",
+  "narr": "604f399dfa220ca6",
+  "aval": "4fd960468f2caea5",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "becc511add7cf920",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "77a13dec42a0c1a0"
+ },
+ "c136": {
+  "calc": "521186aeda5d60e2",
+  "narr": "e6b8186cec421199",
+  "aval": "34f6f44865ad1565",
+  "perfis": "f56196f9e08ae117",
+  "seg": "a565522dc0ae3870",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "dfb153c21d3a6074"
+ },
+ "c137": {
+  "calc": "7e5d265db732920f",
+  "narr": "ad9be55f2e88114f",
+  "aval": "c5b006275332909c",
+  "perfis": "05de98c781c324bf",
+  "seg": "1bfb55dba9cb769e",
+  "visao": "f7371ee5d0252ba9",
+  "pdf": "6a751169d347e652"
+ },
+ "c138": {
+  "calc": "4c40909cade9dd71",
+  "narr": "bd93c38c9cff7dc7",
+  "aval": "11de3bfe450e1582",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "418a4f87dac95669",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "7a446a53f181af32"
+ },
+ "c139": {
+  "calc": "8ba797822e2c156d",
+  "narr": "dbc98c2faf943bc2",
+  "aval": "0368dd1dc8b5f3ff",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "04291e3c9bffd451",
+  "visao": "6eea5b8cd8e1c975",
+  "pdf": "6fffa0d8e7358a04"
+ },
+ "c140": {
+  "calc": "4ecc11dc9fcec6bb",
+  "narr": "e352011bb6a57fcb",
+  "aval": "8d2ed6d43f7095cc",
+  "perfis": "eac529a322588029",
+  "seg": "f8c72890c1d6854c",
+  "visao": "8c78b68a72140016",
+  "pdf": "49de0571d37397f4"
+ },
+ "c141": {
+  "calc": "717bc759cb6ad941",
+  "narr": "23891ccd6122a37a",
+  "aval": "18266d4aedbeef91",
+  "perfis": "4006b091d7206d21",
+  "seg": "8f39d888323754be",
+  "visao": "0d9909add48ac454",
+  "pdf": "4ec0791f23850726"
+ },
+ "c142": {
+  "calc": "5143b5e7d8a73f40",
+  "narr": "50c754a46494f8fd",
+  "aval": "1a183db903ee65a5",
+  "perfis": "05de98c781c324bf",
+  "seg": "50b5382df4ddf8b6",
+  "visao": "b1ee065f0d3b57ae",
+  "pdf": "9c7eee2e5862f618"
+ },
+ "c143": {
+  "calc": "6ef5665c823e7fdb",
+  "narr": "ca54afbbaa7150d6",
+  "aval": "c60105911011ea45",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "c00a72a5883b3586",
+  "visao": "34610f85f367fcd3",
+  "pdf": "82632f56448e30d6"
+ },
+ "c144": {
+  "calc": "e4519d5824252089",
+  "narr": "a078430b69593527",
+  "aval": "b73769b33ad9f488",
+  "perfis": "38a8634d766114bd",
+  "seg": "15e6db4215bce919",
+  "visao": "4680ef11e49a7b0d",
+  "pdf": "e57b56cc801f5ae6"
+ },
+ "c145": {
+  "calc": "db6f2f7f1478ba3e",
+  "narr": "4bd0416d913f9150",
+  "aval": "b40196c473b7307f",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "2596c9ac9af2416f",
+  "visao": "c5d2fd1ff619f732",
+  "pdf": "91c0851c9c945809"
+ },
+ "c146": {
+  "calc": "238f9161c5976774",
+  "narr": "9b0cfec6c1c227df",
+  "aval": "1ec9faff8bfad23c",
+  "perfis": "eac529a322588029",
+  "seg": "27973fef1550edae",
+  "visao": "8c78b68a72140016",
+  "pdf": "49c4e9baa1f4d492"
+ },
+ "c147": {
+  "calc": "314eda541ce5465d",
+  "narr": "7f184a77bde199c1",
+  "aval": "ffcd2d2cbcb1b361",
+  "perfis": "4006b091d7206d21",
+  "seg": "97d1a1f9993b26f0",
+  "visao": "f7371ee5d0252ba9",
+  "pdf": "e7cde7f80a4ba20d"
+ },
+ "c148": {
+  "calc": "661bbb2c2ef84b5b",
+  "narr": "e5e698c1710dbbf6",
+  "aval": "79caf30d38a5a8de",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "d1cce375239ec7d0",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "054adc8f37c795f8"
+ },
+ "c149": {
+  "calc": "e4c97fbb83d4f3ba",
+  "narr": "0b4506fa7ee4c6bd",
+  "aval": "f527f6484f040a99",
+  "perfis": "f56196f9e08ae117",
+  "seg": "1fa01a4141cf7842",
+  "visao": "4266927586650372",
+  "pdf": "46118ce5979d6a37"
+ },
+ "c150": {
+  "calc": "91c00a6658dfcd50",
+  "narr": "e320504d01d058e7",
+  "aval": "b6957b25a1ef6d58",
+  "perfis": "05de98c781c324bf",
+  "seg": "9863db3431c1dfdc",
+  "visao": "2008bd711d0cf277",
+  "pdf": "6a1c35c9027a81b9"
+ },
+ "c151": {
+  "calc": "ff7206fa7638da54",
+  "narr": "81481a7b8f07002a",
+  "aval": "732a7f76be8ac4fa",
+  "perfis": "9cef3ad6a7487798",
+  "seg": "e566247b8ca9e40a",
+  "visao": "5b72f8c68a2f99d8",
+  "pdf": "f132dfd5484eb1fe"
+ },
+ "c152": {
+  "calc": "5b1c904e3f6a2345",
+  "narr": "5a85a815f4299d4e",
+  "aval": "27e51f8a69d876c5",
+  "perfis": "165acf12bed15f64",
+  "seg": "cc9884cafbf6272d",
+  "visao": "e6251e6e51702329",
+  "pdf": "c2c09d92bbc1863f"
+ },
+ "c153": {
+  "calc": "127df8fd76e5b157",
+  "narr": "08a26f1fae646acc",
+  "aval": "025129e35e2901e6",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "78ed158edf7229bb",
+  "visao": "08377f642d5136d0",
+  "pdf": "f6396def75da9605"
+ },
+ "c154": {
+  "calc": "c0144b0ec5692036",
+  "narr": "b44c6d5d31aa0d78",
+  "aval": "29df5f89f356ac83",
+  "perfis": "c28f1f08eacde591",
+  "seg": "bd28705e927bd2fc",
+  "visao": "c0699e210819898b",
+  "pdf": "1b9f6ca6e0cd630d"
+ },
+ "c155": {
+  "calc": "67c8b4b08ef4c079",
+  "narr": "9ab94f209f6122b8",
+  "aval": "9aa6a1bfbf94ebc5",
+  "perfis": "05de98c781c324bf",
+  "seg": "0ec8682ee2f5a4d0",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "c8c8c1062ff41823"
+ },
+ "c156": {
+  "calc": "0c5353613ad35005",
+  "narr": "9341bf8bae36a6f3",
+  "aval": "47c927691c670cb9",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "ab34da683f5de906",
+  "visao": "0769e89e35682bf3",
+  "pdf": "62d350957f5c3c28"
+ },
+ "c157": {
+  "calc": "ccedca5ed2223f0c",
+  "narr": "66a6f23e5681643c",
+  "aval": "4cf269a513eb89bd",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "4cec3dbe89267839",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "9da225d2c890fa7a"
+ },
+ "c158": {
+  "calc": "9757462b9867a655",
+  "narr": "a71c0054d832795e",
+  "aval": "e4e1bdd4b04c9717",
+  "perfis": "4006b091d7206d21",
+  "seg": "75dfac2a55bf8d3c",
+  "visao": "3a4dc5b785548909",
+  "pdf": "3902f3e374c60767"
+ },
+ "c159": {
+  "calc": "289cb493467ff600",
+  "narr": "aced578965a8831a",
+  "aval": "e8ea849c871baea0",
+  "perfis": "4006b091d7206d21",
+  "seg": "66b8aad6e71c123a",
+  "visao": "589dd57c5364774b",
+  "pdf": "91f2106976f3bcdf"
+ },
+ "c160": {
+  "calc": "d160ff9600c87999",
+  "narr": "4afb04c3ad8ff383",
+  "aval": "1ffd233dd50d7aee",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "808cedd618c0999d",
+  "visao": "dd540ecbdaf31027",
+  "pdf": "ba702429c1ac1437"
+ },
+ "c161": {
+  "calc": "88b1d45f51f68484",
+  "narr": "20fddfe62fd85873",
+  "aval": "090d9a15700a537a",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "7e44a5fed320383d",
+  "visao": "e21f4d364c2f8d53",
+  "pdf": "289fd92d03c65cfe"
+ },
+ "c162": {
+  "calc": "d6708ee75da7db6f",
+  "narr": "6ee88910b741c7c7",
+  "aval": "c2c59c45671dda4a",
+  "perfis": "f1d2ee9a2117cb34",
+  "seg": "151ca136ba5570f0",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "af45cb33b8e02267"
+ },
+ "c163": {
+  "calc": "b616d1b083368308",
+  "narr": "c3b5b3d747519b1d",
+  "aval": "e06d17b3d0661546",
+  "perfis": "8467c371e71040e6",
+  "seg": "9c7ae171b03b21c7",
+  "visao": "08377f642d5136d0",
+  "pdf": "c350d91ef3846f57"
+ },
+ "c164": {
+  "calc": "089c44145dcf9fb8",
+  "narr": "2407a7666a95849d",
+  "aval": "b701304227cabaa5",
+  "perfis": "ff88ec2a1fbbafd9",
+  "seg": "baa48516313d2844",
+  "visao": "08377f642d5136d0",
+  "pdf": "ef0e2a056db939d1"
+ },
+ "c165": {
+  "calc": "6f0355a55f98a5f7",
+  "narr": "a516878bf7d7552b",
+  "aval": "89619e420323f9d7",
+  "perfis": "165acf12bed15f64",
+  "seg": "89a98f5be861cb56",
+  "visao": "debabfb5929ec0eb",
+  "pdf": "0b305da8bdc2357f"
+ },
+ "c166": {
+  "calc": "2d68bad17e2c4c26",
+  "narr": "f10698b4eabd3bda",
+  "aval": "8c974a136f633a95",
+  "perfis": "1d38dda4baf29afb",
+  "seg": "937b8f09627ef7ac",
+  "visao": "968f1c2afa3271fe",
+  "pdf": "6ac7d3dfce3ebc50"
+ },
+ "c167": {
+  "calc": "0102d1dc6e3206e7",
+  "narr": "5488c5bd7b0aabca",
+  "aval": "0708b2407b3dbd22",
+  "perfis": "05de98c781c324bf",
+  "seg": "146372afe7d7a990",
+  "visao": "a962dd47545f0db1",
+  "pdf": "0d2752f2ba9d3000"
+ },
+ "c168": {
+  "calc": "7aad99dc290e2561",
+  "narr": "cfdaebcda8d1dd40",
+  "aval": "0849e13dce38c9e0",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "b183597905954503",
+  "visao": "189e33fdf8ac0d43",
+  "pdf": "ebd39b29cbb6e889"
+ },
+ "c169": {
+  "calc": "1f64e45f98d1abb1",
+  "narr": "08c0621f73215b20",
+  "aval": "ad98b9bf83b40606",
+  "perfis": "e392511040031bf2",
+  "seg": "cda7292b49d13b3b",
+  "visao": "1ac8ebd747494415",
+  "pdf": "8673f47e3c5d747d"
+ },
+ "c170": {
+  "calc": "23c16f08ff776e82",
+  "narr": "4bc7834d24182d66",
+  "aval": "0ce7c2df0559e388",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "76c0de35caea9e33",
+  "visao": "cae2e236fc746ffa",
+  "pdf": "e318069b0692c87f"
+ },
+ "c171": {
+  "calc": "d21789f899a9b323",
+  "narr": "d4905c4f8ef29572",
+  "aval": "e76f9ad9c3c3c51a",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "a885b76aacef6c17",
+  "visao": "b083f4eb4d31f9e5",
+  "pdf": "d319f5606d88e661"
+ },
+ "c172": {
+  "calc": "ebf10b67966a4dd0",
+  "narr": "be9bfc4557fa32d0",
+  "aval": "4847a71235db6330",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "81fd53fa425124b2",
+  "visao": "daf40d9f893d221c",
+  "pdf": "919987bd34f15367"
+ },
+ "c173": {
+  "calc": "271ed06362f56f3b",
+  "narr": "aaae397e10506750",
+  "aval": "ee6b2b27e1aa6bb1",
+  "perfis": "165acf12bed15f64",
+  "seg": "a4b49055f0149778",
+  "visao": "017aacc1499f5c30",
+  "pdf": "8037fcb90887b180"
+ },
+ "c174": {
+  "calc": "cb71a2e51dc0c0d7",
+  "narr": "83d21102a011ff55",
+  "aval": "1d7f041f786d39e9",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "a3c5a8ed8ff175d8",
+  "visao": "0769e89e35682bf3",
+  "pdf": "7631b2070afa4fc3"
+ },
+ "c175": {
+  "calc": "d0794d3b7ee6fad9",
+  "narr": "8fe84e8f4093f106",
+  "aval": "9c15d3ce1b548c4c",
+  "perfis": "e392511040031bf2",
+  "seg": "7388d7cbc2ab12f2",
+  "visao": "017aacc1499f5c30",
+  "pdf": "bfdcccd5f0c2eb50"
+ },
+ "c176": {
+  "calc": "fc1582640a536348",
+  "narr": "1c9191f4f3bd733a",
+  "aval": "4058473e9b9d756e",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "a1e9feab8c2b4204",
+  "visao": "017aacc1499f5c30",
+  "pdf": "2d5813a942db9e3b"
+ },
+ "c177": {
+  "calc": "7c8549ab9b309a4e",
+  "narr": "445ec33ab3d26a43",
+  "aval": "4587228712649ee8",
+  "perfis": "f56196f9e08ae117",
+  "seg": "c6d35fa197cb6da6",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "32f1cd9b9db66070"
+ },
+ "c178": {
+  "calc": "0242ff3e5847429d",
+  "narr": "ace3a7d3bcfe921e",
+  "aval": "45f7bf6122aaed9c",
+  "perfis": "4006b091d7206d21",
+  "seg": "dfbc6b8abd0c3609",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "0445f0edffeed838"
+ },
+ "c179": {
+  "calc": "ee1596fc9505c8a5",
+  "narr": "e9817b7df76edc8c",
+  "aval": "7be53c3fadfa118f",
+  "perfis": "e392511040031bf2",
+  "seg": "322291da91f5fac1",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "f95e0e625def34e7"
+ },
+ "c180": {
+  "calc": "363f80022b4acfb5",
+  "narr": "96883127546f2fdf",
+  "aval": "594b7ddddd178797",
+  "perfis": "f56196f9e08ae117",
+  "seg": "439743f27e195edb",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "9d21621c1e768f56"
+ },
+ "c181": {
+  "calc": "758a219a158d209c",
+  "narr": "c2ae7e5641ce7a05",
+  "aval": "4f5f4e15f2b8d2d9",
+  "perfis": "05de98c781c324bf",
+  "seg": "c31611b3f18e3986",
+  "visao": "0962017f002c66dd",
+  "pdf": "18f901b2fe789e46"
+ },
+ "c182": {
+  "calc": "d8c370ec2a04b59b",
+  "narr": "d653c7648081cb4a",
+  "aval": "2e1d30694d67944d",
+  "perfis": "4006b091d7206d21",
+  "seg": "8018a7d689a84c6d",
+  "visao": "69cf067d249684bb",
+  "pdf": "4ce15d55657b974d"
+ },
+ "c183": {
+  "calc": "6dd63ef9f7604eee",
+  "narr": "063d2fb5b13fe8f0",
+  "aval": "4f6d429e4d89d8f2",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "d595c7729d56ad9c",
+  "visao": "082601c7417d8e98",
+  "pdf": "3beabfbd67dfdbec"
+ },
+ "c184": {
+  "calc": "11e17340d7f01fa4",
+  "narr": "4abeb2178405598d",
+  "aval": "a7e8dafae0788e9c",
+  "perfis": "05de98c781c324bf",
+  "seg": "52845a76ea137c9e",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "6d8359dafe49c2bd"
+ },
+ "c185": {
+  "calc": "ca34de1dd3c25506",
+  "narr": "6752a7f68b088504",
+  "aval": "50f10e385a865cd9",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "2f834d151df7e75f",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "90901d2794219b28"
+ },
+ "c186": {
+  "calc": "c8496425693d3ec7",
+  "narr": "292ea3b88db94c6e",
+  "aval": "83e4418fe280b4c1",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "74831842a12e8a41",
+  "visao": "d056fcb5caea58e7",
+  "pdf": "fe3d296fa3becf26"
+ },
+ "c187": {
+  "calc": "8f6b942c41faabbc",
+  "narr": "580542f9a8bea92f",
+  "aval": "646647cc300f1da4",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "bddf57d15039f7e2",
+  "visao": "082601c7417d8e98",
+  "pdf": "647c0b8de1177a6c"
+ },
+ "c188": {
+  "calc": "6d5138c969c14819",
+  "narr": "439d9e4f2b60c73b",
+  "aval": "c9a323a272146184",
+  "perfis": "f56196f9e08ae117",
+  "seg": "c8b5383a4cb37ae4",
+  "visao": "29e6597d80230fcf",
+  "pdf": "8fdc208d941b4421"
+ },
+ "c189": {
+  "calc": "017aab322613aef0",
+  "narr": "3d7b5b51e842ed50",
+  "aval": "291de32067e86786",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "52e4da577f5bd998",
+  "visao": "4266927586650372",
+  "pdf": "39388e0e9db8c6b0"
+ },
+ "c190": {
+  "calc": "1e0cd82db34e29ce",
+  "narr": "aa5b9349a2a9b222",
+  "aval": "bd76bcdd72076373",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "c11becbc1f7b9a1a",
+  "visao": "c432230df0bf9682",
+  "pdf": "aacce8e31cad55d1"
+ },
+ "c191": {
+  "calc": "7486d3837a7eadab",
+  "narr": "2949403135d9536d",
+  "aval": "b3d9f9f4e3e14a08",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "59ed9589c5ee2a6f",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "da9755f543355a9e"
+ },
+ "c192": {
+  "calc": "778a7d9b4a4c3f15",
+  "narr": "b03ca13e78d56e84",
+  "aval": "f258084907eb5068",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "a6f3ffd3a6ff819b",
+  "visao": "6eea5b8cd8e1c975",
+  "pdf": "8a9b406ecbfdfe12"
+ },
+ "c193": {
+  "calc": "bd79beb60b38c1c6",
+  "narr": "93440967ac759b22",
+  "aval": "75c9ac9cef3e2af9",
+  "perfis": "f56196f9e08ae117",
+  "seg": "f98be0967037d175",
+  "visao": "1bceee9b20c8b125",
+  "pdf": "02414c81095a9e0b"
+ },
+ "c194": {
+  "calc": "61712f8d7e9d3ea2",
+  "narr": "ca62731fd8dc24c5",
+  "aval": "92d2ee9c5a8b057e",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "95e74630ba23de16",
+  "visao": "e4733ea5692ab7b7",
+  "pdf": "76c2a33968e14416"
+ },
+ "c195": {
+  "calc": "a8eee54c9846b6de",
+  "narr": "cec75b3e760ba27b",
+  "aval": "8f1f1391a8adcf40",
+  "perfis": "e392511040031bf2",
+  "seg": "fc0e71334c8d78f6",
+  "visao": "204183e16582fb23",
+  "pdf": "7ae67e27432029e1"
+ },
+ "c196": {
+  "calc": "867f55abaf6e8787",
+  "narr": "89d680f8b5eebecc",
+  "aval": "2644b2c1b3162c73",
+  "perfis": "05de98c781c324bf",
+  "seg": "3a741f7058beec52",
+  "visao": "37a397f5e60c6696",
+  "pdf": "ed0cf70dd430bb45"
+ },
+ "c197": {
+  "calc": "8d9a526143510a7e",
+  "narr": "da38fb4dafa86faf",
+  "aval": "e9e6f6fc95970919",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "f26411467b9d6a18",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "51840379a57e3ff0"
+ },
+ "c198": {
+  "calc": "68ecc2ead0131a2e",
+  "narr": "1ad3afa3021417d2",
+  "aval": "c5521f510bff99a9",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "1e1b992ad7c0917e",
+  "visao": "f4203c7da832941b",
+  "pdf": "8e4f3ec696e5e4df"
+ },
+ "c199": {
+  "calc": "ffaf45cfa482ba0e",
+  "narr": "fdb45d72a585f6ee",
+  "aval": "6014bee19c692a9b",
+  "perfis": "f56196f9e08ae117",
+  "seg": "2cd5ac9a9725189d",
+  "visao": "4c6cdf9c6f3d3166",
+  "pdf": "8f5898fc972de379"
+ },
+ "c200": {
+  "calc": "d64a0dba5ca94d80",
+  "narr": "e5a41c6a9d71fa09",
+  "aval": "1e7afdf881f8b6c6",
+  "perfis": "9cef3ad6a7487798",
+  "seg": "262b9ef610fb04ac",
+  "visao": "0cbf661728c1add0",
+  "pdf": "f92df59d67d87607"
+ },
+ "c201": {
+  "calc": "07bca911a671cc66",
+  "narr": "f4a446e8586a7595",
+  "aval": "83aaeab466e3fa73",
+  "perfis": "4006b091d7206d21",
+  "seg": "c0049a457a529a07",
+  "visao": "55d0ef2836b8b61d",
+  "pdf": "6a7f2ffa6a10744e"
+ },
+ "c202": {
+  "calc": "1e3d77749d44c797",
+  "narr": "5d1da3e61c7bff9f",
+  "aval": "22248a17191edd7b",
+  "perfis": "e458b6c9eb336446",
+  "seg": "6023b355ea0b4d08",
+  "visao": "4b529181c1062938",
+  "pdf": "bc8bc6b0cc42a103"
+ },
+ "c203": {
+  "calc": "292c92ede6590b6e",
+  "narr": "46adb840f239620f",
+  "aval": "62d83f3ad487fad1",
+  "perfis": "12557d8f36367aa1",
+  "seg": "2ed1ed13bba27449",
+  "visao": "a00595b000cd051f",
+  "pdf": "b7ec0cf9b1de7033"
+ },
+ "c204": {
+  "calc": "17c92a0ec754c702",
+  "narr": "7fe3138fed6b994e",
+  "aval": "5b00d43020ce27f0",
+  "perfis": "165acf12bed15f64",
+  "seg": "4ee0c6950672e34f",
+  "visao": "8c78b68a72140016",
+  "pdf": "a5da02762731cdbb"
+ },
+ "c205": {
+  "calc": "773b94aecc82b0cc",
+  "narr": "0285ccfb3eb18a04",
+  "aval": "74d72c00b8307112",
+  "perfis": "f56196f9e08ae117",
+  "seg": "08f89650d53f9de0",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "a582becbdd92da42"
+ },
+ "c206": {
+  "calc": "8761f326fb219fc2",
+  "narr": "befb14026aca6cc7",
+  "aval": "108169687b5233e5",
+  "perfis": "f56196f9e08ae117",
+  "seg": "5367d37feea0d81d",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "5b951f9de94fe66a"
+ },
+ "c207": {
+  "calc": "04d5ecc6e07dea3c",
+  "narr": "0778ae38691d18ca",
+  "aval": "13c56f1ceafd8697",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "229dd37a028da763",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "0d153c90a139a967"
+ },
+ "c208": {
+  "calc": "f755a1ed08ea5e3b",
+  "narr": "f2f91680342169c6",
+  "aval": "e5cfcb04274fdb10",
+  "perfis": "e392511040031bf2",
+  "seg": "dc4993c7e5fa075e",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "9af7aa2c434c508f"
+ },
+ "c209": {
+  "calc": "a0d8060301d207dd",
+  "narr": "83dcaec6bb14c245",
+  "aval": "f1756354f1f6a869",
+  "perfis": "05de98c781c324bf",
+  "seg": "8e8ee0757b96e474",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "730469bf6e0ffad3"
+ },
+ "c210": {
+  "calc": "15839944adaa4d5a",
+  "narr": "8d56d30624557862",
+  "aval": "dcbb6e9dcecafaf9",
+  "perfis": "e392511040031bf2",
+  "seg": "118ecdfdb483c0d7",
+  "visao": "f61856cbf8047ec7",
+  "pdf": "d3a5ca56e8621bb5"
+ },
+ "c211": {
+  "calc": "30e3c124e50ff37f",
+  "narr": "00c456c58dcf2262",
+  "aval": "0cc7b2fa5d5ce546",
+  "perfis": "e392511040031bf2",
+  "seg": "057f6975eeb1aa96",
+  "visao": "589dd57c5364774b",
+  "pdf": "a9c950264ba08388"
+ },
+ "c212": {
+  "calc": "f8b48201699edfd5",
+  "narr": "e79c5379221ada1a",
+  "aval": "9c7eb1d67ccc9c01",
+  "perfis": "05de98c781c324bf",
+  "seg": "195256bbc398d281",
+  "visao": "08377f642d5136d0",
+  "pdf": "5db866470fa32052"
+ },
+ "c213": {
+  "calc": "da1779a3da75bcaf",
+  "narr": "3d8890cff553f0d0",
+  "aval": "51782352d8cb0759",
+  "perfis": "e458b6c9eb336446",
+  "seg": "17526360c26d1228",
+  "visao": "c0699e210819898b",
+  "pdf": "acb16b328312c9c5"
+ },
+ "c214": {
+  "calc": "fdc75d7f319f4a80",
+  "narr": "d7f9bb6d4f790ec1",
+  "aval": "e4685b3669f40751",
+  "perfis": "e392511040031bf2",
+  "seg": "1ce942a3fca2fd03",
+  "visao": "eb48ddb1f8068eff",
+  "pdf": "e6d215848d5b850b"
+ },
+ "c215": {
+  "calc": "4f74bd33dcad3bd3",
+  "narr": "4f25e53f146368c3",
+  "aval": "a1c76dcc441dd35c",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "c1849df4776ae8f8",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "82f084bc3e1b166d"
+ },
+ "c216": {
+  "calc": "2ae3fc27a20687db",
+  "narr": "3a624d4b2387645f",
+  "aval": "5d82f87f096b6950",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "879b707c288ddbac",
+  "visao": "0f2c82bbb99f4e4a",
+  "pdf": "707c6cfeb58c8a6a"
+ },
+ "c217": {
+  "calc": "608ac0fcd68fcf85",
+  "narr": "5aada1ae39b89c73",
+  "aval": "db8f333df82c92c7",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "5f30cd7044b01cba",
+  "visao": "8325624cd96cee8a",
+  "pdf": "6eeef5f8ebfd3afb"
+ },
+ "c218": {
+  "calc": "faa53f5fcdf80012",
+  "narr": "7421544a01c81c44",
+  "aval": "2ea7a3c1a2ab9efa",
+  "perfis": "c28f1f08eacde591",
+  "seg": "3a40619274cb4ea0",
+  "visao": "b2415199d6a02669",
+  "pdf": "4c09f7877b015a67"
+ },
+ "c219": {
+  "calc": "45f6087fb41fdc97",
+  "narr": "eba955c6bdcc79e5",
+  "aval": "21b8889de3ab9651",
+  "perfis": "4006b091d7206d21",
+  "seg": "b226e955caf25b28",
+  "visao": "828b1fbca280f39d",
+  "pdf": "674f0800a649d855"
+ },
+ "c220": {
+  "calc": "49afce3c87c196aa",
+  "narr": "99e1e6bf68f0696b",
+  "aval": "211bf86f0535cda5",
+  "perfis": "38a8634d766114bd",
+  "seg": "47d508a4dfb61728",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "e86c202808d10be6"
+ },
+ "c221": {
+  "calc": "b64f57e5175287ae",
+  "narr": "e51487bb92792674",
+  "aval": "d70aaafcab69f1cd",
+  "perfis": "cc59d05f957a0d9d",
+  "seg": "e3951bb5f118b626",
+  "visao": "1ba0a4a5cc569c32",
+  "pdf": "2f8b975d21d72e49"
+ },
+ "c222": {
+  "calc": "02ff4f764e138a70",
+  "narr": "740cac92404e31e0",
+  "aval": "a611c5b8de26b1e6",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "c8124791ef094940",
+  "visao": "aa9dd5c6bea5ea8d",
+  "pdf": "69ca6bb58c82cb4d"
+ },
+ "c223": {
+  "calc": "f2d2e433d5e2d123",
+  "narr": "e264f56bc18f1ef6",
+  "aval": "de2964a47fd2ccab",
+  "perfis": "ae40a52562ae6285",
+  "seg": "03111b79c1fe7d70",
+  "visao": "a962dd47545f0db1",
+  "pdf": "ec96c7608eb28ebe"
+ },
+ "c224": {
+  "calc": "7aeeb88a37487e03",
+  "narr": "5bf5044f71714dde",
+  "aval": "b41db7c093748bb2",
+  "perfis": "822a3b555186c834",
+  "seg": "d2bf142ba84de854",
+  "visao": "e1a361c32a367fde",
+  "pdf": "c8a4dae6817787a7"
+ },
+ "c225": {
+  "calc": "ff74346112b0ca13",
+  "narr": "1bcdbd36e77487bf",
+  "aval": "7d6d99809efc1777",
+  "perfis": "f56196f9e08ae117",
+  "seg": "d045f799b8e75323",
+  "visao": "22eee54261be2864",
+  "pdf": "e12b0d95a5ae75fd"
+ },
+ "c226": {
+  "calc": "4852cfd3bc37007b",
+  "narr": "3b92befb132626cb",
+  "aval": "9ce2c9f0c64a2b79",
+  "perfis": "4250ba53dcd7bb8b",
+  "seg": "b295c42fbfe8304c",
+  "visao": "b1ee065f0d3b57ae",
+  "pdf": "cbd420b3e13a4e42"
+ },
+ "c227": {
+  "calc": "c08c53008b0b289e",
+  "narr": "461b5a9b1b0b6cfa",
+  "aval": "d17e22fa9daa7925",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "a92a8bba9f22a3cc",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "2c533198e5492b32"
+ },
+ "c228": {
+  "calc": "9e1b971a8f496e26",
+  "narr": "29411d7f496fe7dc",
+  "aval": "7b7c9d834e2402a3",
+  "perfis": "1d38dda4baf29afb",
+  "seg": "7a5f5db5ba5e067b",
+  "visao": "c0699e210819898b",
+  "pdf": "f970d7826b8a26db"
+ },
+ "c229": {
+  "calc": "870088b713ea4bfd",
+  "narr": "fc2d5940add8512c",
+  "aval": "9d81f00756cbdb27",
+  "perfis": "caf3c2bd78bc4a3e",
+  "seg": "b74ae3c416148dd6",
+  "visao": "6bdd71bc7beeb724",
+  "pdf": "ea3a10f6c1047009"
+ },
+ "c230": {
+  "calc": "c6c244dbd69e1b9d",
+  "narr": "520fe4b469a36061",
+  "aval": "3b66923261e28008",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "e3e46e9e8740f37f",
+  "visao": "b38f180ef0b120c1",
+  "pdf": "deaace1b807cf5d3"
+ },
+ "c231": {
+  "calc": "131d8588a21c41ae",
+  "narr": "4d5fade15990e265",
+  "aval": "0e2024b94ad8f368",
+  "perfis": "4006b091d7206d21",
+  "seg": "7d8bbe8a10b7574e",
+  "visao": "ee1b2d6403b82a98",
+  "pdf": "d65d922b8bf33a4e"
+ },
+ "c232": {
+  "calc": "eedb70feb2aac6fa",
+  "narr": "f79851f58890b7c2",
+  "aval": "9a6b75668cb7f9a0",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "c2245cf3da23a306",
+  "visao": "2b6a9da8030c93bf",
+  "pdf": "e3d4b55e786d4a9f"
+ },
+ "c233": {
+  "calc": "7be045674fc09452",
+  "narr": "f080d8eeff53d600",
+  "aval": "52df1738260bd42a",
+  "perfis": "f56196f9e08ae117",
+  "seg": "a1af8dd993af1f1d",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "0b58d082079781d7"
+ },
+ "c234": {
+  "calc": "20e038484ac13143",
+  "narr": "3e7c6b4214ff3b77",
+  "aval": "70bcf560407d998e",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "7825809d0e741e61",
+  "visao": "9a93d90a34dcd051",
+  "pdf": "e5ee10f9ecae45f5"
+ },
+ "c235": {
+  "calc": "67afbe02dac04d3c",
+  "narr": "5a2f832f5fc1f242",
+  "aval": "e924346399fd81c1",
+  "perfis": "f56196f9e08ae117",
+  "seg": "8fdb51ff1f12f78e",
+  "visao": "0fbd466f34e5900c",
+  "pdf": "2ec5ea3b2e354425"
+ },
+ "c236": {
+  "calc": "f2e4600455789a70",
+  "narr": "b2c9ea5b93a664d0",
+  "aval": "8d3f5fa87b49047a",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "9e6f05facd833611",
+  "visao": "082601c7417d8e98",
+  "pdf": "83aa80b8c4b4d4e0"
+ },
+ "c237": {
+  "calc": "af2554628c9184ed",
+  "narr": "60125da0b4adbb94",
+  "aval": "88e978f565721777",
+  "perfis": "a378e52a51cec597",
+  "seg": "1528d2f7ea490ffd",
+  "visao": "41f1ae406359263e",
+  "pdf": "3b55dc2976c61e6a"
+ },
+ "c238": {
+  "calc": "91e7be4cdee7bc1e",
+  "narr": "675637a4b518925d",
+  "aval": "bbddd090e3d5110d",
+  "perfis": "b0231dc2fd751da4",
+  "seg": "8a6796bc82992547",
+  "visao": "6bdd71bc7beeb724",
+  "pdf": "51f17bbe783fc78e"
+ },
+ "c239": {
+  "calc": "1805e9c99394a1e8",
+  "narr": "f04c2efbca8bde29",
+  "aval": "d1628bb8138bda66",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "c37dc3a2e8b2a806",
+  "visao": "878409ba562e1e30",
+  "pdf": "3fa95302cc54f5fa"
+ },
+ "c240": {
+  "calc": "a50d9266e8c137ac",
+  "narr": "c4b3327a08327857",
+  "aval": "8c9b7564afecb871",
+  "perfis": "cc59d05f957a0d9d",
+  "seg": "ef109f20ca57c18f",
+  "visao": "08377f642d5136d0",
+  "pdf": "47f5e67eab373944"
+ },
+ "c241": {
+  "calc": "f73550505923436b",
+  "narr": "2977c6849589fa77",
+  "aval": "a6d34ee3b3e4933d",
+  "perfis": "4006b091d7206d21",
+  "seg": "27b29ba27002cce4",
+  "visao": "62dc8784999aa8d9",
+  "pdf": "a5769a7dd8bd4a21"
+ },
+ "c242": {
+  "calc": "da510a25a1a0f5e4",
+  "narr": "05d0947b79b6644a",
+  "aval": "9daada23548c84e6",
+  "perfis": "4006b091d7206d21",
+  "seg": "0394a6791f23578f",
+  "visao": "61ee611c6a3707a8",
+  "pdf": "3c3bfe05844e703a"
+ },
+ "c243": {
+  "calc": "779efad18ac713a8",
+  "narr": "f260af40cdb16e38",
+  "aval": "3db89908ac12ca7a",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "844e03f5080d0eaf",
+  "visao": "91492d48f55f7239",
+  "pdf": "e462a1b8e6b9f501"
+ },
+ "c244": {
+  "calc": "a57543e7860d4ffe",
+  "narr": "c818778b20c8c328",
+  "aval": "fc5965a4b2391b8d",
+  "perfis": "d087b3d275de2f0f",
+  "seg": "8f5013a326538172",
+  "visao": "772c42889df85f85",
+  "pdf": "5e9d1a76e72e5856"
+ },
+ "c245": {
+  "calc": "41df2587482b21bf",
+  "narr": "a613af05d4438ea7",
+  "aval": "57650a7541975d4a",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "790486a7dbaf688b",
+  "visao": "8c78b68a72140016",
+  "pdf": "7d894a8f9e811400"
+ },
+ "c246": {
+  "calc": "4c02502859112aca",
+  "narr": "30398cc1450d62a9",
+  "aval": "81405d2b7181b417",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "88afadd628b2e197",
+  "visao": "189e33fdf8ac0d43",
+  "pdf": "5ee3d8d6f84ec8bd"
+ },
+ "c247": {
+  "calc": "370b1882cfdba41a",
+  "narr": "784a081c06ff8e8c",
+  "aval": "0bfa82d8401b8099",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "e3799a70dd112d97",
+  "visao": "a7b23069521aeca7",
+  "pdf": "2108b1731d9ac2a2"
+ },
+ "c248": {
+  "calc": "fd0c6a8e19f9d76f",
+  "narr": "4778707a21dfecbd",
+  "aval": "c8bcb5767c838b60",
+  "perfis": "eac529a322588029",
+  "seg": "7c4438fe582853cb",
+  "visao": "5c2ad338ea20280d",
+  "pdf": "b9d45bd5e9dbf656"
+ },
+ "c249": {
+  "calc": "7f81129c6cb121ca",
+  "narr": "de0d118d4c7af19b",
+  "aval": "fc42a09939dddce6",
+  "perfis": "e392511040031bf2",
+  "seg": "b841f4267ba0f234",
+  "visao": "79d1848f56259598",
+  "pdf": "77573828daceabbb"
+ },
+ "c250": {
+  "calc": "2561873a7d789bae",
+  "narr": "3d0f1d6ca2ab266e",
+  "aval": "d4bb008b2809fac7",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "3f2c3b8d941ef925",
+  "visao": "51b6385e37edf44c",
+  "pdf": "71ad83d96bb84a1f"
+ },
+ "c251": {
+  "calc": "bd2e3532a28f5d46",
+  "narr": "8008c31ee31d985f",
+  "aval": "28b6acae0e020473",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "e013b1ae5bdd20c0",
+  "visao": "da06fcbf79116d8f",
+  "pdf": "7846d5ee5ccc93ea"
+ },
+ "c252": {
+  "calc": "0d07b25b701da4ca",
+  "narr": "10d60cb6f6083a31",
+  "aval": "08749ad9d97903ed",
+  "perfis": "f56196f9e08ae117",
+  "seg": "3aca1729a885acd0",
+  "visao": "d80a4980ee5d34b9",
+  "pdf": "0b3d43837f10d41f"
+ },
+ "c253": {
+  "calc": "8949b8350db9eae1",
+  "narr": "d29b33d7f037a736",
+  "aval": "e80a133c338c97cb",
+  "perfis": "e392511040031bf2",
+  "seg": "6376a7313308aeac",
+  "visao": "a89b572e696f0bdf",
+  "pdf": "09d15b8f0c429af7"
+ },
+ "c254": {
+  "calc": "02492867527c7084",
+  "narr": "529dc0db1c04c4d8",
+  "aval": "a4ca60e6ce2ce8af",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "6afcd127d6f4c7ef",
+  "visao": "aa9dd5c6bea5ea8d",
+  "pdf": "6e4202ec38672cc1"
+ },
+ "c255": {
+  "calc": "516f80f1293cb0f4",
+  "narr": "99096579dfad5e46",
+  "aval": "49e4890722e12ad3",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "2364e4cee5970c0b",
+  "visao": "08377f642d5136d0",
+  "pdf": "f21cd5e214def0e2"
+ },
+ "c256": {
+  "calc": "c6dc010ad9fcd5f6",
+  "narr": "0dacdc273b01fcc9",
+  "aval": "86fc9f8a305c16cf",
+  "perfis": "4006b091d7206d21",
+  "seg": "2a62f10cd9ae23b1",
+  "visao": "2c590662cc6dcd5c",
+  "pdf": "0ea8ccf59e1663c8"
+ },
+ "c257": {
+  "calc": "6225b74c646a6d1e",
+  "narr": "c122576ebcbd60df",
+  "aval": "b89d3a7819480352",
+  "perfis": "f56196f9e08ae117",
+  "seg": "02e4297dbd9fc94d",
+  "visao": "0c49b1133b542428",
+  "pdf": "c6e0dffc5d9364e6"
+ },
+ "c258": {
+  "calc": "b9dc4871254f7b8a",
+  "narr": "11d2b51e3832025e",
+  "aval": "f193cb2a1dc7b2f6",
+  "perfis": "05de98c781c324bf",
+  "seg": "53833fe55603d555",
+  "visao": "64bb064c51acda27",
+  "pdf": "2e6b56deeab8d325"
+ },
+ "c259": {
+  "calc": "07b931a1212f70c9",
+  "narr": "ccc677b051b822f8",
+  "aval": "c5085db1a76ced9a",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "3c88161fe44701cf",
+  "visao": "af17521cff6fd469",
+  "pdf": "14a65b2a47ed0b47"
+ },
+ "c260": {
+  "calc": "4b5682b34e05905e",
+  "narr": "4fc5bd0ab29e2489",
+  "aval": "b08eb73dba33ac55",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "57718e3a805a9905",
+  "visao": "d7f6f07d1ffe0c61",
+  "pdf": "a3c98a0651601265"
+ },
+ "c261": {
+  "calc": "7ae4e2fc98a04363",
+  "narr": "a1a4dabb52cb67b2",
+  "aval": "809eddc7139dfe27",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "809140dc9b42616a",
+  "visao": "a00595b000cd051f",
+  "pdf": "cbf96e20e4bc3ca6"
+ },
+ "c262": {
+  "calc": "69203239f6b9c7dd",
+  "narr": "5dc7602c974ff2dd",
+  "aval": "d45eba1dbd43b49a",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "ff46b09ec9609cc4",
+  "visao": "35daa7e2d71e2df6",
+  "pdf": "e3be3ca6e2453cd1"
+ },
+ "c263": {
+  "calc": "95fabd0cc829f3da",
+  "narr": "fc397ddb5bc246f9",
+  "aval": "0934b34c6a4f2151",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "57b77d6e45330c7c",
+  "visao": "a6083066d1e66319",
+  "pdf": "cb45b8ac9591fd5d"
+ },
+ "c264": {
+  "calc": "eeed8fb96206cd4a",
+  "narr": "52d73e5ab25194b7",
+  "aval": "6f963d2f78514369",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "e9852bff2525fa03",
+  "visao": "cd1b36c862188be0",
+  "pdf": "a6f56bfa7d3893f7"
+ },
+ "c265": {
+  "calc": "0a1491f231be1aa6",
+  "narr": "9f17a3b986bf7168",
+  "aval": "85d7e74c79fa7736",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "79d8e56dec3c32c2",
+  "visao": "9964a2c7f4d559fa",
+  "pdf": "ddbda7188f1b1c69"
+ },
+ "c266": {
+  "calc": "9259c5aea569720a",
+  "narr": "942fd18445825bd9",
+  "aval": "77871e7cd5db4914",
+  "perfis": "f1d2ee9a2117cb34",
+  "seg": "62522e2a975e1652",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "cd3db5f5b8abac00"
+ },
+ "c267": {
+  "calc": "2460b8e7d59ef3bb",
+  "narr": "16c4283e43f22afb",
+  "aval": "630f1b23057fbab2",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "b7c093de0e31403e",
+  "visao": "35daa7e2d71e2df6",
+  "pdf": "6e27b674df28e930"
+ },
+ "c268": {
+  "calc": "8122ca9649eeffda",
+  "narr": "ab79c3af208575b7",
+  "aval": "fa772d8bcc8057f8",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "9df3b2758e25ebfa",
+  "visao": "ac7893f0f511d493",
+  "pdf": "c7f7ce58ae112c04"
+ },
+ "c269": {
+  "calc": "74829842f652fb9a",
+  "narr": "185a310b9677d6a9",
+  "aval": "def655ed92823ad0",
+  "perfis": "8467c371e71040e6",
+  "seg": "835994b2b79b412e",
+  "visao": "a0c28d4be76667b6",
+  "pdf": "18410af325bee412"
+ },
+ "c270": {
+  "calc": "b3426d97d0dd32bc",
+  "narr": "a5b9ecdfa0fc0ef5",
+  "aval": "dad00dec10a19f0b",
+  "perfis": "4006b091d7206d21",
+  "seg": "0068f3dd7f79a2ba",
+  "visao": "ebb6b222654ee20f",
+  "pdf": "61faf5212397335f"
+ },
+ "c271": {
+  "calc": "408a757846260233",
+  "narr": "6eca4c1556e7b382",
+  "aval": "c80eb3549c339695",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "e442035e52bdde41",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "acb9bc66fa9f1eab"
+ },
+ "c272": {
+  "calc": "c1d114ae235841d9",
+  "narr": "74e259440c9823d5",
+  "aval": "fc895cfcddbd0afc",
+  "perfis": "05de98c781c324bf",
+  "seg": "20414e8cdfbfe68b",
+  "visao": "017aacc1499f5c30",
+  "pdf": "8f78e00a0ae43d9e"
+ },
+ "c273": {
+  "calc": "65b4a6da35f61117",
+  "narr": "0c9948b2f5957c79",
+  "aval": "0ec0cfeceaf4ee48",
+  "perfis": "e392511040031bf2",
+  "seg": "ee7407c9fd6391fd",
+  "visao": "2cf4285d04cee42c",
+  "pdf": "c61c26ee90f1fa88"
+ },
+ "c274": {
+  "calc": "e8e5431d5a34c8d7",
+  "narr": "ed3ac805b5c92949",
+  "aval": "0f94f4d58b91c6fd",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "dca21d95fc677300",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "c1eb08817280771c"
+ },
+ "c275": {
+  "calc": "f10589c2d1ed4353",
+  "narr": "aabe25b024efd328",
+  "aval": "da5e699a3541df10",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "8d5c4d32ed12158d",
+  "visao": "19dcb78848751d03",
+  "pdf": "f1081d46a10fe3ec"
+ },
+ "c276": {
+  "calc": "e53b1de8e412b661",
+  "narr": "4dd1645faf2dfb4d",
+  "aval": "60dcf81c4a39ce67",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "670ac5c7bc1cc434",
+  "visao": "0769e89e35682bf3",
+  "pdf": "26629ee5dc6c1522"
+ },
+ "c277": {
+  "calc": "32ba4c3413f43e52",
+  "narr": "2be5d830b919273d",
+  "aval": "8d213a08ad58fe69",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "b64f421af98cbc29",
+  "visao": "cf64234992d172db",
+  "pdf": "8dcab33fb5bc8e56"
+ },
+ "c278": {
+  "calc": "d492872a24eba1ea",
+  "narr": "3ba83e84c7f1977e",
+  "aval": "66044fb0acaadbe0",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "99dfd061031a43a8",
+  "visao": "a7dac6eacdaa6ca1",
+  "pdf": "b5d19daf693a6315"
+ },
+ "c279": {
+  "calc": "bb0640ffa7c9f3c2",
+  "narr": "aed249c107e3866c",
+  "aval": "22e4cd37bbd293f6",
+  "perfis": "e392511040031bf2",
+  "seg": "ca250c07ab57bc2a",
+  "visao": "6a19f2d6d84d94c2",
+  "pdf": "f1178bc492a3bfb3"
+ },
+ "c280": {
+  "calc": "598f7c6a27b770bc",
+  "narr": "a23a70cf2e5800e2",
+  "aval": "bbd79279c2879ca2",
+  "perfis": "f56196f9e08ae117",
+  "seg": "558921ff8c0807fe",
+  "visao": "9fda2daadc71917a",
+  "pdf": "72ee5b0ef1101e1e"
+ },
+ "c281": {
+  "calc": "8ad9ec691d6e27be",
+  "narr": "2578e4437b713286",
+  "aval": "903ec3259926bbe5",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "04872cc6eac8e89d",
+  "visao": "50da307c53bc4a27",
+  "pdf": "ff068e312c9ec44a"
+ },
+ "c282": {
+  "calc": "9671c01441c4bafd",
+  "narr": "a7f1a4286cee5896",
+  "aval": "f2eac324057926bc",
+  "perfis": "e392511040031bf2",
+  "seg": "d50f92aa8935c32c",
+  "visao": "169f4e4358556bad",
+  "pdf": "1007455044d8e623"
+ },
+ "c283": {
+  "calc": "b6b6a196b96f6f33",
+  "narr": "610ff9c4ff35d6ba",
+  "aval": "6cf355e2de4df069",
+  "perfis": "eac529a322588029",
+  "seg": "620d72a472f1d57a",
+  "visao": "8c78b68a72140016",
+  "pdf": "838d96930cedb9ce"
+ },
+ "c284": {
+  "calc": "8721e93d61b15208",
+  "narr": "3001b225918b32a1",
+  "aval": "8c3f5b149a33ecec",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "66a47d7aa653c93c",
+  "visao": "c5d2fd1ff619f732",
+  "pdf": "59a0d2a899b1ad09"
+ },
+ "c285": {
+  "calc": "3d60cfae9396863b",
+  "narr": "7237cec0aab5c17c",
+  "aval": "3b136ac5e0ecf36d",
+  "perfis": "8467c371e71040e6",
+  "seg": "c7ea6f8ec8afe761",
+  "visao": "017aacc1499f5c30",
+  "pdf": "0d63eac12b50ae26"
+ },
+ "c286": {
+  "calc": "af1f3636dddab00d",
+  "narr": "0ef893204361eea1",
+  "aval": "344aa8973f4f8317",
+  "perfis": "4006b091d7206d21",
+  "seg": "2e54006f5a053383",
+  "visao": "fe7bf5cc3ba6b584",
+  "pdf": "1a1296ed96ec026b"
+ },
+ "c287": {
+  "calc": "2c3e8f0f3b10f80c",
+  "narr": "3c1a8f0db6c0dc3b",
+  "aval": "fde4ab313ef292b9",
+  "perfis": "a480c6f41c3e5a97",
+  "seg": "69bcc66099597ed6",
+  "visao": "2bf2d9de413252cb",
+  "pdf": "09e3389d47bfb8d2"
+ },
+ "c288": {
+  "calc": "0fd022a9851a7233",
+  "narr": "72dd5e37047cb943",
+  "aval": "4f517bc97003b2bf",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "d0679c70b192a20e",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "1bdcc0dcde9221c6"
+ },
+ "c289": {
+  "calc": "8a227ed07ccf6768",
+  "narr": "a2df6d35a27c8075",
+  "aval": "02560b86a99797d9",
+  "perfis": "eac529a322588029",
+  "seg": "57e194bc3be1b9f4",
+  "visao": "a962dd47545f0db1",
+  "pdf": "8989d7f4871b7b18"
+ },
+ "c290": {
+  "calc": "9fd688e3fda35898",
+  "narr": "9dfeb0d820e690d6",
+  "aval": "84afaad90dc771ab",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "8bbb73754b5ec805",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "0ac345b3e8fa1067"
+ },
+ "c291": {
+  "calc": "73c73ad193a2ba63",
+  "narr": "32fac42d16716dfe",
+  "aval": "adb061ea7322de46",
+  "perfis": "a378e52a51cec597",
+  "seg": "c57a939e2f9dfe06",
+  "visao": "d3795c5e69dd60b2",
+  "pdf": "d27a16751fccb471"
+ },
+ "c292": {
+  "calc": "49f1205c956a5fbb",
+  "narr": "1c279cf238853791",
+  "aval": "ca2a0ff101a38631",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "92e620eb547d249d",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "76d15c7433ae0049"
+ },
+ "c293": {
+  "calc": "720bb6aebdf6d5f6",
+  "narr": "21880e96446aafd4",
+  "aval": "3b70e3a4e91b1de9",
+  "perfis": "e458b6c9eb336446",
+  "seg": "dc3ae53a738aae22",
+  "visao": "3d956ed830073101",
+  "pdf": "847b6087dd21e4a3"
+ },
+ "c294": {
+  "calc": "62ad2f174406b7ff",
+  "narr": "631c28b253a35250",
+  "aval": "5420f023d4eb6fcb",
+  "perfis": "4006b091d7206d21",
+  "seg": "f18bd6a26bb656b0",
+  "visao": "dc7dcec45f630be2",
+  "pdf": "e293074e8664eda9"
+ },
+ "c295": {
+  "calc": "404b884d6bf7e7af",
+  "narr": "46bb791a4c397fd8",
+  "aval": "0e1080b8d1143651",
+  "perfis": "165acf12bed15f64",
+  "seg": "6286386d912069e3",
+  "visao": "0cbf661728c1add0",
+  "pdf": "f813ef33e9d779bd"
+ },
+ "c296": {
+  "calc": "28b7f4aa21f2c889",
+  "narr": "746d3430e5eb1e9e",
+  "aval": "a1334fecce5c538c",
+  "perfis": "f56196f9e08ae117",
+  "seg": "b0e57191068725f6",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "600623f92fce8d4a"
+ },
+ "c297": {
+  "calc": "d731dffceb3f1035",
+  "narr": "31ac9a6c1edcc8dd",
+  "aval": "38c262b31ba36963",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "5cb2fbfeed1470db",
+  "visao": "1ba0a4a5cc569c32",
+  "pdf": "71e43258c54456aa"
+ },
+ "c298": {
+  "calc": "20c8af3ab5fc6374",
+  "narr": "cc8a4c1c29307f0a",
+  "aval": "a9516b9f956b72a9",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "000a427308385247",
+  "visao": "9b6feb5afce86f9a",
+  "pdf": "292828370e3166c5"
+ },
+ "c299": {
+  "calc": "5b1b653de915390f",
+  "narr": "37f96fdaeabb0eed",
+  "aval": "e687dca00252e182",
+  "perfis": "165acf12bed15f64",
+  "seg": "d0b41fb9abec23ee",
+  "visao": "017aacc1499f5c30",
+  "pdf": "ef8c2d140a814108"
+ },
+ "c300": {
+  "calc": "72e6b9ee083b049e",
+  "narr": "09c63442be5b7b6e",
+  "aval": "2be6f2bcef2e6987",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "bf35b553cc0228a3",
+  "visao": "9f5c3d4fc9999702",
+  "pdf": "5fb4480cf74914bd"
+ },
+ "c301": {
+  "calc": "9b3a483ac16a2d62",
+  "narr": "6a0dfe6489db0c4c",
+  "aval": "9549710f8177122a",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "dae8a1a37439e255",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "a218c88878d27ccf"
+ },
+ "c302": {
+  "calc": "b4f7ce430a358f8d",
+  "narr": "e8263f9068d00f7d",
+  "aval": "2a73cdf68c49dab9",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "b99293990ade8918",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "bb1185b08550fcbe"
+ },
+ "c303": {
+  "calc": "6ae992bdd6c0e8fb",
+  "narr": "7a009000eef30969",
+  "aval": "01ea120f766d43da",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "3c325e6f26235d9f",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "9a84f8d069aa6ee9"
+ },
+ "c304": {
+  "calc": "1982b5ba62531a9e",
+  "narr": "d0fe7f5b1ebe9aa3",
+  "aval": "151320451da46315",
+  "perfis": "f56196f9e08ae117",
+  "seg": "4ce3bd10fde53912",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "87495a5196108f1d"
+ },
+ "c305": {
+  "calc": "a84913584ed6ab45",
+  "narr": "398a9e89b688b405",
+  "aval": "8a02c21dd59ce744",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "496e373fafa2d337",
+  "visao": "e33db2852806fd2f",
+  "pdf": "ce4df0644101615b"
+ },
+ "c306": {
+  "calc": "0d4930badfb380e6",
+  "narr": "c38614ae44e84272",
+  "aval": "ffc803a42136ea1a",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "4401a83ab16d56f4",
+  "visao": "8c0082038553cc93",
+  "pdf": "6fb5183a15be4cae"
+ },
+ "c307": {
+  "calc": "a27472e02cc96ea1",
+  "narr": "049c4749f9358cae",
+  "aval": "5900d3303343e7f5",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "03065e2b8699441d",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "81fab6438f1cf346"
+ },
+ "c308": {
+  "calc": "a40429368f4ed223",
+  "narr": "f3353b74db6d5ab0",
+  "aval": "53b52e6911324ef9",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "cf8f8db98cab7308",
+  "visao": "017aacc1499f5c30",
+  "pdf": "e2df1a4e98fed3fd"
+ },
+ "c309": {
+  "calc": "334f7f4959917562",
+  "narr": "12ff8801a511855a",
+  "aval": "8393b5dc543b36b2",
+  "perfis": "caf3c2bd78bc4a3e",
+  "seg": "ed89cc1899d72a52",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "4ae042716da40e41"
+ },
+ "c310": {
+  "calc": "db784bf1f2d84f58",
+  "narr": "a46e7bef501cfc9b",
+  "aval": "954c939550a94428",
+  "perfis": "f56196f9e08ae117",
+  "seg": "851ee58244de79d4",
+  "visao": "15fbd34c52b39492",
+  "pdf": "0fdc4a312694b818"
+ },
+ "c311": {
+  "calc": "c89ed458059a9ea9",
+  "narr": "58dcbd7b61cd449c",
+  "aval": "a942c2b00254920f",
+  "perfis": "c28f1f08eacde591",
+  "seg": "62a2083d47260919",
+  "visao": "feea6f7c604f6ed3",
+  "pdf": "378d47592ccb042d"
+ },
+ "c312": {
+  "calc": "22249352145fbd8e",
+  "narr": "a2179d52c86a5b89",
+  "aval": "c6c309a0068ef7d3",
+  "perfis": "4006b091d7206d21",
+  "seg": "da7c450bb59c4e77",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "6881bdb235e1cd7e"
+ },
+ "c313": {
+  "calc": "d2f35ab34aab2c95",
+  "narr": "db7f69e3c2bda58d",
+  "aval": "7aef458797638859",
+  "perfis": "c28f1f08eacde591",
+  "seg": "99481bce7b6270f3",
+  "visao": "4b529181c1062938",
+  "pdf": "4cd5d5433bc01241"
+ },
+ "c314": {
+  "calc": "92bcc7e6da5571fd",
+  "narr": "981b371c273455e7",
+  "aval": "1ca73eff2384f068",
+  "perfis": "f56196f9e08ae117",
+  "seg": "62c17cc668b4e81d",
+  "visao": "6e66aa7c175345bf",
+  "pdf": "ce6b6edd958a58b5"
+ },
+ "c315": {
+  "calc": "2a8884bbe0b6b4d6",
+  "narr": "e5a872de3994a65e",
+  "aval": "28e3f018840f8d16",
+  "perfis": "caf3c2bd78bc4a3e",
+  "seg": "e8616a8fc9d39cb7",
+  "visao": "feea6f7c604f6ed3",
+  "pdf": "4e0af1878acc7188"
+ },
+ "c316": {
+  "calc": "85c063c6047363df",
+  "narr": "783380af1a08d7a5",
+  "aval": "1f94b62b55c70c2a",
+  "perfis": "c28f1f08eacde591",
+  "seg": "5c25f801d7bfbb3e",
+  "visao": "6fce291fb5b839aa",
+  "pdf": "59d7fd58f6cc5dc5"
+ },
+ "c317": {
+  "calc": "1064b18030b22eb1",
+  "narr": "55523c7bfebf31b7",
+  "aval": "0d01934899463216",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "dad68c2cae80bfa1",
+  "visao": "aaf04f65d3f3a338",
+  "pdf": "a21f23c33b35b9cd"
+ },
+ "c318": {
+  "calc": "0028f590e8e73d05",
+  "narr": "6c35fc37e47367e2",
+  "aval": "4e84eb38cfbd0631",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "292006d39eddbe48",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "c71e722cef0b2a5f"
+ },
+ "c319": {
+  "calc": "1feb2f52c407e0a9",
+  "narr": "96dbcc6cea88d181",
+  "aval": "6c64e1aaef7856a9",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "f4ceb09c89a585cc",
+  "visao": "6bdd71bc7beeb724",
+  "pdf": "82fc49a76c136a50"
+ },
+ "c320": {
+  "calc": "ef36d19ae61c66db",
+  "narr": "4d5b57e3bb1da979",
+  "aval": "40662f1f3290320a",
+  "perfis": "b0231dc2fd751da4",
+  "seg": "5ba5f420ae21114a",
+  "visao": "03e8c8780af7cc12",
+  "pdf": "ccc7ac5196da89c3"
+ },
+ "c321": {
+  "calc": "c7a0b0bbccbf571f",
+  "narr": "2fc7a05d1a8bfe16",
+  "aval": "dc1cdfb81e18d799",
+  "perfis": "e458b6c9eb336446",
+  "seg": "1aeba2950c1ca84f",
+  "visao": "54df902b78d15dc3",
+  "pdf": "d945f87b4b6eaf53"
+ },
+ "c322": {
+  "calc": "10ddfb9a28ea2cc3",
+  "narr": "fe3a834df7c1e6cc",
+  "aval": "6688c9667acc562b",
+  "perfis": "4006b091d7206d21",
+  "seg": "10c8701657df7dbd",
+  "visao": "cfbe6a58ee2bb476",
+  "pdf": "fc842693d0f0f66c"
+ },
+ "c323": {
+  "calc": "b9b79ccc5c267626",
+  "narr": "ee05936953e5ee6d",
+  "aval": "c8cd477212e5ef39",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "dc29c1e429a861ab",
+  "visao": "a24fdf24bfd5d42f",
+  "pdf": "6bca8c21f219ffc5"
+ },
+ "c324": {
+  "calc": "f3d7a576e4a105ef",
+  "narr": "a44792cb69b4871f",
+  "aval": "bdbc3cb16ef3fdc1",
+  "perfis": "e458b6c9eb336446",
+  "seg": "b05abc1343d18953",
+  "visao": "5cb27f10ce5a0402",
+  "pdf": "ec70c23b4d02bb1a"
+ },
+ "c325": {
+  "calc": "edfa809d077e09f9",
+  "narr": "e6063b1305c27517",
+  "aval": "0e5122eea7bd59f2",
+  "perfis": "9cef3ad6a7487798",
+  "seg": "4b3ea905ccf00081",
+  "visao": "017aacc1499f5c30",
+  "pdf": "1f1013587ddf8235"
+ },
+ "c326": {
+  "calc": "2ef79c8ef40192f5",
+  "narr": "d7da5670247be127",
+  "aval": "974a39b8dd18eebe",
+  "perfis": "a763f829653d0201",
+  "seg": "5cc8e24c13ebfb3a",
+  "visao": "4b529181c1062938",
+  "pdf": "35f6c36d060f7d45"
+ },
+ "c327": {
+  "calc": "6c35dc793e04b54e",
+  "narr": "3a8096b942d09b6e",
+  "aval": "31fe63d411eea045",
+  "perfis": "eac529a322588029",
+  "seg": "5965b99aee6189be",
+  "visao": "c9d5c79eedc549fd",
+  "pdf": "dfca4769b9b64682"
+ },
+ "c328": {
+  "calc": "16c5ed8719e2711a",
+  "narr": "557f9ea2f72cae0c",
+  "aval": "f4af2160cd11fef9",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "9c754f53d7dcb209",
+  "visao": "082601c7417d8e98",
+  "pdf": "31c9600c3aed365e"
+ },
+ "c329": {
+  "calc": "83dedae732886c71",
+  "narr": "408fd056b4b6ce5c",
+  "aval": "7174b2dee5eda39d",
+  "perfis": "00f921833cdfb45e",
+  "seg": "b5c289e62a402cec",
+  "visao": "d94943bc12af5fb1",
+  "pdf": "623923eb0170d874"
+ },
+ "c330": {
+  "calc": "a02f88eaddc21d62",
+  "narr": "1f0eae82ce481b59",
+  "aval": "bda58d9abd079947",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "e775d1a5ca9f04a0",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "bb46202356c9aa89"
+ },
+ "c331": {
+  "calc": "55476901dc231069",
+  "narr": "d4d5a5d39f8e10b5",
+  "aval": "818506f7a3a7dccb",
+  "perfis": "f56196f9e08ae117",
+  "seg": "3221d0725ac3268c",
+  "visao": "1c6d440bf6992092",
+  "pdf": "e8b4e44a4f939184"
+ },
+ "c332": {
+  "calc": "1324084284e3c009",
+  "narr": "2b8df205bfa118c8",
+  "aval": "7ce7eb297346559a",
+  "perfis": "05de98c781c324bf",
+  "seg": "8629f4905ec67a20",
+  "visao": "ffc6ae98c194709b",
+  "pdf": "bdbfb3f464360fee"
+ },
+ "c333": {
+  "calc": "41e05776b867ad43",
+  "narr": "2735e229c1ffcf95",
+  "aval": "12ba787aa195fc0e",
+  "perfis": "822a3b555186c834",
+  "seg": "850eb50be76b757d",
+  "visao": "155c80a890ec2da2",
+  "pdf": "63bae2ca196bcdf1"
+ },
+ "c334": {
+  "calc": "f627a60cafa804a9",
+  "narr": "7fe4b9b267d93c76",
+  "aval": "42905293ccf02956",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "dc31ef6b2cda0b5f",
+  "visao": "017aacc1499f5c30",
+  "pdf": "72f2dceb20902db7"
+ },
+ "c335": {
+  "calc": "34fddad83cc2c653",
+  "narr": "c9d77785dcb5ba60",
+  "aval": "626a03dea8252806",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "7b3e5b987f86b43b",
+  "visao": "1ba0a4a5cc569c32",
+  "pdf": "58d082e04f1f5f3c"
+ },
+ "c336": {
+  "calc": "8712dd4952a69197",
+  "narr": "cc25dfdc86b483b1",
+  "aval": "ffbde21fea694e2a",
+  "perfis": "f56196f9e08ae117",
+  "seg": "7dededfac5f3e503",
+  "visao": "189e33fdf8ac0d43",
+  "pdf": "eb28105a5dadd1c6"
+ },
+ "c337": {
+  "calc": "1488d6e5f78c4130",
+  "narr": "a81cb06723153881",
+  "aval": "31ddc6895ed6088f",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "2f4091318fa5c9d2",
+  "visao": "a0c28d4be76667b6",
+  "pdf": "58da1a233457e3ab"
+ },
+ "c338": {
+  "calc": "c35b18a89d22edd0",
+  "narr": "d2006b736ed06a42",
+  "aval": "331079569b8a371e",
+  "perfis": "e458b6c9eb336446",
+  "seg": "50ea338d1d8326d2",
+  "visao": "6bdd71bc7beeb724",
+  "pdf": "a81507ceaa52cda8"
+ },
+ "c339": {
+  "calc": "886b58de07fc9a71",
+  "narr": "22af752acf0dc6bf",
+  "aval": "aee8a8f1b64883e8",
+  "perfis": "4006b091d7206d21",
+  "seg": "d79120494447bcb2",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "943a28520303f139"
+ },
+ "c340": {
+  "calc": "7aa38bbb39b6c992",
+  "narr": "04d757683a9c85d4",
+  "aval": "4a2761d98bf8d272",
+  "perfis": "71a953e7bf56920c",
+  "seg": "6302a7b61158b2f1",
+  "visao": "22c3c8541d53aeef",
+  "pdf": "0ec54713e53e85dd"
+ },
+ "c341": {
+  "calc": "459a3ca7e5e2c362",
+  "narr": "b2559869a9da276f",
+  "aval": "054ad16fdf878d18",
+  "perfis": "4006b091d7206d21",
+  "seg": "bbfe821e6ed54a2b",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "c675bb7b270e408b"
+ },
+ "c342": {
+  "calc": "16a9b586b9a9e633",
+  "narr": "173bb07bbfb17124",
+  "aval": "8b12c8049ae59dcd",
+  "perfis": "4006b091d7206d21",
+  "seg": "1b708f106941f9af",
+  "visao": "46d15805fbf8b1df",
+  "pdf": "34f36f9b50212dcd"
+ },
+ "c343": {
+  "calc": "c9cdd02fc9077a0e",
+  "narr": "6c87a65c1ec94ea9",
+  "aval": "1414a616931f0e65",
+  "perfis": "a480c6f41c3e5a97",
+  "seg": "da78caa503691964",
+  "visao": "0100636791bb4b69",
+  "pdf": "7c6e378fef505b99"
+ },
+ "c344": {
+  "calc": "75d5db1a225a3041",
+  "narr": "51517bd0d377da64",
+  "aval": "252fc398337eb612",
+  "perfis": "f56196f9e08ae117",
+  "seg": "2eaa91b7b1d93875",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "0235e841ba715fda"
+ },
+ "c345": {
+  "calc": "6227d89e53a01081",
+  "narr": "390b73368b3aff09",
+  "aval": "f871db2c68a041fc",
+  "perfis": "4006b091d7206d21",
+  "seg": "61420017f769ed9b",
+  "visao": "155c80a890ec2da2",
+  "pdf": "5fd6561dfe8cb61e"
+ },
+ "c346": {
+  "calc": "055e86f96f6d14eb",
+  "narr": "69d663aa7f702c2d",
+  "aval": "bd51f098f76e3615",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "f84362061f4740ad",
+  "visao": "017aacc1499f5c30",
+  "pdf": "b574ecd3bef4f55e"
+ },
+ "c347": {
+  "calc": "cd1a3fb0ab1bc7de",
+  "narr": "05f77674c4ba91f5",
+  "aval": "62ea3d67dbfd8c50",
+  "perfis": "cc59d05f957a0d9d",
+  "seg": "d9aa24487915f0f0",
+  "visao": "a962dd47545f0db1",
+  "pdf": "1f71edab54572604"
+ },
+ "c348": {
+  "calc": "936522c7febdbefa",
+  "narr": "28efdd8d48f01cb8",
+  "aval": "45618644f3c08019",
+  "perfis": "05de98c781c324bf",
+  "seg": "477b7fe166f16b65",
+  "visao": "589dd57c5364774b",
+  "pdf": "88b010105f1dbf73"
+ },
+ "c349": {
+  "calc": "00f6a39cdc30e57f",
+  "narr": "cede6a95dd0314fc",
+  "aval": "02d399c7a8371e45",
+  "perfis": "e458b6c9eb336446",
+  "seg": "b9c2206d69b7528f",
+  "visao": "1d10759d87890b7e",
+  "pdf": "dcf9a949757ad88f"
+ },
+ "c350": {
+  "calc": "1ad7a38dc085ec1e",
+  "narr": "7c6776b69831f0bf",
+  "aval": "49b11ae13a55712a",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "e5b22f93f752e325",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "2b036aa4a8901c45"
+ },
+ "c351": {
+  "calc": "68b13185ef36a6a6",
+  "narr": "8d1c1912f40863fc",
+  "aval": "a8ee923f511f8b95",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "1298ee2a6baf111b",
+  "visao": "91492d48f55f7239",
+  "pdf": "aee4df3b8d6e801d"
+ },
+ "c352": {
+  "calc": "45550d8c491895a6",
+  "narr": "e300ed7c963641ec",
+  "aval": "d0abfa5356a01349",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "c505a53baa2f1fb4",
+  "visao": "4a37012edbfad725",
+  "pdf": "db49e16ba9ae1f25"
+ },
+ "c353": {
+  "calc": "dfd8b0586e516934",
+  "narr": "d8e7b8d1b5b3033b",
+  "aval": "21013bea369c8ac2",
+  "perfis": "05de98c781c324bf",
+  "seg": "ac832eb9f4b5e9cf",
+  "visao": "751886a1e65aae0b",
+  "pdf": "d129b9c5369ad261"
+ },
+ "c354": {
+  "calc": "e41af22911297904",
+  "narr": "1802426ad908add4",
+  "aval": "70765b8f3c0f40cc",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "312c2ee5e536205a",
+  "visao": "91492d48f55f7239",
+  "pdf": "392ed8a9e744cb08"
+ },
+ "c355": {
+  "calc": "bb90e48d26007a5d",
+  "narr": "2d7e688fa4cf8601",
+  "aval": "facd8b9ca29fde56",
+  "perfis": "30f4b82f0017b39c",
+  "seg": "9affc971f5050392",
+  "visao": "4df1d04cb898374b",
+  "pdf": "27ff3f4b2ec118f6"
+ },
+ "c356": {
+  "calc": "f07d562757d40606",
+  "narr": "28e61f2232a7f6e9",
+  "aval": "20f50ba7b5701bef",
+  "perfis": "e392511040031bf2",
+  "seg": "beed3f9ef503ca78",
+  "visao": "78c4e37bed9d29da",
+  "pdf": "459ae1d50f99a139"
+ },
+ "c357": {
+  "calc": "71827f34549c27cd",
+  "narr": "a0e83f663a3f2f49",
+  "aval": "6ea35ba184fb56e7",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "c66b114d1352feb0",
+  "visao": "2bf2d9de413252cb",
+  "pdf": "6f76e73867ab6e89"
+ },
+ "c358": {
+  "calc": "3c8012d80ec5db7a",
+  "narr": "0dddb2546b862422",
+  "aval": "c92e20fed1ac31ae",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "11b06886b6847b2b",
+  "visao": "1f1c796dcea292da",
+  "pdf": "a80a972fba2ed6f3"
+ },
+ "c359": {
+  "calc": "8d5415121b8c38a1",
+  "narr": "7efd283a7d1b995d",
+  "aval": "fb80e4430d333218",
+  "perfis": "4006b091d7206d21",
+  "seg": "a94704f8b9a428b6",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "168dc4d1913e5e19"
+ },
+ "c360": {
+  "calc": "6ae33a70c72723bd",
+  "narr": "4ff379c30d13c96a",
+  "aval": "6e4a94c2087c9157",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "a6e84bcd85f541dd",
+  "visao": "9b6feb5afce86f9a",
+  "pdf": "50ea8c395c7257b7"
+ },
+ "c361": {
+  "calc": "be93fa8d8937261b",
+  "narr": "4ab5486524f01102",
+  "aval": "9008501f1b262056",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "8e23ef0955d2e7d5",
+  "visao": "40864a6d250e0c58",
+  "pdf": "227ea2bbac5bb4f3"
+ },
+ "c362": {
+  "calc": "aaf7a1a3b6e7c93d",
+  "narr": "356cebbb45c78bec",
+  "aval": "78065c93abfba9d0",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "03c6370101d33d4c",
+  "visao": "8325624cd96cee8a",
+  "pdf": "cabd2cb4b3c0eb41"
+ },
+ "c363": {
+  "calc": "4a7d0c63bceaeb41",
+  "narr": "02a84b7815669c33",
+  "aval": "18a13677b64c7f2e",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "9a3f4b82c1e35e21",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "65bb311d18c48aac"
+ },
+ "c364": {
+  "calc": "5af44b5291283c03",
+  "narr": "074d8ae37fb87580",
+  "aval": "5f232c54c0164281",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "58aaa25a5e87462e",
+  "visao": "5bf9721de8e87dcc",
+  "pdf": "27ab8ba5d760c9c8"
+ },
+ "c365": {
+  "calc": "ea8fdea99c1ce5a9",
+  "narr": "ff301b8c5a1c57f3",
+  "aval": "0ca8af76ffcde034",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "6937d5564ba0e477",
+  "visao": "155c80a890ec2da2",
+  "pdf": "ae5d64ea72507e39"
+ },
+ "c366": {
+  "calc": "a1a62c92ff074a5f",
+  "narr": "fc7b27c0466a6070",
+  "aval": "03350deb706f0394",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "c45dce9bb5c3d4fc",
+  "visao": "947d2e264c2693b3",
+  "pdf": "44b366a58999eb04"
+ },
+ "c367": {
+  "calc": "5f6f79a44e9ded86",
+  "narr": "15424ac0bbe662c1",
+  "aval": "5bcdcd0d593f0987",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "c854d99ffde8ab51",
+  "visao": "6eea5b8cd8e1c975",
+  "pdf": "1738e282587cf4d2"
+ },
+ "c368": {
+  "calc": "9b2c27eb46bf3bb0",
+  "narr": "b62005655e4367e1",
+  "aval": "3268e72578889a20",
+  "perfis": "76bb3006e7b3a45e",
+  "seg": "443277a2dead197e",
+  "visao": "9e30b1a927f37213",
+  "pdf": "5920dea5777080d3"
+ },
+ "c369": {
+  "calc": "7dc137e8b1efe3d9",
+  "narr": "dcf9458ee20d15cd",
+  "aval": "1432f3b512d398ca",
+  "perfis": "fc27d9509a2416fe",
+  "seg": "ad68e33eba4f7b49",
+  "visao": "08377f642d5136d0",
+  "pdf": "61a5d0502f9c3070"
+ },
+ "c370": {
+  "calc": "7dd842f5166774f6",
+  "narr": "cc4af39d1128623e",
+  "aval": "9541458c801547e9",
+  "perfis": "05de98c781c324bf",
+  "seg": "34e680e7223ad9c6",
+  "visao": "7aef77d71ca675eb",
+  "pdf": "4b5ae9f509bda746"
+ },
+ "c371": {
+  "calc": "68dea2d7e04e3c76",
+  "narr": "070291c67ff52b46",
+  "aval": "8f5093855f05bffd",
+  "perfis": "f56196f9e08ae117",
+  "seg": "e52c300678776059",
+  "visao": "e17ae005cf390bf7",
+  "pdf": "cbeb4d1f97d54839"
+ },
+ "c372": {
+  "calc": "88edcff61723fcca",
+  "narr": "c74212ebe78e14bb",
+  "aval": "3c716b704534dd62",
+  "perfis": "e392511040031bf2",
+  "seg": "2e337ca0dd32e9b7",
+  "visao": "a0ba7ebcf9183424",
+  "pdf": "7a7782697ca5ae18"
+ },
+ "c373": {
+  "calc": "7d57caed670d7660",
+  "narr": "42e0a6e7293215f7",
+  "aval": "e269974bcc9a19ed",
+  "perfis": "4006b091d7206d21",
+  "seg": "18152cf0129ebace",
+  "visao": "72e81c3e71c4a2e1",
+  "pdf": "e337288ac946cf72"
+ },
+ "c374": {
+  "calc": "e9ee825a0f8378df",
+  "narr": "eaba55b9927d4093",
+  "aval": "d9f5e45e7d8f93dd",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "a6b53900f240ebdf",
+  "visao": "e4733ea5692ab7b7",
+  "pdf": "7cc47100af010d6a"
+ },
+ "c375": {
+  "calc": "152995e24190f570",
+  "narr": "7cd5eb6a0e5ce393",
+  "aval": "289364b3368df581",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "991f20e222e7247c",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "c59c0af7ca2a8bda"
+ },
+ "c376": {
+  "calc": "f38f317f8b81436f",
+  "narr": "e3e3060eeba20aca",
+  "aval": "d56e309c965cac53",
+  "perfis": "e392511040031bf2",
+  "seg": "50467ff37db96aa0",
+  "visao": "b55b341a03930e56",
+  "pdf": "0a25f1c3e50a8c3d"
+ },
+ "c377": {
+  "calc": "0031ecb815eca85d",
+  "narr": "c05de6526638a6bd",
+  "aval": "ff84e13d7c31a6c3",
+  "perfis": "4006b091d7206d21",
+  "seg": "78d2a4b4f800cd59",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "66c4b8bc27874207"
+ },
+ "c378": {
+  "calc": "ba420a0bf4966d70",
+  "narr": "51013932eaa168a4",
+  "aval": "151ddae281fabc15",
+  "perfis": "05de98c781c324bf",
+  "seg": "5dc3f3af1571364d",
+  "visao": "2526a02d96e3eae1",
+  "pdf": "d96ca95945e0079c"
+ },
+ "c379": {
+  "calc": "2c7897bea9948f74",
+  "narr": "afc9aa739d3f6157",
+  "aval": "330e9c7242657203",
+  "perfis": "4a0c5df506d70ae0",
+  "seg": "799244ef3ae474b4",
+  "visao": "8c78b68a72140016",
+  "pdf": "cfbac4268ff4f93a"
+ },
+ "c380": {
+  "calc": "7d2c2e529576b4ab",
+  "narr": "f30ed7d779746cba",
+  "aval": "a31879b04e200f5b",
+  "perfis": "05de98c781c324bf",
+  "seg": "9a8e2ea219ee2c66",
+  "visao": "c0b802cd4669ceb9",
+  "pdf": "c1656d14fe1b357a"
+ },
+ "c381": {
+  "calc": "4fd844b77e18d455",
+  "narr": "e15eab3923d7dd65",
+  "aval": "765d7513f7c8a5b4",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "8c9fb7f3eae7869f",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "5172ac4715110b8a"
+ },
+ "c382": {
+  "calc": "0ea94f3da99b915d",
+  "narr": "92226358c79a9253",
+  "aval": "7ceb01c79b746ae4",
+  "perfis": "e1ca1a5ad7eff65b",
+  "seg": "11ebeeaf8c99907c",
+  "visao": "6c51f3a74f2bfa94",
+  "pdf": "46198fa5ee440beb"
+ },
+ "c383": {
+  "calc": "01b6bcb74b36e98b",
+  "narr": "b1fe7eda8d4a8143",
+  "aval": "c97e2a631a4cf265",
+  "perfis": "8759e7e6ec1be7be",
+  "seg": "872c9ab077fd96be",
+  "visao": "70acaf41fb529d20",
+  "pdf": "84b310b9e675f95b"
+ },
+ "c384": {
+  "calc": "72fd3c123777e62d",
+  "narr": "4623d07d357422cd",
+  "aval": "0fbc200b70f8d5b7",
+  "perfis": "91adc18f0a38fbad",
+  "seg": "d177e158fe33001e",
+  "visao": "c0699e210819898b",
+  "pdf": "8b39d134ca64397a"
+ },
+ "c385": {
+  "calc": "ff1995e361c07f82",
+  "narr": "959b556c2a128a28",
+  "aval": "818ded09dce0ef21",
+  "perfis": "05de98c781c324bf",
+  "seg": "9445dae67944275a",
+  "visao": "d57ec8adac567e5b",
+  "pdf": "9cae1c8203cb3ba1"
+ },
+ "c386": {
+  "calc": "541e7459b7300b5f",
+  "narr": "af1f1f430353d92d",
+  "aval": "923eddb81ed2770c",
+  "perfis": "e392511040031bf2",
+  "seg": "0a3df43b764013e2",
+  "visao": "04fbf0cc2896cf38",
+  "pdf": "ca27c85d86561a5a"
+ },
+ "c387": {
+  "calc": "4dd00087a8e484e9",
+  "narr": "7957cf0b4234805c",
+  "aval": "a1a3039efd12c07a",
+  "perfis": "ff63718c9e59cc25",
+  "seg": "399ecd2082a06636",
+  "visao": "9f2340e8e12a189a",
+  "pdf": "ea5543364a791fa8"
+ },
+ "c388": {
+  "calc": "fbbb68efb6f196a0",
+  "narr": "6307570a9366bd66",
+  "aval": "63c791a37df88f65",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "bae980a1ba073a6b",
+  "visao": "c5d2fd1ff619f732",
+  "pdf": "f01ecb8b39d78a2f"
+ },
+ "c389": {
+  "calc": "fe4d50071ec5ade6",
+  "narr": "6d1739823eb7e110",
+  "aval": "bd2e55ebd72f0c5a",
+  "perfis": "3da8fbfdb62e9bca",
+  "seg": "f84a2d6a32675c55",
+  "visao": "91cbd3c027f138b7",
+  "pdf": "e8297f35bb28283b"
+ },
+ "c390": {
+  "calc": "c6b95af93b0b99e0",
+  "narr": "4169eb44661a9c38",
+  "aval": "efb3b4ddea009a46",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "b5d4ba72ca2f5614",
+  "visao": "adcf2c9afc704344",
+  "pdf": "fd5995e724f6981d"
+ },
+ "c391": {
+  "calc": "287391f1bcdeacce",
+  "narr": "b5ad1b69e656fc3a",
+  "aval": "6045edb0c216c78e",
+  "perfis": "8a375d022cb6ad01",
+  "seg": "7abe349bee941b78",
+  "visao": "66a2b6bab3f05d5b",
+  "pdf": "4bb75019e43d4e5f"
+ },
+ "c392": {
+  "calc": "f94967301e8d64af",
+  "narr": "eec5f3817485698b",
+  "aval": "92cd5cb9dd57d6d4",
+  "perfis": "7686332e7e4bf41a",
+  "seg": "7e80ed35f29c1810",
+  "visao": "19e590e6c496dc8c",
+  "pdf": "5e9af5edbe9837b0"
+ },
+ "c393": {
+  "calc": "aa714309c2b09f3f",
+  "narr": "b6458ee31fadd2f7",
+  "aval": "3b4ffeb1a668ae64",
+  "perfis": "1d38dda4baf29afb",
+  "seg": "253b102a9e2dbaf7",
+  "visao": "b494817a978b3546",
+  "pdf": "c6f1d2ffc86ba192"
+ },
+ "c394": {
+  "calc": "320cac4cf217fc00",
+  "narr": "943f58e836077935",
+  "aval": "7a6d4095163ec90f",
+  "perfis": "e458b6c9eb336446",
+  "seg": "80ae60f25c66bcc8",
+  "visao": "39efd65c1d9f9ce7",
+  "pdf": "e9137a6c53a063ce"
+ },
+ "c395": {
+  "calc": "7fb52cf651ac8864",
+  "narr": "7eafc41149155122",
+  "aval": "38d84b7e040d706d",
+  "perfis": "fa9a9dd5a75ec685",
+  "seg": "67296bccd5e4e084",
+  "visao": "017aacc1499f5c30",
+  "pdf": "1fa36aab104aeb8d"
+ },
+ "c396": {
+  "calc": "615274cc6bc5a756",
+  "narr": "b112509dbff229e9",
+  "aval": "175071ffe04b267e",
+  "perfis": "cc59d05f957a0d9d",
+  "seg": "ae892388d61707ef",
+  "visao": "e524f5df51ff7edf",
+  "pdf": "8422c4997d3d454e"
+ },
+ "c397": {
+  "calc": "55993d8d2400a9bb",
+  "narr": "e896f88b6fd2f65a",
+  "aval": "80f338e3aaeccce1",
+  "perfis": "4389fe8aeca8c9bd",
+  "seg": "542645ea23afbca1",
+  "visao": "a00595b000cd051f",
+  "pdf": "5c11dec018ea3f9f"
+ },
+ "c398": {
+  "calc": "c2a99f27ef75fc0c",
+  "narr": "87e68d417a7e249a",
+  "aval": "8bf500c5ad3f71f1",
+  "perfis": "f56196f9e08ae117",
+  "seg": "298fecefe59b6d1a",
+  "visao": "98edabf424654094",
+  "pdf": "3860d4bea62b994d"
+ },
+ "c399": {
+  "calc": "b2957bd3ef236403",
+  "narr": "099b611322c45b68",
+  "aval": "a8d34c488dc361be",
+  "perfis": "05de98c781c324bf",
+  "seg": "b6f12feb70bed141",
+  "visao": "f2b05a4364fea911",
+  "pdf": "bc7ef5d248a3e2f3"
+ },
+ "c400": {
+  "calc": "b9e82d2a0321998a",
+  "narr": "069d5b98e6b4e020",
+  "aval": "afd514ffe576c5b4",
+  "perfis": "eac529a322588029",
+  "seg": "99ec5b337a1415c1",
+  "visao": "ce5b11cf18084976",
+  "pdf": "119bec7987c5573f"
+ }
+}

@@ -7,23 +7,27 @@ import * as Nucleo from './soapp-core';
 // o núcleo clínico não é tipado (porta fiel do original); tratado como any
 const C: any = Nucleo;
 
-export type Dados = any;
+export type { Dados } from './tipos';
+import type { Dados, Item, Parte, Secao } from './tipos';
 
 /** Todos os ids de um item, incluindo sub-campos, e o mapa "sub-campo -> opção-pai". */
 interface SubDep { parent: string; v: string; ids: string[] }
 const SUBDEPS: SubDep[] = [];
 (function coletar() {
-  const walk = (p: any) => (p.opts || []).forEach((o: any) => {
-    if (typeof o !== 'string' && o.sub) {
-      SUBDEPS.push({ parent: p.id, v: o.v, ids: C.itemIds({ parts: [o.sub] }) });
-      walk(o.sub);
-    }
-  });
-  C.SECTIONS.forEach((s: any) => s.items.forEach((it: any) => it.parts.forEach(walk)));
+  const walk = (p: Parte): void => {
+    if (p.t !== 'single' && p.t !== 'multi') return; // só escolhas têm subperguntas
+    p.opts.forEach((o) => {
+      if (typeof o !== 'string' && o.sub) {
+        SUBDEPS.push({ parent: p.id, v: o.v, ids: C.itemIds({ parts: [o.sub] }) });
+        walk(o.sub);
+      }
+    });
+  };
+  (C.SECTIONS as Secao[]).forEach((s) => s.items.forEach((it) => it.parts.forEach(walk)));
 })();
 
-const COND_ITEMS: any[] = [];
-C.SECTIONS.forEach((s: any) => s.items.forEach((it: any) => { if (it.hideIf || it.off) COND_ITEMS.push(it); }));
+const COND_ITEMS: Item[] = [];
+(C.SECTIONS as Secao[]).forEach((s) => s.items.forEach((it) => { if (it.hideIf || it.off) COND_ITEMS.push(it); }));
 const DERIVADOS = ['hba1c', 'trig', 'hdl', 'colest_h'];
 
 function selecionado(d: Dados, id: string, v: string): boolean {
