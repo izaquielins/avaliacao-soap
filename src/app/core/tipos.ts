@@ -18,6 +18,8 @@ export interface OpcaoObj {
   forms?: string[];
   /** prefixo em negrito (ex.: "Mulher:") quando o gênero ainda não foi informado */
   pre?: string;
+  /** grupo de origem (opções agrupadas, ex.: "Pele") */
+  group?: string;
 }
 
 export interface GrupoOpcoes { title: string; opts: Opcao[]; icon?: string; norm?: OpcaoObj[] }
@@ -83,6 +85,9 @@ export interface Item {
   offMsg?: string;
   /** item escondido (respostas ignoradas) */
   hideIf?: (d: Dados) => boolean;
+  /** marcadores usados na reorganização do 1º trimestre da gestação */
+  dumItem?: boolean;
+  t1?: boolean;
 }
 
 /** Uma seção (cartão) do formulário. */

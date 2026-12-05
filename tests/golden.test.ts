@@ -41,6 +41,11 @@ test(`núcleo: ${N} consultas sorteadas reproduzem a saída de referência`, asy
     };
     atual['c' + i] = r;
   }
+  // tabelas, listas e esquema exportados (pega diferenças de ordem de carregamento entre módulos)
+  const ser = (x: unknown) => JSON.stringify(x, (_k, v) => (typeof v === 'function' ? 'fn:' + v.length : v instanceof RegExp ? String(v) : v instanceof Set ? [...v] : v));
+  const valores: Record<string, string> = {};
+  Object.keys(C).sort().forEach((k) => { if (typeof C[k] !== 'function') valores[k] = hash(ser(C[k])); });
+  atual['exportados'] = valores;
   if (process.env['GRAVAR_REFERENCIA'] || !existsSync(ARQ)) {
     writeFileSync(ARQ, JSON.stringify(atual, null, 1) + '\n');
     return;
