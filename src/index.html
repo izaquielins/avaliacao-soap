@@ -9,9 +9,30 @@
   <meta name="theme-color" content="#0a6a70">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="manifest" href="manifest.webmanifest">
+  <!-- splash: aparece só enquanto o app carrega (o Angular substitui o conteúdo de <app-root>) -->
+  <style>
+    .splash { position: fixed; inset: 0; display: grid; place-items: center; background: #0a6a70; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .splash .marca { display: flex; flex-direction: column; align-items: center; gap: 18px; animation: splash-entra .5s ease-out both; }
+    .splash svg.lg { width: 240px; max-width: 70vw; height: auto; background: #fff; border-radius: 14px; padding: 8px 12px; box-shadow: 0 12px 36px rgba(0,0,0,.25); }
+    .splash p { margin: 0; color: #fff; font-size: 15px; letter-spacing: .02em; opacity: .92; }
+    .splash svg.ecg { width: 220px; height: 40px; color: #fff; opacity: .8; }
+    .splash svg.ecg path { stroke-dasharray: 520; stroke-dashoffset: 520; animation: splash-ecg 1.4s linear infinite; }
+    @keyframes splash-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes splash-ecg { to { stroke-dashoffset: 0; } }
+    @media (prefers-color-scheme: dark) { .splash { background: #0c1819; } }
+    @media (prefers-reduced-motion: reduce) { .splash .marca, .splash svg.ecg path { animation: none; stroke-dashoffset: 0; } }
+  </style>
 </head>
 <body>
-  <app-root></app-root>
+  <app-root>
+    <div class="splash" role="status" aria-live="polite">
+      <div class="marca">
+        <svg class="lg" viewBox="0 0 360 120" role="img" aria-label="SOAPP SUS 2027"><rect x="4" y="8" width="44" height="44" rx="9" fill="#0e7490"/><rect x="52" y="8" width="44" height="44" rx="9" fill="#14a3c7"/><rect x="4" y="56" width="44" height="44" rx="9" fill="#1f7a5a"/><rect x="52" y="56" width="44" height="44" rx="9" fill="#0b4f6c"/><g fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="28" text-anchor="middle"><text x="26" y="40">S</text><text x="74" y="40">O</text><text x="26" y="88">A</text><text x="74" y="88">P</text></g><text x="112" y="68" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="46" fill="#0b4f6c">SO<tspan fill="#1f7a5a">APP</tspan></text><rect x="112" y="78" width="62" height="24" rx="12" fill="#1f7a5a"/><text x="143" y="95" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">SUS</text><text x="352" y="97" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="26" fill="#0b4f6c" text-anchor="end">2027</text></svg>
+        <svg class="ecg" viewBox="0 0 220 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 24h60l8-8 7 18 12-32 12 38 9-16h112"/></svg>
+        <p>Carregando o roteiro de consulta…</p>
+      </div>
+    </div>
+  </app-root>
   <noscript>Ative o JavaScript para usar o roteiro de consulta.</noscript>
 </body>
 </html>
