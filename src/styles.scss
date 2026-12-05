@@ -236,6 +236,11 @@ div.narr:empty::before { content: attr(data-ph); color: var(--muted); }
 .btn.small { padding: 8px 14px; font-size: 14px; }
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 40; background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 500; max-width: min(92vw, 520px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .toast.err { background: #b4410c; color: #fff; }
+
+/* aviso de versão nova */
+.updbar { position: fixed; top: 0; left: 0; right: 0; z-index: 45; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; padding: 10px 16px; background: var(--warn-soft); color: var(--ink); border-bottom: 2px solid var(--warn); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.updbar p { margin: 0; font-size: 14px; max-width: 640px; }
+.updbtns { display: flex; gap: 8px; }
 footer.priv { margin: 26px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
 
 @media (max-width: 560px) {

@@ -27,3 +27,6 @@ yarn-error.log*
 
 # Configuração local do Claude Code
 .claude/settings.local.json
+
+# Estado local do Netlify CLI
+.netlify/

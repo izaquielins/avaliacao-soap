@@ -7,6 +7,7 @@ import { ConsultaStore, ChaveTexto } from './consulta.store';
 import { EditorTextoComponent, mk2html, semNegrito } from './texto-corrido/editor-texto.component';
 import { linhasDoPdf } from './exames/leitor-pdf';
 import { SecaoVista } from './core/visao';
+import { AtualizacaoService } from './atualizacao.service';
 
 const ICO: Record<string, string> = { tipo: '🗂️', cadastro: '🪪', cidadao: '👤', seguim: '🔁', saude: '❤️‍🩹', comorb: '🩺', neuro: '🧠', estilo: '🏃', medidas: '📏', gestsub: '🤰', nutsub: '🥗', nutobj: '🥗', obst1t: '🤰', exames: '🧪', fisico: '🔍', cardio: '❤️', resp: '🫁', abdome: '🫃', diabetes: '🩸', risco: '🫀', acomp: '💊', rotina: '📅', metas: '🎯' };
 const OK_VALUES: string[] = [...C.CB_OPTS.concat(C.CP_OPTS).filter((o: any) => /Sem alerta/.test(o.v)).map((o: any) => o.v), C.CP_IDOSO[0], C.PE_RISCO[0], 'Não', '< 0,5', 'Mulher: Sem risco aumentado (< 80 cm)', 'Homem: Sem risco aumentado (< 94 cm)'];
@@ -32,6 +33,7 @@ interface Opcao { v: string; text: string; pre?: string; sub?: any }
   imports: [NgTemplateOutlet, EditorTextoComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(window:beforeunload)': 'aoSair($event)' },
 })
 export class AppComponent {
   protected readonly s = inject(ConsultaStore);
@@ -46,6 +48,17 @@ export class AppComponent {
   protected readonly arrastando = signal(false);
   protected readonly gerando = signal(false);
   private toastT: any; private armT: any;
+  protected readonly atualizacao = inject(AtualizacaoService);
+
+  /** Há algo preenchido além da data da avaliação (que já vem preenchida). */
+  protected readonly temDados = computed(() => Object.keys(this.s.raw()).some((k) => k !== 'data_aval'));
+
+  /** Pede confirmação ao fechar ou recarregar a página com dados preenchidos (nada é salvo). */
+  aoSair(e: BeforeUnloadEvent): void {
+    if (!this.temDados() || this.atualizacao.recarregando) return;
+    e.preventDefault();
+    e.returnValue = ''; // navegadores mais antigos exigem returnValue
+  }
 
   /* ---------- visibilidade geral ---------- */
   protected readonly esb = computed(() => { const f = this.s.d().formulario; return !!f && f !== 'eSF'; });

@@ -219,6 +219,19 @@
   </div>
 </div></div>
 
+@if (atualizacao.disponivel()) {
+  <div class="updbar" role="alert">
+    <p><b>Nova versão disponível.</b>
+      @if (temDados()) { Atualizar recarrega a página e <b>apaga o que foi preenchido</b>: gere o PDF ou copie os textos antes. }
+      @else { Atualize para usar a versão mais recente. }
+    </p>
+    <div class="updbtns">
+      <button type="button" class="btn small" (click)="atualizacao.disponivel.set(false)">Depois</button>
+      <button type="button" class="btn primary small" (click)="atualizacao.atualizar()">Atualizar agora</button>
+    </div>
+  </div>
+}
+
 @if (toastMsg(); as tm) {
   <div class="toast" [class.err]="tm.err" role="status">{{ tm.t }}</div>
 }
