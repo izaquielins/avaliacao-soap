@@ -1,0 +1,348 @@
+<header class="top">
+  <svg class="pulse" viewBox="0 0 520 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 62h120l16-14 14 40 26-76 24 90 18-40h70l16-12 14 30 24-60 22 74 16-32h124"/></svg>
+  <div class="wrap">
+    <div>
+      <svg class="logo" viewBox="0 0 360 120" width="250" height="83" role="img" aria-label="SOAPP SUS 2027"><rect x="4" y="8" width="44" height="44" rx="9" fill="#0e7490"/><rect x="52" y="8" width="44" height="44" rx="9" fill="#14a3c7"/><rect x="4" y="56" width="44" height="44" rx="9" fill="#1f7a5a"/><rect x="52" y="56" width="44" height="44" rx="9" fill="#0b4f6c"/><g fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="28" text-anchor="middle"><text x="26" y="40">S</text><text x="74" y="40">O</text><text x="26" y="88">A</text><text x="74" y="88">P</text></g><text x="112" y="68" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="46" fill="#0b4f6c">SO<tspan fill="#1f7a5a">APP</tspan></text><rect x="112" y="78" width="62" height="24" rx="12" fill="#1f7a5a"/><text x="143" y="95" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">SUS</text><text x="352" y="97" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="26" fill="#0b4f6c" text-anchor="end">2027</text></svg>
+      <h1>AVALIAÇÃO SOAP + PRATICIDADE</h1>
+      <p class="tagline">O <b>APP</b> de SOAPP: aplicativo, formado com o <b>P</b> de Praticidade.</p>
+    </div>
+    <div class="evalbox"><div class="evlab">Data da avaliação</div>
+      <ng-container *ngTemplateOutlet="parte; context: { p: partDataAval, it: { label: 'Data da avaliação' }, off: false }" />
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções do formulário"><div class="wrap">
+  @for (n of navItens(); track n.label) {
+    <button type="button" (click)="ir(n.alvo)">{{ n.label }}</button>
+  }
+</div></nav>
+
+<main class="wrap">
+  <aside class="obs" role="note"><b>Como preencher</b><p>Assinale apenas o que foi coletado na consulta. Os campos que não se aplicam ou não foram avaliados podem ficar em branco: isso não prejudica o registro no modelo SOAP, porque o texto corrido e o PDF mostram somente o que foi preenchido.</p></aside>
+
+  <form autocomplete="off" (submit)="$event.preventDefault()">
+    <div class="formsw two">
+      @for (n of [1, 2]; track n) {
+        @let x = linhaSw($any(n));
+        <div class="swrow" [class.idle]="x.idle">
+          <span class="swl" [class.on]="x.lOn" (click)="setForm(x.l)">{{ n === 1 ? '👨‍⚕️ Formulário Específico da eSF (Equipe de Saúde da Família)' : '🩺 Formulário Específico da Atenção Primária à Saúde (Evolução Clínica)' }}</span>
+          <button type="button" class="switch" [class.right]="x.on" role="switch" [attr.aria-checked]="x.on" [attr.aria-label]="'Alternar entre ' + x.l + ' (esquerda) e ' + x.r + ' (direita)'" (click)="trocarSw($any(n))"><span class="knob"></span></button>
+          <span class="swl dir" [class.on]="x.rOn" (click)="setForm(x.r)">{{ n === 1 ? '🦷 Formulário Específico da eSB (Saúde Bucal)' : '🤝 Formulário Específico da eMulti (Atendimento Compartilhado)' }}</span>
+        </div>
+      }
+    </div>
+
+    @for (v of s.visao(); track v.key) {
+      @if (v.sec.group === 'Antecedentes' && v.header) {
+        @let pf = s.perfis();
+        <div class="perfbox" role="status" aria-live="polite">
+          <b>Perfil de Linha de Cuidado</b>
+          <p>{{ pf.on.size || pf.gestSemTri ? 'Marcados conforme a identificação do paciente; indicam quais perguntas específicas virão.' : 'Nenhum perfil sinalizado ainda. Preencha a identificação do paciente (data de nascimento, gênero, gestação, HAS e DIA).' }}</p>
+          <div class="perfs">
+            @for (p of pf.lista; track p) { <span class="perf" [class.on]="pf.on.has(p)">{{ pf.on.has(p) ? '✓ ' : '' }}{{ p }}</span> }
+          </div>
+          @if (pf.gestSemTri) { <p class="perfnote">Gestante: informe a DUM para definir o trimestre.</p> }
+          @if (s.t1()) { <p class="perfnote">1º Trimestre ativo: Objetivo Obstétrico liberado; ative a chave dos Antecedentes para as perguntas obstétricas.</p> }
+          @else if (pf.on.has(C.PERFIS[0])) { <p class="perfnote">Escolha o Tipo de consulta (Primeira ou Seguimento, eSF) para liberar as perguntas do 1º Trimestre.</p> }
+        </div>
+      }
+      @if (v.header) {
+        <div class="group">
+          <h2><span class="ico" aria-hidden="true">{{ ico(v.header.secId) }} </span>{{ v.header.title }}</h2>
+          @if (v.header.note) { <p>{{ v.header.note }}</p> }
+          @if (temDiabetes(v.header.secId)) { <span class="badge" [class.on]="dbBadge().on" [class.off]="!dbBadge().on">{{ dbBadge().t }}</span> }
+        </div>
+      }
+      @if (v.sec.group === 'Antecedentes' && v.header) {
+        <div class="antbanner" id="antBanner">
+          <p>{{ antMsg() }}</p>
+          <span class="swl" [class.on]="antAberto()">Preencher ou Atualizar Antecedentes</span>
+          <button type="button" class="switch" [class.right]="antAberto()" role="switch" [attr.aria-checked]="antAberto()" aria-label="Preencher ou Atualizar Antecedentes: ativar ou desativar" (click)="alternarAnt()"><span class="knob"></span></button>
+        </div>
+      }
+
+      @if (v.sec.group !== 'Antecedentes' || antAberto()) {
+        <section class="card" [class.dim]="v.dim" [id]="'sec-' + v.key" [attr.data-ant-card]="v.sec.group === 'Antecedentes' && v.header ? '' : null">
+          <h3><span class="ico" aria-hidden="true">{{ ico(v.id) }} </span>{{ v.title }}</h3>
+
+          @if (v.sec.labs) {
+            <button type="button" class="drop" [class.hot]="arrastando()" (click)="arq.click()"
+                    (dragover)="$event.preventDefault(); arrastando.set(true)" (dragleave)="arrastando.set(false)" (drop)="soltar($event)">
+              <b>Arraste aqui o PDF dos exames</b>
+              <span>ou toque para escolher o arquivo. A leitura é feita neste aparelho; nada é enviado.</span>
+            </button>
+            <input #arq type="file" accept="application/pdf,.pdf" multiple hidden (change)="arquivosEscolhidos($event)">
+            <div class="labstatus" [class]="'labstatus ' + labStatus().cls" role="status">{{ labStatus().t }}</div>
+          }
+
+          <div class="items" [class.labgrid]="v.sec.labs">
+            @for (iv of v.items; track iv.key) {
+              @if (iv.head) { <h4 class="subhead">{{ iv.head }}</h4> }
+              @if (iv.head2) { <h5 class="subhead2">{{ iv.head2 }}</h5> }
+              <div class="item" [class.wide]="iv.wide" [class.off]="iv.off">
+                <div class="lab">
+                  <span class="n">{{ iv.n }}</span><span class="lt">{{ iv.label }}</span>
+                  @if (iv.it.mflag) { <span class="mflag">{{ mflag(iv.it.mflag) }}</span> }
+                  @if (iv.it.desc) { <span class="desc">{{ iv.it.desc }}</span> }
+                  @if (iv.it.off) { <span class="offmsg">{{ iv.it.offMsg }}</span> }
+                  @if (iv.prev) { <span class="prevnote">{{ iv.prev }}</span> }
+                </div>
+                <div class="ctrl">
+                  @for (p of iv.it.parts; track $index) {
+                    <ng-container *ngTemplateOutlet="parte; context: { p: p, it: iv, off: iv.off }" />
+                  }
+                </div>
+              </div>
+            }
+
+            @if (v.id === 'seguim') {
+              @if (segQ().length) {
+                <div class="item wide">
+                  <div class="lab"><span class="n">3b</span><span class="lt">Evolução das queixas da consulta anterior</span></div>
+                  <div>
+                    @for (q of segQ(); track $index) {
+                      <div class="segqrow"><b>{{ q.nome }}</b><ng-container *ngTemplateOutlet="parte; context: { p: q.part, it: { label: 'Evolução: ' + q.nome }, off: false }" /></div>
+                    }
+                  </div>
+                </div>
+              }
+              @if (segM().length) {
+                <div class="item wide">
+                  <div class="lab"><span class="n">3c</span><span class="lt">Adesão às metas de autocuidado pactuadas na consulta anterior</span></div>
+                  <div>
+                    @for (m of segM(); track $index) {
+                      <div class="segqrow"><b>{{ m.nome }}</b><ng-container *ngTemplateOutlet="parte; context: { p: m.part, it: { label: 'Adesão: ' + m.nome }, off: false }" /></div>
+                    }
+                  </div>
+                </div>
+              }
+              @if (s.seg().semLeitura) {
+                <div class="antbanner"><p>Nenhuma sinalização lida ainda. Cole o texto da consulta anterior (com a linha "Sinalizações de continuidade" do Plano) para reabrir as perguntas relacionadas. As medidas e as metas ficam sempre disponíveis.</p></div>
+              }
+            }
+
+            @if (v.id === 'medidas' && s.d().gestante !== 'Sim') {
+              <div class="alerts">
+                <h4>Alertas de risco metabólico</h4>
+                @for (a of s.c().alerts; track a.label) {
+                  <div class="arow">
+                    <span class="pill" [class]="'pill ' + a.state">{{ a.state === 'alert' ? 'ALERTA' : a.state === 'ok' ? 'SEM ALERTA' : 'NÃO CALCULADO' }}</span>
+                    <div class="t"><b>{{ a.label }}</b><span class="d">{{ a.detail }}</span></div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (v.id === 'risco') {
+              @let cv = s.c().cv;
+              <div class="cvpanel">
+                <h4>Classificação de risco cardiovascular (OMS/OPAS)</h4>
+                @if (cv.cls) {
+                  <div class="cvrow"><span [class]="'cvpill ' + cv.cls.key">{{ cv.cls.label }}</span>@if (cv.cls.range) {<span class="cvr">Risco em 10 anos: {{ cv.cls.range }}</span>}</div>
+                }
+                <p class="cvd">{{ cv.detail || 'Preencha os itens acima.' }}</p>
+                @if (cv.coords.length) { <ul class="cvc">@for (x of cv.coords; track $index) {<li>{{ x }}</li>}</ul> }
+                @if (cv.status === 'ready' || cv.status === 'done') {
+                  <a class="cvlink" href="https://www.paho.org/es/hearts-americas/calculadora-riesgo-cardiovascular" target="_blank" rel="noopener">Abrir a calculadora oficial da OPAS</a>
+                }
+              </div>
+            }
+
+            @if (v.sec.labs && s.raw().lab_extra?.length) {
+              <div class="labextra">
+                <h4>Outros exames reconhecidos no PDF</h4>
+                @for (x of s.raw().lab_extra; track x.code; let i = $index) {
+                  <div class="xrow"><span class="xc">{{ x.code }}</span><span class="xn">{{ x.name }}</span><b class="xr">{{ x.res || '—' }}</b>
+                    <button type="button" class="lx" [attr.aria-label]="'Remover ' + x.name" (click)="removerExtra(i)">×</button></div>
+                }
+              </div>
+            }
+          </div>
+
+          @if (v.sec.labs) {
+            <div class="labtools">
+              <div class="labdate"><span class="lbl">Data da coleta</span>
+                <ng-container *ngTemplateOutlet="parte; context: { p: partLabData, it: { label: 'Data da coleta' }, off: false }" />
+              </div>
+              <button type="button" class="btn small" (click)="alternarLabsAll()">{{ s.raw().labsAll ? 'Mostrar só os reconhecidos' : 'Digitar resultado manualmente' }}</button>
+            </div>
+          }
+        </section>
+      }
+
+      @if (v.id === 'cidadao' && antAberto()) {
+        <section class="card" id="sec-texto-ant">
+          <h3>📋 Antecedentes</h3>
+          <div class="items">
+            <ng-container *ngTemplateOutlet="caixaTexto; context: { k: 'cid', n: 'C', t: 'Cidadão' }" />
+          </div>
+        </section>
+      }
+    }
+
+    @if (mostrarSoap()) {
+      <div class="group"><h2>Texto corrido</h2><p>Montado a partir das respostas. Você pode editar e copiar cada parte.</p></div>
+      <section class="card" id="sec-texto">
+        <h3>📄 SOAP: Subjetivo, Objetivo, Avaliação e Plano</h3>
+        <div class="items">
+          @for (b of soap; track b[0]) {
+            <ng-container *ngTemplateOutlet="caixaTexto; context: { k: b[0], n: b[1], t: b[2] }" />
+          }
+        </div>
+      </section>
+    }
+    @if (!esb() && !cond() && !s.t1() && !nut()) {
+      <div class="antbanner" role="note"><p>As demais seções (Subjetivo, Objetivo, Avaliação e Plano) aparecem quando for sinalizada a condição de Hipertensão e/ou Diabetes, na Identificação do Paciente.</p></div>
+    }
+    @if (esb() && !nut() && formTxt(); as ft) {
+      <section class="card esbpanel">
+        <h3>{{ ft[0] }}</h3>
+        <p>{{ ft[1] }} Para voltar ao formulário da equipe de Saúde da Família, selecione a eSF na primeira linha de chaves.</p>
+      </section>
+    }
+  </form>
+  <footer class="priv">Os dados ficam apenas nesta tela e não são enviados nem guardados. Ao fechar a página, as respostas são perdidas.</footer>
+</main>
+
+<div class="bar"><div class="wrap">
+  @let c = s.c();
+  <div class="sum" aria-live="polite">
+    <div class="stat">Idade<b>{{ c.idade ? c.idade + ' anos' : '—' }}</b></div>
+    <div class="stat">IMC<b>{{ c.imc || '—' }}</b></div>
+    <div class="stat">Cintura/altura<b>{{ c.rca || '—' }}</b></div>
+    <div class="stat" [class.warn]="c.alertKnown !== 0 && c.alertCount" [class.good]="c.alertKnown !== 0 && !c.alertCount">Alertas<b>{{ c.alertKnown === 0 ? '—' : c.alertCount + ' de 3' }}</b></div>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn" [class.danger]="armado()" (click)="limpar()">{{ armado() ? 'Toque de novo para limpar' : 'Limpar' }}</button>
+    <button type="button" class="btn primary" [disabled]="gerando()" (click)="gerarPdf()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6m-3-3 3 3 3-3"/></svg>{{ gerando() ? 'Gerando…' : 'Gerar documento' }}</button>
+  </div>
+</div></div>
+
+@if (toastMsg(); as tm) {
+  <div class="toast" [class.err]="tm.err" role="status">{{ tm.t }}</div>
+}
+
+<!-- ===== caixa do texto corrido ===== -->
+<ng-template #caixaTexto let-k="k" let-n="n" let-t="t">
+  <div class="item wide">
+    <div class="lab"><span class="n">{{ n }}</span><span class="lt">{{ t }}</span></div>
+    <app-editor-texto [valor]="texto(k)" [titulo]="t" (mudou)="textoMudou($any(k), $event)" />
+    <div class="ctrl">
+      <button type="button" class="btn primary small" (click)="copiar($any(k))">Copiar texto</button>
+      @if (s.raw()['ed_' + k]) { <button type="button" class="btn small" (click)="restaurar($any(k))">Restaurar texto automático</button> }
+      <span class="hint">{{ s.raw()['ed_' + k] ? 'Editado por você. Novas respostas não alteram este texto.' : 'Atualiza sozinho conforme você preenche.' }}</span>
+    </div>
+  </div>
+</ng-template>
+
+<!-- ===== uma parte de um item (recursiva para as subopções) ===== -->
+<ng-template #parte let-p="p" let-it="it" let-off="off">
+  @let aria = it.label + (p.label ? ' - ' + p.label : '');
+  @switch (p.t) {
+    @case ('single') { <ng-container *ngTemplateOutlet="escolhas; context: { p: p, aria: aria, off: off, it: it }" /> }
+    @case ('multi') { <ng-container *ngTemplateOutlet="escolhas; context: { p: p, aria: aria, off: off, it: it }" /> }
+    @case ('num') {
+      <span class="numwrap" [class.xs]="p.w === 'xs'">
+        @if (p.label) { <span class="lbl">{{ p.label }}</span> }
+        <input type="text" inputmode="decimal" autocomplete="off" [attr.data-id]="p.id" [value]="s.valor(p.id) ?? ''"
+               [readOnly]="!!p.auto" [disabled]="off" [attr.aria-label]="aria" [attr.placeholder]="p.auto ? 'auto' : null" (input)="numInput($event, p)">
+        @if (p.unit) { <span class="unit">{{ p.unit }}</span> }
+      </span>
+      @if (p.id === 'idade' && s.c().ageMsg) { <div class="hint err">{{ s.c().ageMsg }}</div> }
+    }
+    @case ('date') {
+      @let erro = erroData(p.id);
+      <span class="numwrap">
+        @if (p.label) { <span class="lbl">{{ p.label }}</span> }
+        <span class="datewrap" [class.err]="!!erro">
+          <input type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/aaaa" [attr.data-id]="p.id"
+                 [value]="s.raw()[p.id] || ''" [disabled]="off" [attr.aria-invalid]="!!erro" [attr.aria-label]="aria + ' (digite os números ou use o calendário)'"
+                 (input)="dataInput($event, p.id)" (focus)="foco.set(p.id)" (blur)="foco.set('')">
+          <span class="calbtn" title="Escolher no calendário">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></svg>
+            <input type="date" class="datepick" min="1900-01-01" tabindex="-1" [value]="iso(p.id)" [attr.max]="p.birth ? hojeIso() : null"
+                   [disabled]="off" [attr.aria-label]="'Abrir calendário: ' + aria" (click)="abrirCalendario($event)" (change)="dataPick($event, p.id)">
+          </span>
+        </span>
+      </span>
+      @if (erro) { <div class="hint err" role="alert">{{ erro }}</div> }
+    }
+    @case ('list') {
+      @if (listaVisivel(p.id)) {
+        <span class="listwrap" [attr.data-lista]="p.id">
+          <span class="lbl">{{ p.label }}</span>
+          @for (l of linhas(p.id); track $index; let i = $index) {
+            <div class="lrow">
+              <span class="ln">{{ i + 1 }}</span>
+              <input type="text" autocomplete="off" [attr.data-lidx]="i" [value]="l" [disabled]="off" [attr.aria-label]="(p.item || 'Suplemento') + ' ' + (i + 1)" (input)="listaInput($event, p.id, i)">
+              @if (p.year) {
+                <input type="text" inputmode="numeric" maxlength="4" placeholder="Ano" class="lyear" autocomplete="off" [value]="ano(p.id, i)" [disabled]="off" [attr.aria-label]="'Ano do registro ' + (i + 1)" (input)="anoInput($event, p.id, i)">
+              }
+              <button type="button" class="lx" title="Remover" [disabled]="off" [attr.aria-label]="'Remover ' + (p.item || 'Suplemento').toLowerCase() + ' ' + (i + 1)" (click)="listaDel(p.id, i)">×</button>
+            </div>
+          }
+          <button type="button" class="btn ladd" [disabled]="off" (click)="listaAdd(p.id)">+ {{ p.add }}</button>
+        </span>
+      }
+    }
+    @case ('text') {
+      @if (p.long) {
+        <span class="longwrap">
+          @if (p.label) { <span class="lbl">{{ p.label }}</span> }
+          <textarea rows="2" [attr.data-id]="p.id" [value]="s.raw()[p.id] || ''" [disabled]="off" [attr.aria-label]="aria" (input)="textoInput($event, p)"></textarea>
+        </span>
+      } @else {
+        <span class="textwrap" [class]="'textwrap ' + (p.w || '')">
+          @if (p.label) { <span class="lbl">{{ p.label }}</span> }
+          <input type="text" autocomplete="off" [attr.data-id]="p.id" [value]="s.raw()[p.id] || ''" [disabled]="off"
+                 [attr.maxlength]="p.my ? 7 : null" [attr.inputmode]="p.my ? 'numeric' : null" [attr.placeholder]="p.ph || null" [attr.aria-label]="aria" (input)="textoInput($event, p)">
+          @if (p.hint) { <div class="hint">{{ p.hint }}</div> }
+        </span>
+      }
+    }
+    @case ('note') { <span [class]="notaCls(p.key)" aria-live="polite">{{ nota(p.key) }}</span> }
+    @case ('sep') { <span class="sep">{{ p.text }}</span> }
+  }
+</ng-template>
+
+<!-- ===== opções (chips) ===== -->
+<ng-template #escolhas let-p="p" let-aria="aria" let-off="off" let-it="it">
+  @if (p.metaTbl) {
+    <div class="metatbl">
+      <div class="mthead"><span>Marcação (questionário)</span><span>Meta escolhida pelo paciente</span></div>
+      @for (o of opcoes(p); track o.v) {
+        @let mf = metaFlag(o.v);
+        <div class="mtrow"><span class="mtflag" [class.on]="mf !== '—'">{{ mf }}</span>
+          <span class="chips"><ng-container *ngTemplateOutlet="chip; context: { p: p, o: o, aria: aria, off: off, it: it }" /></span></div>
+      }
+    </div>
+  } @else if (p.groups && p.id === 'queixas') {
+    <div class="qgroups">
+      @for (g of p.groups; track g.title) {
+        <div class="qgtitle">{{ g.icon ? g.icon + ' ' : '' }}{{ g.title }}</div>
+        <span class="chips">
+          @for (o of opcoesDe(p, g.norm); track o.v) { <ng-container *ngTemplateOutlet="chip; context: { p: p, o: o, aria: aria, off: off, it: it }" /> }
+        </span>
+      }
+    </div>
+  } @else {
+    <span class="chips" [class.inline]="p.inline">
+      @for (o of (p.groups ? opcoesAgrupadas(p) : opcoes(p)); track o.v) { <ng-container *ngTemplateOutlet="chip; context: { p: p, o: o, aria: aria, off: off, it: it }" /> }
+    </span>
+  }
+</ng-template>
+
+<ng-template #chip let-p="p" let-o="o" let-aria="aria" let-off="off" let-it="it">
+  @let marcado = sel(p.id, o.v);
+  <label [class]="chipCls(p, o.v)">
+    <input type="checkbox" [attr.data-id]="p.id" [checked]="marcado" [disabled]="off || !!p.auto || s.travado(p.id)"
+           [attr.aria-label]="aria + ': ' + o.text" (change)="clicar($event, p, o.v)">
+    <span class="box"></span>
+    @if (p.id === 'tipo_consulta') { <span><b>{{ tipoTitulo(o.text) }}</b>{{ tipoResto(o.text) }}</span> }
+    @else { <span>@if (o.pre && !s.d().genero) {<b class="gp">{{ o.pre }}</b>}{{ o.text }}</span> }
+  </label>
+  @if (o.sub && marcado) {
+    <span class="subgroup"><ng-container *ngTemplateOutlet="parte; context: { p: o.sub, it: it, off: off }" /></span>
+  }
+</ng-template>
