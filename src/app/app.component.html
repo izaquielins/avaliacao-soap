@@ -2,9 +2,13 @@
   <svg class="pulse" viewBox="0 0 520 110" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 62h120l16-14 14 40 26-76 24 90 18-40h70l16-12 14 30 24-60 22 74 16-32h124"/></svg>
   <div class="wrap">
     <div>
-      <svg class="logo" viewBox="0 0 360 120" width="250" height="83" role="img" aria-label="SOAPP SUS 2027"><rect x="4" y="8" width="44" height="44" rx="9" fill="#0e7490"/><rect x="52" y="8" width="44" height="44" rx="9" fill="#14a3c7"/><rect x="4" y="56" width="44" height="44" rx="9" fill="#1f7a5a"/><rect x="52" y="56" width="44" height="44" rx="9" fill="#0b4f6c"/><g fill="#fff" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="28" text-anchor="middle"><text x="26" y="40">S</text><text x="74" y="40">O</text><text x="26" y="88">A</text><text x="74" y="88">P</text></g><text x="112" y="68" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="46" fill="#0b4f6c">SO<tspan fill="#1f7a5a">APP</tspan></text><rect x="112" y="78" width="62" height="24" rx="12" fill="#1f7a5a"/><text x="143" y="95" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">SUS</text><text x="352" y="97" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="26" fill="#0b4f6c" text-anchor="end">2027</text></svg>
+      <app-logo />
       <h1>AVALIAÇÃO SOAP + PRATICIDADE</h1>
       <p class="tagline">O <b>APP</b> de SOAPP: aplicativo, formado com o <b>P</b> de Praticidade.</p>
+    </div>
+    <div class="sessao">
+      <span>{{ sessao.email() }}</span>
+      <button type="button" class="sair" (click)="sair()">{{ saindo() ? (temDados() ? 'Toque de novo: sair apaga o formulário' : 'Toque de novo para sair') : 'Sair' }}</button>
     </div>
     <div class="evalbox"><div class="evlab">Data da avaliação</div>
       <ng-container *ngTemplateOutlet="parte; context: { p: partDataAval, it: { label: 'Data da avaliação' }, off: false }" />

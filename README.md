@@ -5,6 +5,11 @@ O profissional preenche o formulário, e o app monta o texto corrido (Subjetivo,
 
 **Privacidade:** tudo roda no navegador. Nenhum dado é enviado a servidor nem gravado no aparelho, e ao fechar a página as respostas são perdidas. O PDF dos exames também é lido localmente.
 
+## Acesso de teste
+
+O app abre com uma tela de login de **teste**: qualquer e-mail válido e a senha `vegetal`. A sessão dura até fechar a aba, e **Sair** apaga o formulário.
+Isso **não é segurança**, porque o app roda todo no navegador e a checagem pode ser contornada. Para restringir o acesso de verdade, use um serviço de contas (ex.: Supabase Auth) ou a proteção de acesso do Netlify.
+
 ## Tecnologia
 
 - Angular 19 (componentes standalone, signals, OnPush) e PWA (funciona offline depois do primeiro acesso)

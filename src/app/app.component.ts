@@ -8,6 +8,8 @@ import { EditorTextoComponent, mk2html, semNegrito } from './texto-corrido/edito
 import { linhasDoPdf } from './exames/leitor-pdf';
 import { SecaoVista } from './core/visao';
 import { AtualizacaoService } from './atualizacao.service';
+import { SessaoService } from './sessao.service';
+import { LogoComponent } from './logo.component';
 
 const ICO: Record<string, string> = { tipo: '🗂️', cadastro: '🪪', cidadao: '👤', seguim: '🔁', saude: '❤️‍🩹', comorb: '🩺', neuro: '🧠', estilo: '🏃', medidas: '📏', gestsub: '🤰', nutsub: '🥗', nutobj: '🥗', obst1t: '🤰', exames: '🧪', fisico: '🔍', cardio: '❤️', resp: '🫁', abdome: '🫃', diabetes: '🩸', risco: '🫀', acomp: '💊', rotina: '📅', metas: '🎯' };
 const OK_VALUES: string[] = [...C.CB_OPTS.concat(C.CP_OPTS).filter((o: any) => /Sem alerta/.test(o.v)).map((o: any) => o.v), C.CP_IDOSO[0], C.PE_RISCO[0], 'Não', '< 0,5', 'Mulher: Sem risco aumentado (< 80 cm)', 'Homem: Sem risco aumentado (< 94 cm)'];
@@ -29,8 +31,8 @@ const DISP: Record<string, string> = { 'Articulações: Dores': 'Dores Articular
 interface Opcao { v: string; text: string; pre?: string; sub?: any }
 
 @Component({
-  selector: 'app-root',
-  imports: [NgTemplateOutlet, EditorTextoComponent],
+  selector: 'app-soapp',
+  imports: [NgTemplateOutlet, EditorTextoComponent, LogoComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(window:beforeunload)': 'aoSair($event)' },
@@ -52,6 +54,17 @@ export class AppComponent {
 
   /** Há algo preenchido além da data da avaliação (que já vem preenchida). */
   protected readonly temDados = computed(() => Object.keys(this.s.raw()).some((k) => k !== 'data_aval'));
+
+  protected readonly sessao = inject(SessaoService);
+  protected readonly saindo = signal(false);
+  private sairT: any;
+  /** Sair pede um segundo toque; ao sair, o formulário é apagado (outra pessoa pode entrar depois). */
+  sair(): void {
+    if (!this.saindo()) { this.saindo.set(true); clearTimeout(this.sairT); this.sairT = setTimeout(() => this.saindo.set(false), 4000); return; }
+    clearTimeout(this.sairT);
+    this.s.limpar();
+    this.sessao.sair();
+  }
 
   /** Pede confirmação ao fechar ou recarregar a página com dados preenchidos (nada é salvo). */
   aoSair(e: BeforeUnloadEvent): void {
