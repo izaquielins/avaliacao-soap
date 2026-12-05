@@ -1,5 +1,6 @@
 [build]
-  command = "npm run build"
+  # os testes do núcleo rodam antes: se falharem, o site não é atualizado
+  command = "npm test && npm run build"
   publish = "dist/soapp/browser"
 
 [build.environment]

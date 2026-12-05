@@ -1,14 +1,16 @@
 // @ts-nocheck
 /* Seções e itens do questionário (SECTIONS), tipos de consulta e seguimento.
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
+import type { Secao } from '../tipos';
 import { D, G, I, M, N, NOTE, OL, S, SEP, T, TC_LISTS_GS } from './esquema-construtores';
 import { nutModelo } from './nutricao';
 import { GS } from './gestante-subjetivo';
 import { LIST, LISTCTRL, OFF, condOn, cvOver, dmNo, dmOff, hasNo, insOff, isSim, tipoKey, tri1 } from './esquema-regras';
+import { TC_LISTS } from './util';
 import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, LABS, MY, NS, PE_RISCO, PHQ, ROT, SN, URINA } from './esquema-opcoes';
 import { META } from './sinalizacoes';
 
-const SECTIONS = [
+const SECTIONS: Secao[] = [
   /* =============== CADASTRO (só no PDF) =============== */
   {
     group: 'Cadastro', groupTitle: 'Identificação do paciente',
@@ -478,7 +480,7 @@ const objN = (id) => OBJ_N[id] || '?';
     SECTIONS.splice(SECTIONS.findIndex((x) => x.id === 'saude'), 0, { group: 'Subjetivo', groupTitle: 'Subjetivo — Gestação (1º Trimestre)', id: 'gestsub', title: 'Gestação atual: 1º Trimestre', nav: 'Gestação',
       items: GS.map(([id, q, , opts, head, lista], i) => {
         const it = I('SG' + (i + 1), q, (id === 'gs_diag' ? M : S)(id, opts));
-        if (lista) { it.parts.push(LIST(id + '_lista', { label: lista, add: 'Adicionar linha', item: 'Registro' })); LISTCTRL[id + '_lista'] = id; TC_LISTS_GS.push(id + '_lista'); }
+        if (lista) { it.parts.push(LIST(id + '_lista', { label: lista, add: 'Adicionar linha', item: 'Registro' })); LISTCTRL[id + '_lista'] = id; TC_LISTS_GS.push(id + '_lista'); TC_LISTS.push(id + '_lista') /* SOAPP v1: util carrega antes do esquema */; }
         if (head) it.head = head; it.t1 = true; it.hideIf = (d) => !tri1(d);
         if (id === 'gs_manteve') OFF(it, (d) => d.gs_medcont === 'Não', 'Desativado: a gestante não fazia uso contínuo de medicamentos antes da gravidez (item anterior = Não).');
         return it;

@@ -1,11 +1,26 @@
-// @ts-nocheck
 /* Leitura de laudos: reconhece resultados em linhas de texto.
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
 
 /* ====================================================================
    LEITURA DE EXAMES: reconhece resultados em linhas de texto de laudos
    ==================================================================== */
-const LAB_RULES = [
+/** Regra de reconhecimento de um exame: nome (re), exclusões (not) e faixa plausível. */
+export interface RegraExame {
+  id: string; re: RegExp; not: RegExp; min: number; max: number;
+  /** valor pode vir em milhares (ex.: 7,5 -> 7500) */
+  k?: boolean;
+  /** leucograma diferencial: % e valor absoluto */
+  diff?: boolean;
+}
+/** Resultado lido: texto para o campo, número e unidade lida. */
+export interface Achado { value: string; num: number; unit: string }
+/** TFG por etnia, quando o laudo traz as duas. */
+export interface TfgAlternativa { afro?: string; nafro?: string }
+/** Tudo o que foi reconhecido num laudo. */
+export interface LeituraLaudo { date: string; found: Record<string, Achado>; urine: Record<string, string>; alt: TfgAlternativa }
+interface Numero { v: number; raw: string; after: string }
+
+const LAB_RULES: RegraExame[] = [
   { id: 'lab_glic', re: /\b(glicose|glicemia)\b/, not: /urin|capilar|pos|media|estimada|tolerancia|curva|sobrecarga|apos|\b2 ?h\b/, min: 30, max: 800 },
   { id: 'lab_hba1c', re: /hemoglobina glic|\bhba1c\b|\ba1c\b|glico ?hemoglobina|hemoglobina a1c/, not: /media|estimada/, min: 3, max: 20 },
   { id: 'colest', re: /colesterol,? total|colesterol total/, not: /\bhdl\b|\bldl\b|vldl|nao[ -]?hdl/, min: 50, max: 700 },
@@ -41,14 +56,16 @@ const LAB_RULES = [
   { id: 'lab_na', re: /\bsodio\b/, not: /urin/, min: 110, max: 180 },
   { id: 'lab_rac', re: /relacao albumina|microalbumin|albuminuria|\brac\b/, not: /^$/, min: 0, max: 20000 },
 ];
-const LAB_CONV = { // unidade lida -> fator para a unidade do formulário
+const LAB_CONV: Record<string, Record<string, number>> = { // unidade lida -> fator para a unidade do formulário
   colest: { 'mmol/l': 38.67 }, lab_hdl: { 'mmol/l': 38.67 }, lab_ldl: { 'mmol/l': 38.67 },
   lab_trig: { 'mmol/l': 88.57 }, lab_glic: { 'mmol/l': 18.016 }, creat: { 'umol/l': 1 / 88.4, 'µmol/l': 1 / 88.4 },
 };
-function labNorm(s) {
+/** Minúsculas e sem acentos (para comparar nomes). */
+function labNorm(s: unknown): string {
   return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
-function labNumber(str) {
+/** Número em formato brasileiro ou internacional (1.234,5 / 1234.5 / 1.234). */
+function labNumber(str: string): number {
   let t = str;
   if (t.includes('.') && t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
   else if (t.includes(',')) t = t.replace(',', '.');
@@ -56,7 +73,8 @@ function labNumber(str) {
   const x = parseFloat(t);
   return isFinite(x) ? x : NaN;
 }
-function labPick(rem, rule) {
+/** Primeiro número plausível para o exame no resto da linha (ignora faixas de referência, datas e horas). */
+function labPick(rem: string, rule: Pick<RegraExame, 'id' | 'min' | 'max'>): { v: number; raw: string; unit: string } | null {
   const re = /([<>]=?)?\s*(\d+(?:[.,]\d+)*)\s*([a-zµ%\/][a-zµ%\/0-9²\.]*)?/gi;
   let m;
   while ((m = re.exec(rem))) {
@@ -81,14 +99,14 @@ function labPick(rem, rule) {
   return null;
 }
 
-const URINA_RULES = [
+const URINA_RULES: [string, RegExp][] = [
   ['u_ph', /\bph\b/], ['u_dens', /densidade/], ['u_hb', /hemoglobina|sangue oculto/], ['u_prot', /proteina/],
   ['u_glic', /glicose/], ['u_cet', /corpos? cetonicos?|cetonas?/], ['u_uro', /urobilinogenio/], ['u_bili', /bilirrubina/],
   ['u_nit', /nitrito/], ['u_est', /esterase( leucocitaria)?/],
 ];
 const URINA_START = /urina (tipo|rotina)|\beas\b|elementos anormais|exame (qualitativo )?de urina|sumario de urina|urina i\b/;
 const URINA_STOP = /hemograma|colesterol|triglicer|creatinina|hemoglobina glic|\btsh\b|ferritina|\bureia\b|potassio|\bsodio\b|\btgo\b|\btgp\b|vitamina|acido urico|plaquetas|parasit|fezes|leucograma/;
-function urinaVal(origRest, normRest) {
+function urinaVal(origRest: string, normRest: string): string {
   const t = normRest.replace(/^[\s:.\-–…]+/, '');
   const off = normRest.length - t.length;
   const m = /^(negativ[oa]s?|positiv[oa]s?|normal|ausentes?|presentes?|nao reagente|reagente|tracos?|indicios|\+{1,4}|raras?|\d+(?:[.,]\d+)?(?:\s*(?:mg\/dl|mg|g\/l|u\/ml|e\.?u\.?\/dl|eu\/dl|ug\/dl))?|[<>]\s*\d+)/.exec(t);
@@ -96,18 +114,20 @@ function urinaVal(origRest, normRest) {
   const raw = origRest.length === normRest.length ? origRest.slice(off, off + m[0].length) : m[0];
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
-function parseLabs(lines, afro) {
+/** Lê as linhas de um laudo: data da coleta, exames com campo próprio, urina tipo I e TFG por etnia.
+    afro: etnia informada (true = preta) para escolher a TFG; null quando não informada. */
+function parseLabs(lines: string[], afro: boolean | null): LeituraLaudo {
   const orig = lines.map((s) => String(s).replace(/\s+/g, ' ').trim());
   const norm = orig.map((s) => labNorm(s).replace(/\b(c\.h\.c\.m|h\.c\.m|r\.d\.w|v\.c\.m)\.?/g, (m) => m.replace(/\./g, '')));
   const full = norm.join('\n');
   let date = '';
   const dm = /(coleta|colhid[oa]|data do exame|data de realizacao|realizado em|recebimento)[^0-9]{0,30}(\d{2}\/\d{2}\/\d{4})/.exec(full);
   if (dm) date = dm[2];
-  const found = {};
-  const urine = {};
-  const alt = {};
+  const found: Record<string, Achado> = {};
+  const urine: Record<string, string> = {};
+  const alt: TfgAlternativa = {};
   // bloco da urina tipo I
-  const skip = new Set();
+  const skip = new Set<number>();
   let us = norm.findIndex((l) => URINA_START.test(l));
   if (us >= 0) {
     let ue = Math.min(norm.length, us + 45);
@@ -124,17 +144,17 @@ function parseLabs(lines, afro) {
         if (v) urine[id] = v;
       }
       const bm = /bacteria/.exec(l);
-      if (bm && !urine.u_bact) {
+      if (bm && !urine['u_bact']) {
         const rest = l.slice(bm.index + bm[0].length);
         if (!/ausen|nao (obs|visual|detect)|negativ|inexist|nao ha|^\s*$/.test(rest)) {
           const q = /raras?|poucas?|escassas?|moderadas?|numerosas?|muitas?|abundantes?|algumas?|\++/.exec(rest);
-          urine.u_bact = 'Presença de bactérias' + (q ? ' (' + q[0] + ')' : '');
+          urine['u_bact'] = 'Presença de bactérias' + (q ? ' (' + q[0] + ')' : '');
         }
       }
     }
   }
   const otherRe = LAB_RULES.map((r) => r.re);
-  const resText = (i, from) => {
+  const resText = (i: number, from: number): string => {
     for (let j = i; j <= i + 4 && j < norm.length; j++) {
       if (j > i && (otherRe.some((r) => r.test(norm[j])) || skip.has(j))) break;
       const p = norm[j].indexOf('resultado', j === i ? from : 0);
@@ -142,10 +162,10 @@ function parseLabs(lines, afro) {
     }
     return '';
   };
-  const nums = (t) => {
+  const nums = (t: string): Numero[] => {
     const cut = t.search(/valor|referenc|desejav|otimo|\bnormal\b|\bate\b|inferior|superior|menor|maior|ideal/);
     const s = cut >= 0 ? t.slice(0, cut) : t;
-    const out = []; const re = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?/g; let m;
+    const out: Numero[] = []; const re = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?/g; let m: RegExpExecArray | null;
     while ((m = re.exec(s))) {
       if (/[a-z]/.test(s.charAt(m.index - 1) || ' ')) continue;
       const after = s.slice(m.index + m[0].length, m.index + m[0].length + 10);
@@ -155,8 +175,8 @@ function parseLabs(lines, afro) {
     }
     return out;
   };
-  const dec = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
-  const diffPick = (t) => {
+  const dec = (v: number) => String(Math.round(v * 100) / 100).replace('.', ',');
+  const diffPick = (t: string) => {
     const ns = nums(t);
     let p = ns.find((n) => /^\s*%/.test(n.after));
     let a = ns.find((n) => /^\s*(\/\s*(mm|ul|µl|ml)|mil\b|x ?10)/.test(n.after));
@@ -174,7 +194,7 @@ function parseLabs(lines, afro) {
       const m = rule.re.exec(line);
       if (!m || rule.not.test(line)) continue;
       const from = m.index + m[0].length;
-      const cands = [];
+      const cands: string[] = [];
       const rs = resText(i, from);
       if (rs) cands.push(rs);
       cands.push(line.slice(from));
@@ -207,7 +227,7 @@ function parseLabs(lines, afro) {
     }
   });
   // TFG/RFG por etnia (afro-americanos x não afro-americanos)
-  const tfgRe = LAB_RULES.find((r) => r.id === 'tfg').re;
+  const tfgRe = (LAB_RULES.find((r) => r.id === 'tfg') as RegraExame).re;
   for (let i = 0; i < norm.length; i++) {
     const m = /(nao[ -]?)?(afro[- ]?(americanos?|descendentes?|brasileir[oa]s?)?|negros?)/.exec(norm[i]);
     if (!m || skip.has(i)) continue;
@@ -220,8 +240,8 @@ function parseLabs(lines, afro) {
     if (hit) alt[isNon ? 'nafro' : 'afro'] = hit.raw.replace(/\.(?=\d{3}$)/, '').replace('.', ',');
   }
   if (alt.afro || alt.nafro) {
-    const v = afro ? (alt.afro || alt.nafro) : (alt.nafro || alt.afro);
-    found.tfg = { value: v, num: labNumber(v), unit: 'ml/min' };
+    const v = (afro ? (alt.afro || alt.nafro) : (alt.nafro || alt.afro)) as string;
+    found['tfg'] = { value: v, num: labNumber(v), unit: 'ml/min' };
   }
   return { date, found, urine, alt };
 }

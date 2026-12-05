@@ -45,6 +45,10 @@ test('a linha de registro sai visível no texto copiado e é lida de volta', () 
   assert.ok(pv.pend.includes('PA elevada na consulta'));
 });
 
+test('listas da gestante recebem iniciais maiúsculas (TC_LISTS completa após carregar)', () => {
+  for (const id of ['gs_problema_lista', 'gs_medcont_lista', 'gs_alerg_lista', 'gs_restr_lista', 'cirurgia_lista', 'suplem_lista']) assert.ok(C.TC_LISTS.includes(id), id);
+});
+
 test('o PDF é gerado', () => {
   const { d, c } = efetivo({ ...base, peso: '82', altura: '160', pa_s: '140', pa_d: '95' });
   const bytes = C.PDFGEN.build(d, c, C.SECTIONS);

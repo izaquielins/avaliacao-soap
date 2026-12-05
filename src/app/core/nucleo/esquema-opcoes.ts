@@ -1,9 +1,16 @@
-// @ts-nocheck
 /* Exames laboratoriais, urina e opções de classificação (CB, CP, CA, pé, PHQ).
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
+import type { ParteTexto } from '../tipos';
 import { OL, T } from './esquema-construtores';
 
-const LABS = [
+/** Exame laboratorial reconhecido no laudo e exibido na seção de exames. */
+export interface Exame {
+  id: string; name: string; unit: string; nar: string; dateId?: string;
+  /** também tem valor absoluto, no campo <id>_abs (leucograma: % e /mm³) */
+  abs?: boolean;
+}
+
+const LABS: Exame[] = [
   { id: 'lab_glic', name: 'Glicose em Jejum', unit: 'mg/dL', nar: 'glicose em jejum' },
   { id: 'lab_hba1c', name: 'Hemoglobina Glicada (HbA1c)', unit: '%', nar: 'HbA1c' },
   { id: 'colest', name: 'Colesterol Total', unit: 'mg/dL', nar: 'colesterol total' },
@@ -39,14 +46,14 @@ const LABS = [
   { id: 'lab_na', name: 'Sódio', unit: 'mEq/L', nar: 'sódio' },
   { id: 'lab_rac', name: 'Relação Albumina/Creatinina Urinária', unit: 'mg/g', nar: 'relação albumina/creatinina urinária' },
 ];
-const labDateId = (l) => l.dateId || l.id + '_d';
+const labDateId = (l: Exame): string => l.dateId || l.id + '_d';
 const URINA = [
   { id: 'u_ph', label: 'pH' }, { id: 'u_dens', label: 'Densidade' }, { id: 'u_hb', label: 'Hemoglobina' },
   { id: 'u_prot', label: 'Proteína' }, { id: 'u_glic', label: 'Glicose' }, { id: 'u_cet', label: 'Corpos cetônicos' },
   { id: 'u_uro', label: 'Urobilinogênio' }, { id: 'u_bili', label: 'Bilirrubina' }, { id: 'u_nit', label: 'Nitrito' },
   { id: 'u_est', label: 'Esterase leucocitária' }, { id: 'u_bact', label: 'Bactérias' },
 ];
-const MY = (id, o) => T(id, Object.assign({ my: true, w: 'sm', ph: 'mm/aaaa' }, o));
+const MY = (id: string, o?: Partial<ParteTexto>): ParteTexto => T(id, Object.assign({ my: true, w: 'sm', ph: 'mm/aaaa' }, o));
 const ROT = [
   { id: 'rot_ecg', name: 'Eletrocardiograma (ECG)', lab: [] },
   { id: 'rot_creat', name: 'Creatinina / TFG', lab: ['creat', 'tfg'] },

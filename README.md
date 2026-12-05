@@ -40,16 +40,23 @@ npm install
 npm start        # desenvolvimento em http://localhost:4200
 npm test         # testes do núcleo clínico (inclui 400 consultas de referência)
 npm run build    # gera dist/soapp/browser
+npm run e2e      # testes de tela no navegador (rodar depois do build)
 ```
 
 ## Testes
 
 - `tests/nucleo.test.ts`: casos clínicos específicos (cortes de PA e IMC, pé diabético, PDF, seguimento).
 - `tests/golden.test.ts`: 400 consultas sorteadas a partir do esquema ([tests/cenarios.ts](tests/cenarios.ts)) passam pelo núcleo. Os cálculos, textos, itens exibidos e o PDF têm que bater com [tests/referencia-golden.json](tests/referencia-golden.json). Uma reorganização de código não pode mudar nada. Se uma mudança de resultado for **intencional** (por exemplo, um corte clínico novo), confira o que mudou e regrave com `GRAVAR_REFERENCIA=1 npm test`.
+- `e2e/app.spec.ts`: testes de tela com o [Playwright](https://playwright.dev), no build de produção e com a mesma CSP do Netlify, em tamanho de computador e de celular. Cobrem o login de teste, a saída com confirmação, o preenchimento de uma consulta (cálculos, alertas, texto SOAP e PDF), as mensagens de data, a leitura de um laudo em PDF (gerado na hora pelo teste, com dados fictícios), a troca para a eSB e o aviso ao sair com dados. Localmente usam o Chrome instalado; no GitHub, o Chromium do Playwright.
+
+### Quando os testes rodam
+
+- **Netlify**: o build é `npm test && npm run build`. Se os testes do núcleo falharem, o site não é atualizado e a versão anterior continua no ar.
+- **Testes de tela**: por enquanto rodam manualmente (`npm run build` e `npm run e2e`) antes de publicar.
 
 ## Publicação (Netlify)
 
-O [netlify.toml](netlify.toml) já define o build (`npm run build`), a pasta publicada (`dist/soapp/browser`), o Node 20 e os cabeçalhos de segurança (CSP restritiva).
+O [netlify.toml](netlify.toml) já define o build (`npm test && npm run build`), a pasta publicada (`dist/soapp/browser`), o Node 20 e os cabeçalhos de segurança (CSP restritiva).
 Com o repositório conectado ao Netlify, cada push na `main` publica uma nova versão.
 
 ## Correções em relação ao HTML original
@@ -65,6 +72,6 @@ Com o repositório conectado ao Netlify, cada push na `main` publica uma nova ve
 
 ## Pendências conhecidas
 
-- Os módulos do núcleo ainda não têm tipos internos (`// @ts-nocheck`); os tipos cobrem por enquanto o esquema do formulário. O próximo passo é tipar módulo a módulo, começando pelos pequenos (`util`, `esquema-regras`).
+- 9 dos 17 módulos do núcleo já têm tipos. Faltam os maiores, ainda com `// @ts-nocheck`: `avaliacao-plano`, `sinalizacoes`, `calculos`, `nutricao`, `texto-corrido`, `pdf`, `esquema-secoes` e `seguimento`. O teste de referência garante que a tipagem não muda o comportamento.
 - A TFG ainda é escolhida pela etnia (equação antiga); vale adotar o CKD-EPI 2021, que não usa raça.
 - Há cortes de HDL, colesterol e LDL inconsistentes entre o alerta e o texto, e o risco cardiovascular procura opções de AVC/IAM que não existem no formulário.
