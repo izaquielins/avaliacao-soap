@@ -70,8 +70,15 @@ Com o repositório conectado ao Netlify, cada push na `main` publica uma nova ve
 - A opção "Nenhum pulso palpável" entra no risco do pé diabético.
 - O modo escuro foi corrigido, e o app não depende mais de CDN.
 
+## Mudanças da versão 1.1
+
+- O capítulo **Risco Cardiovascular (OPAS/HEARTS)** passou para antes da **Avaliação da Condição Diabetes**.
+- O Risco Cardiovascular tem agora uma única pergunta: a classificação OMS/OPAS sinalizada automaticamente pelo PEC (Baixo, Moderado, Alto, Muito Alto, Crítico ou Sem Sinalização). A calculadora manual (doença cardiovascular, doença renal, fumante, colesterol e faixa da tabela) saiu. A classificação entra no Objetivo, na Avaliação/Plano, nas sinalizações de continuidade (Alto ou acima) e no PDF.
+- Com **só hipertensão** sinalizada (diabetes "Não" ou sem resposta), a Avaliação da Condição Diabetes não aparece na tela, no texto nem no PDF. O que já tinha sido marcado fica guardado e volta se a diabetes for sinalizada.
+- A sinalização de continuidade "Tabagismo" passou a vir das comorbidades, porque a pergunta "Fumante atual" saiu junto com a calculadora.
+
 ## Pendências conhecidas
 
 - 9 dos 17 módulos do núcleo já têm tipos. Faltam os maiores, ainda com `// @ts-nocheck`: `avaliacao-plano`, `sinalizacoes`, `calculos`, `nutricao`, `texto-corrido`, `pdf`, `esquema-secoes` e `seguimento`. O teste de referência garante que a tipagem não muda o comportamento.
 - A TFG ainda é escolhida pela etnia (equação antiga); vale adotar o CKD-EPI 2021, que não usa raça.
-- Há cortes de HDL, colesterol e LDL inconsistentes entre o alerta e o texto, e o risco cardiovascular procura opções de AVC/IAM que não existem no formulário.
+- Há cortes de HDL, colesterol e LDL inconsistentes entre o alerta e o texto.

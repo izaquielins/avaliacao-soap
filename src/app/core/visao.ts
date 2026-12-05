@@ -106,6 +106,7 @@ export function montarVisao(raw: Dados, d: Dados, c: any, sg: Seguimento): Secao
     if (C.NUT_SECS.includes(sec.id) && !C.isNutAPS(d)) return;
     if (!esfVisivel(d, sec.id, sec.group, t1)) return;
     if ((sec.id === 'gestsub' || sec.id === 'obst1t') && !t1) return;
+    if (sec.diabetes && C.soHipertensao(d)) return; // só hipertensão: sem a Avaliação da Condição Diabetes
 
     let items: Item[] = sec.items;
     if (sec.id === 'medidas' && t1) items = C.ordMedidas(d, items);

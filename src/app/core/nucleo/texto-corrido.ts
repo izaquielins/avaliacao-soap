@@ -505,6 +505,11 @@ function narrative(d, c) {
       if (bx.length) O_.push(cap(bx.join('; ')) + '.');
     }
 
+    // risco cardiovascular sinalizado pelo PEC
+    const cv = c.cv;
+    if (cv && cv.cls) O_.push('Classificação de risco cardiovascular (OMS/OPAS) sinalizada pelo PEC: ' + cv.cls.label.toLowerCase() + ' (risco em 10 anos ' + cv.cls.range + ').');
+    else if (cv && cv.status === 'none') O_.push('Sem sinalização de risco cardiovascular (OMS/OPAS) pelo PEC.');
+
     // pé diabético
     const vasc = arr('vasc');
     const foot = (side, label) => {
@@ -527,9 +532,6 @@ function narrative(d, c) {
     O_.push(para(pdS, vS));
     const pe2 = [d.pe_ult === 'Nunca' ? 'nunca teve os pés examinados por profissional' : d.pe_ult ? 'último exame dos pés ' + low(d.pe_ult) : '', d.pe_calc ? 'usa calçado ' + low(d.pe_calc) : '', d.pe_ulc === 'Sim' ? 'com história de úlcera ou amputação' : d.pe_ulc === 'Não' ? 'sem história de úlcera ou amputação' : ''];
     O_.push(para(sentence('Quanto ao cuidado com os pés, ', pe2), c.pe_risco ? 'Risco do pé diabético: categoria ' + c.pe_risco[0] + ' (' + low(c.pe_risco.slice(4)) + ').' : ''));
-    const cv = c.cv;
-    if (cv && cv.status === 'auto') O_.push('Risco cardiovascular (OPAS/HEARTS): classificado como ' + cv.cls.label.toLowerCase() + ', por ' + list(cv.why) + '.');
-    else if (cv && cv.status === 'done') O_.push('Risco cardiovascular em 10 anos pela tabela OMS/OPAS (América Latina Tropical): categoria ' + cv.cls.label.toLowerCase() + ' (' + cv.cls.range + ').');
   }
 
   O_.push(...EX_);

@@ -5,9 +5,9 @@ import type { Secao } from '../tipos';
 import { D, G, I, M, N, NOTE, OL, S, SEP, T, TC_LISTS_GS } from './esquema-construtores';
 import { nutModelo } from './nutricao';
 import { GS } from './gestante-subjetivo';
-import { LIST, LISTCTRL, OFF, condOn, cvOver, dmNo, dmOff, hasNo, insOff, isSim, tipoKey, tri1 } from './esquema-regras';
+import { LIST, LISTCTRL, OFF, condOn, soHipertensao, dmNo, dmOff, hasNo, insOff, isSim, tipoKey, tri1 } from './esquema-regras';
 import { TC_LISTS } from './util';
-import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, LABS, MY, NS, PE_RISCO, PHQ, ROT, SN, URINA } from './esquema-opcoes';
+import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, CV_PEC_OPTS, LABS, MY, NS, PE_RISCO, PHQ, ROT, SN, URINA } from './esquema-opcoes';
 import { META } from './sinalizacoes';
 
 const SECTIONS: Secao[] = [
@@ -267,33 +267,28 @@ const SECTIONS: Secao[] = [
     ],
   },
   {
-    group: 'Objetivo', groupTitle: 'Avaliação da Condição Diabetes', groupNote: 'Considerar quando for sinalizada a condição de diabetes.',
-    id: 'diabetes', title: 'Pele, pés e circulação', nav: 'Pé diabético', diabetes: true,
+    group: 'Objetivo', groupTitle: 'Risco Cardiovascular (OPAS/HEARTS)',
+    groupNote: 'Classificação de risco de infarto, AVC ou morte cardiovascular em 10 anos (tabelas OMS/OPAS), como sinalizada automaticamente pelo PEC.',
+    id: 'risco', title: 'Classificação de risco cardiovascular', nav: 'Risco cardiovascular',
     items: [
-      I('22', 'Avaliação da pele/pés (múltiplas opções)', M('pes', ['Pele Seca/Rachadura', 'Unhas Encravadas/Mal Cortadas', 'Maceração/Micose', 'Ulceração', 'Calosidade', 'Pele Fria/Cianose/Palidez', 'Pele Quente/Eritema/Edema', 'Queimação'])),
-      I('23', 'Usa meias compressivas', S('meias', ['Não', 'Sim'])),
-      I('24', 'Deformidades', M('deform', ['Desabamento do Pé', 'Dedos em Garra', 'Joanetes e Dedos Cavalgados'])),
-      I('25', 'Rastreamento de neuropatia (monofilamento 10 g)', S('monofil', ['Sensível em todas as áreas', 'Uma ou mais áreas insensíveis'])),
-      I('26', 'Avaliação vascular (múltiplas opções)',
-        // SOAPP v1: opção explícita para "nenhum pulso palpável"; antes, todos ausentes = campo vazio = sem doença arterial
-        M('vasc', ['Pé direito: pulso pedioso palpável', 'Pé direito: pulso tibial posterior palpável', 'Pé esquerdo: pulso pedioso palpável', 'Pé esquerdo: pulso tibial posterior palpável', 'Nenhum pulso palpável'], { excl: 'Nenhum pulso palpável' })),
-      I('27', 'Último exame dos pés por profissional', S('pe_ult', ['Nunca', 'Há menos de 12 meses', 'Há mais de 12 meses'])),
-      I('28', 'Calçado habitual', S('pe_calc', ['Adequado', 'Inadequado (chinelo, descalço)'])),
-      I('29', 'Úlcera ou amputação prévia', S('pe_ulc', ['Não', 'Sim'])),
-      I('30', 'Risco do pé (classificação automática: monofilamento, pulsos, deformidades e histórico)', S('pe_risco', PE_RISCO, { auto: true }), NOTE('peTxt')),
+      I('22', 'Classificação de Risco Cardiovascular (OMS/OPAS) sinalizado automaticamente pelo PEC?', S('risco_pec', CV_PEC_OPTS)),
     ],
   },
   {
-    group: 'Objetivo', groupTitle: 'Risco Cardiovascular (OPAS/HEARTS)',
-    groupNote: 'Risco de infarto, AVC ou morte cardiovascular em 10 anos, pelas tabelas da OMS 2019 usadas pela OPAS (região América Latina Tropical, Brasil). Vale de 40 a 74 anos.',
-    id: 'risco', title: 'Calculadora de risco cardiovascular', nav: 'Risco cardiovascular',
+    group: 'Objetivo', groupTitle: 'Avaliação da Condição Diabetes', groupNote: 'Considerar quando for sinalizada a condição de diabetes.',
+    id: 'diabetes', title: 'Pele, pés e circulação', nav: 'Pé diabético', diabetes: true,
     items: [
-      I('31', 'Doença Cardiovascular Estabelecida (IAM, AVC, Angina, Revascularização ou Doença Arterial Periférica)', S('dcv', NS), NOTE('dcvTxt')),
-      I('32', 'Doença Renal Crônica', S('drc', NS), NOTE('drcTxt')),
-      I('33', 'Diabetes Mellitus (informado na Identificação do Paciente)', S('dm_auto', NS, { auto: true })),
-      I('34', 'Fumante Atual', S('fumante', NS)),
-      I('35', 'Colesterol Total', N('colest', { unit: 'mg/dL' }), NOTE('cholTxt')),
-      OFF(I('36', 'Risco Cardiovascular em 10 Anos (célula da tabela OMS/OPAS)', S('risco_tab', ['< 5%', '5% a < 10%', '10% a < 20%', '20% a < 30%', '≥ 30%'])), cvOver, 'Desativado: a classificação é automática por doença cardiovascular, diabetes ou doença renal crônica.'),
+      I('23', 'Avaliação da pele/pés (múltiplas opções)', M('pes', ['Pele Seca/Rachadura', 'Unhas Encravadas/Mal Cortadas', 'Maceração/Micose', 'Ulceração', 'Calosidade', 'Pele Fria/Cianose/Palidez', 'Pele Quente/Eritema/Edema', 'Queimação'])),
+      I('24', 'Usa meias compressivas', S('meias', ['Não', 'Sim'])),
+      I('25', 'Deformidades', M('deform', ['Desabamento do Pé', 'Dedos em Garra', 'Joanetes e Dedos Cavalgados'])),
+      I('26', 'Rastreamento de neuropatia (monofilamento 10 g)', S('monofil', ['Sensível em todas as áreas', 'Uma ou mais áreas insensíveis'])),
+      I('27', 'Avaliação vascular (múltiplas opções)',
+        // SOAPP v1: opção explícita para "nenhum pulso palpável"; antes, todos ausentes = campo vazio = sem doença arterial
+        M('vasc', ['Pé direito: pulso pedioso palpável', 'Pé direito: pulso tibial posterior palpável', 'Pé esquerdo: pulso pedioso palpável', 'Pé esquerdo: pulso tibial posterior palpável', 'Nenhum pulso palpável'], { excl: 'Nenhum pulso palpável' })),
+      I('28', 'Último exame dos pés por profissional', S('pe_ult', ['Nunca', 'Há menos de 12 meses', 'Há mais de 12 meses'])),
+      I('29', 'Calçado habitual', S('pe_calc', ['Adequado', 'Inadequado (chinelo, descalço)'])),
+      I('30', 'Úlcera ou amputação prévia', S('pe_ulc', ['Não', 'Sim'])),
+      I('31', 'Risco do pé (classificação automática: monofilamento, pulsos, deformidades e histórico)', S('pe_risco', PE_RISCO, { auto: true }), NOTE('peTxt')),
     ],
   },
 ];
@@ -311,7 +306,7 @@ SECTIONS.push({
   ],
 });
 SECTIONS.find((s) => s.diabetes)
-.items.forEach((it) => { it.off = dmOff; it.offMsg = 'Desativado porque Diabetes Mellitus não foi sinalizado na Identificação do Paciente.'; });
+.items.forEach((it) => { it.off = dmOff; it.offMsg = 'Desativado porque Diabetes Mellitus não foi sinalizado na Identificação do Paciente.'; it.hideIf = soHipertensao; });
 const DESC_PRIM = ' (Focada no acolhimento inicial, anamnese completa, avaliação do risco e estabelecimento do plano terapêutico inicial)';
 const DESC_SEG = ' (Focada na avaliação da evolução, adesão ao plano, manejo de intercorrências e reavaliação do projeto terapêutico)';
 const TIPO = {

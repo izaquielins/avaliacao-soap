@@ -3,7 +3,7 @@
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
 import { G, T } from './esquema-construtores';
 import { NUT_SECS } from './nutricao';
-import { condOn, isNutAPS, listOn, tipoKey, tri1 } from './esquema-regras';
+import { condOn, isNutAPS, listOn, soHipertensao, tipoKey, tri1 } from './esquema-regras';
 import { META, metaMark } from './sinalizacoes';
 import { SECTIONS } from './esquema-secoes';
 import { ROT_T1, ordMedidas, secLivre, secoesDoc } from './gestante-1tri';
@@ -384,6 +384,7 @@ const PDFGEN = (function () {
       if (sec.group === 'Seguimento' && tipoKey(data.tipo_consulta) !== 'seg') continue;
       if (NUT_SECS.includes(sec.id) && !isNutAPS(data)) continue;
       if (data.formulario === 'APS' && !['Tipo', 'Cadastro', 'Antecedentes', 'Seguimento'].includes(sec.group) && !NUT_SECS.includes(sec.id)) continue;
+      if (sec.diabetes && soHipertensao(data)) continue; // só hipertensão: sem a Avaliação da Condição Diabetes
       if (!condOn(data) && !secLivre(sec.id, data) && (!data.formulario || data.formulario === 'eSF') && (sec.group === 'Subjetivo' || sec.group === 'Objetivo' || sec.group === 'Plano')) continue;
       if (sec.groupTitle) {
         need(60);
@@ -434,19 +435,16 @@ const PDFGEN = (function () {
         const cv = calcR.cv;
         const COL = { c1: [23, 117, 74], c2: [214, 160, 0], c3: [224, 112, 24], c4: [196, 38, 38], c5: [110, 18, 48] };
         y += 6;
-        const lines = [];
-        if (cv.detail) lines.push(...wrapText(cv.detail, CW - 24, 8.2, false));
-        if (cv.coords.length) lines.push(...wrapText('Tabela a consultar (OMS 2019, América Latina Tropical): ' + cv.coords.join('; ') + '.', CW - 24, 8.2, false));
+        const lines = cv.detail ? wrapText(cv.detail, CW - 24, 8.2, false) : [];
         const bh = 22 + 20 + lines.length * 11 + 6;
         need(bh + 4);
         doc.rect(ML, y, CW, bh, [255, 255, 255], BRAND, 0.9);
         doc.rect(ML, y, CW, 15, BRAND);
-        doc.text(ML + 8, y + 10.6, 'CLASSIFICAÇÃO DE RISCO CARDIOVASCULAR (OPAS/HEARTS)', 7.6, true, [255, 255, 255]);
+        doc.text(ML + 8, y + 10.6, 'CLASSIFICAÇÃO DE RISCO CARDIOVASCULAR (OMS/OPAS) SINALIZADA PELO PEC', 7.6, true, [255, 255, 255]);
         const st = cv.cls
           ? { t: cv.cls.label.toUpperCase() + (cv.cls.range ? '  ' + cv.cls.range : ''), f: COL[cv.cls.key], ink: cv.cls.key === 'c2' ? INK : [255, 255, 255] }
-          : cv.status === 'ineligible' ? { t: 'FORA DA FAIXA DE 40 A 74 ANOS', f: NA, ink: [255, 255, 255] }
-          : cv.status === 'ready' ? { t: 'AGUARDA A FAIXA DA TABELA', f: NA, ink: [255, 255, 255] }
-          : { t: 'NÃO CALCULADO', f: NA, ink: [255, 255, 255] };
+          : cv.status === 'none' ? { t: 'SEM SINALIZAÇÃO', f: NA, ink: [255, 255, 255] }
+          : { t: 'NÃO INFORMADO', f: NA, ink: [255, 255, 255] };
         const pw = tw(clean(st.t), 8, true) + 16;
         doc.rect(ML + 8, y + 21, pw, 14, st.f);
         doc.text(ML + 16, y + 31, st.t, 8, true, st.ink);
