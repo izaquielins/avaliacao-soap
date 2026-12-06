@@ -3,9 +3,8 @@
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
 import { nutCalc } from './nutricao';
 import { tipoKey, tri1 } from './esquema-regras';
-import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, PE_RISCO, ROT } from './esquema-opcoes';
+import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, CV_PEC, PE_RISCO, ROT } from './esquema-opcoes';
 import { sigLine } from './sinalizacoes';
-import { objN } from './esquema-secoes';
 import { ganhoFaixa, igCurta } from './gestante-1tri';
 import { ageOn, fmtDate, fmtNum, parseDate, toNum } from './util';
 import { arRec, cvRec, segCompare } from './seguimento';
@@ -163,7 +162,6 @@ function calc(data) {
   r.notes.rcaTxt = r.notes.rcaTxt || (r.rca ? '' : '');
 
   // diabetes (item 17) e itens derivados dos exames
-  r.dm_auto = data.dia ? (data.dia !== 'Não' ? 'Sim' : 'Não') : '';
   const ln = (id) => toNum(data[id]);
   r.derive = {
     hba1c: isNaN(ln('lab_hba1c')) ? '' : ln('lab_hba1c') > 7 ? 'Sim, está alto' : 'Não, está bom',
@@ -223,74 +221,21 @@ function calc(data) {
   }
 
   // risco cardiovascular
-  r.cv = cvCalc(data, r);
-  const cm = Array.isArray(data.comorb) ? data.comorb : [];
-  if (data.dcv !== 'Sim' && (cm.includes('AVC') || cm.includes('IAM'))) r.notes.dcvTxt = 'Considerado "Sim": AVC ou IAM consta nas comorbidades.';
-  if (data.drc !== 'Sim' && cm.includes('Doença Renal')) r.notes.drcTxt = 'Considerado "Sim": doença renal consta nas comorbidades.';
-  else if (ln('tfg') < 60) r.notes.drcTxt = 'TFG estimada abaixo de 60: considere doença renal crônica.';
-  const ch = ln('colest');
-  if (ch >= 80 && ch <= 700) r.notes.cholTxt = '= ' + fmtNum(ch / 38.67, 1) + ' mmol/L';
-  else if (data.colest) r.notes.cholTxt = 'Informe o colesterol total em mg/dL.';
+  r.cv = cvCalc(data);
   if (data.gestante === 'Sim' && r.imc) r.notes.imcTxt = '';
   nutCalc(data, r);
   return r;
 }
 
-const CV_CATS = {
-  '< 5%': { label: 'Baixo', key: 'c1', range: '< 5%' },
-  '5% a < 10%': { label: 'Moderado', key: 'c2', range: '5% a < 10%' },
-  '10% a < 20%': { label: 'Alto', key: 'c3', range: '10% a < 20%' },
-  '20% a < 30%': { label: 'Muito alto', key: 'c4', range: '20% a < 30%' },
-  '≥ 30%': { label: 'Crítico', key: 'c5', range: '≥ 30%' },
-};
-function cvCalc(d, r) {
-  const cm = Array.isArray(d.comorb) ? d.comorb : [];
-  const dcv = d.dcv === 'Sim' || cm.includes('AVC') || cm.includes('IAM');
-  const drc = d.drc === 'Sim' || cm.includes('Doença Renal');
-  const dm = !!d.dia && d.dia !== 'Não';
-  const why = [];
-  if (dcv) why.push('doença cardiovascular estabelecida');
-  if (dm) why.push('diabetes');
-  if (drc) why.push('doença renal crônica');
-  const cv = { dcv, drc, dm, why, status: 'missing', cls: null, detail: '', coords: [] };
-  const lst = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]);
-  if (dcv) { cv.status = 'auto'; cv.cls = { label: 'Muito alto', key: 'c4', range: '' }; cv.detail = 'Classificação automática por ' + lst(why) + '.'; return cv; }
-  if (dm || drc) { cv.status = 'auto'; cv.cls = { label: 'Alto', key: 'c3', range: '' }; cv.detail = 'Classificação automática por ' + lst(why) + '.'; return cv; }
-
-  const age = toNum(r.idade), sbp = toNum(d.pa_s), chol = toNum(d.colest), imc = toNum(r.imc);
-  if (!isNaN(age) && (age < 40 || age > 74)) {
-    cv.status = 'ineligible';
-    cv.detail = 'A tabela da OMS/OPAS vale de 40 a 74 anos. Esta pessoa tem ' + age + ' anos: use o julgamento clínico e o protocolo local.';
-    return cv;
-  }
-  const miss = [];
-  if (isNaN(age)) miss.push('data de nascimento (idade)');
-  if (!d.genero) miss.push('gênero (Identificação do Paciente)');
-  if (isNaN(sbp) || sbp < 60 || sbp > 300) miss.push('pressão arterial sistólica (item ' + objN('pa_s') + ')');
-  if (!d.fumante) miss.push('fumante atual (item ' + objN('fumante') + ')');
-  const cholOk = chol >= 80 && chol <= 700;
-  if (!cholOk && isNaN(imc)) miss.push('colesterol total (item ' + objN('colest') + ') ou peso e altura (IMC)');
-  if (miss.length) { cv.detail = 'Faltam: ' + lst(miss) + '.'; return cv; }
-
-  const a0 = 40 + 5 * Math.floor((age - 40) / 5);
-  const sb = sbp < 120 ? '< 120' : sbp < 140 ? '120–139' : sbp < 160 ? '140–159' : sbp < 180 ? '160–179' : '≥ 180';
-  cv.coords.push(cholOk ? 'Tabela com colesterol total' : 'Tabela sem colesterol (usa o IMC)');
-  cv.coords.push('Sexo ' + (d.genero === 'Masculino' ? 'masculino' : 'feminino'));
-  cv.coords.push(d.fumante === 'Sim' ? 'Fumante' : 'Não fumante');
-  cv.coords.push('Idade ' + a0 + '–' + (a0 + 4) + ' anos');
-  cv.coords.push('PAS ' + sb + ' mmHg');
-  if (cholOk) {
-    const mm = chol / 38.67;
-    const cb = mm < 4 ? '< 4,0' : mm < 5 ? '4,0–4,9' : mm < 6 ? '5,0–5,9' : mm < 7 ? '6,0–6,9' : '≥ 7,0';
-    cv.coords.push('Colesterol total ' + cb + ' mmol/L (' + fmtNum(mm, 1) + ')');
-  } else {
-    const bb = imc < 20 ? '< 20' : imc < 25 ? '20–24,9' : imc < 30 ? '25–29,9' : imc < 35 ? '30–34,9' : '≥ 35';
-    cv.coords.push('IMC ' + bb + ' kg/m² (' + fmtNum(imc, 1) + ')');
-  }
-  cv.status = 'ready';
-  cv.detail = 'Abra a tabela indicada, encontre a célula e marque abaixo a faixa de risco dela.';
-  if (d.risco_tab && CV_CATS[d.risco_tab]) { cv.cls = CV_CATS[d.risco_tab]; cv.status = 'done'; cv.detail = 'Faixa lida na tabela: ' + d.risco_tab + '.'; }
+/** Risco cardiovascular: classificação OMS/OPAS sinalizada automaticamente pelo PEC (item único do formulário).
+    SOAPP v1.1: substitui a calculadora (tabela OMS 2019 preenchida à mão), a pedido da coordenação. */
+function cvCalc(d) {
+  const v = d.risco_pec;
+  const cv = { status: 'missing', cls: null, detail: '' };
+  if (!v) { cv.detail = 'Informe a classificação sinalizada pelo PEC.'; return cv; }
+  if (v === 'Sem Sinalização') { cv.status = 'none'; cv.detail = 'O PEC não sinalizou classificação de risco cardiovascular.'; return cv; }
+  if (CV_PEC[v]) { cv.status = 'pec'; cv.cls = CV_PEC[v]; cv.detail = 'Classificação sinalizada automaticamente pelo PEC.'; }
   return cv;
 }
 
-export { calc, CV_CATS, cvCalc };
+export { calc, cvCalc };

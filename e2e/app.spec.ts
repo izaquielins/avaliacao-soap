@@ -131,6 +131,22 @@ test.describe('consulta', () => {
     await expect(campo(page, 'lab_data')).toHaveValue('01/12/2026');
   });
 
+  test('risco cardiovascular pelo PEC antes da diabetes, que só aparece com diabetes sinalizada', async ({ page }) => {
+    const capitulos = page.locator('h2');
+    await marcar(page, 'has', 'Sim, < 5 anos');
+    await marcar(page, 'dia', 'Não');
+    await expect(capitulos.filter({ hasText: 'Risco Cardiovascular' })).toHaveCount(1);
+    await expect(capitulos.filter({ hasText: 'Avaliação da Condição Diabetes' })).toHaveCount(0);
+    await marcar(page, 'dia', /^\s*Sim, < 10 anos/);
+    await expect(capitulos.filter({ hasText: 'Avaliação da Condição Diabetes' })).toHaveCount(1);
+    const titulos = await capitulos.allInnerTexts();
+    const iRisco = titulos.findIndex((t) => t.includes('Risco Cardiovascular')), iDia = titulos.findIndex((t) => t.includes('Condição Diabetes'));
+    expect(iRisco).toBeLessThan(iDia);
+    await marcar(page, 'risco_pec', 'Alto');
+    await expect(page.locator('.cvpanel .cvpill')).toHaveText('Alto');
+    await expect(page.locator('app-editor-texto .narr').nth(1)).toContainText('sinalizada pelo PEC: alto');
+  });
+
   test('troca para o formulário da eSB', async ({ page }) => {
     await page.locator('.formsw .switch').first().click();
     await expect(page.locator('.esbpanel h3')).toContainText('eSB');

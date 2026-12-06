@@ -138,18 +138,9 @@
               </div>
             }
 
-            @if (v.id === 'risco') {
-              @let cv = s.c().cv;
+            @if (v.id === 'risco' && s.c().cv.cls; as cls) {
               <div class="cvpanel">
-                <h4>Classificação de risco cardiovascular (OMS/OPAS)</h4>
-                @if (cv.cls) {
-                  <div class="cvrow"><span [class]="'cvpill ' + cv.cls.key">{{ cv.cls.label }}</span>@if (cv.cls.range) {<span class="cvr">Risco em 10 anos: {{ cv.cls.range }}</span>}</div>
-                }
-                <p class="cvd">{{ cv.detail || 'Preencha os itens acima.' }}</p>
-                @if (cv.coords.length) { <ul class="cvc">@for (x of cv.coords; track $index) {<li>{{ x }}</li>}</ul> }
-                @if (cv.status === 'ready' || cv.status === 'done') {
-                  <a class="cvlink" href="https://www.paho.org/es/hearts-americas/calculadora-riesgo-cardiovascular" target="_blank" rel="noopener">Abrir a calculadora oficial da OPAS</a>
-                }
+                <div class="cvrow"><span [class]="'cvpill ' + cls.key">{{ cls.label }}</span><span class="cvr">Risco em 10 anos: {{ cls.range }}</span></div>
               </div>
             }
 

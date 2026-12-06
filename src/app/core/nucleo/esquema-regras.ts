@@ -30,7 +30,7 @@ function tri1(d: Dados): boolean {
 }
 
 /** Campos preenchidos pelo cálculo (não editáveis). */
-const AUTO_IDS: string[] = ['nu_imc', 'nu_var', 'nu_rca', 'imc_pre', 'ganho_pond', 'ganho_cls', 'idade', 'imc', 'imc30', 'ca_elev', 'ca_risco', 'cb_risco', 'cp_risco', 'cp_idoso', 'rca', 'rca_cls', 'dm_auto', 'pe_risco'];
+const AUTO_IDS: string[] = ['nu_imc', 'nu_var', 'nu_rca', 'imc_pre', 'ganho_pond', 'ganho_cls', 'idade', 'imc', 'imc30', 'ca_elev', 'ca_risco', 'cb_risco', 'cp_risco', 'cp_idoso', 'rca', 'rca_cls', 'pe_risco'];
 
 /** Lista livre -> pergunta Sim/Não que a habilita. */
 const LISTCTRL: Record<string, string> = { suplem_lista: 'suplementos', cirurgia_lista: 'cirurgia', internacao_lista: 'internacao', alergia_med_lista: 'alergia_med', automed_lista: 'automed' };
@@ -38,12 +38,10 @@ const listOn = (id: string, d: Dados): boolean => (LISTCTRL[id] ? /^Sim/.test(d[
 const LIST = (id: string, o?: Partial<ParteLista>): ParteLista => Object.assign({ t: 'list' as const, id }, o);
 /** Marca o item como desativado quando off(d) for verdadeiro, com a mensagem exibida. */
 const OFF = (item: Item, off: (d: Dados) => boolean, msg: string): Item => Object.assign(item, { off, offMsg: msg });
-function cvOver(d: Dados): boolean {
-  const c: string[] = Array.isArray(d.comorb) ? d.comorb : [];
-  return d.dcv === 'Sim' || c.includes('AVC') || c.includes('IAM') || d.drc === 'Sim' || c.includes('Doença Renal') || (!!d.dia && d.dia !== 'Não');
-}
 const dmNo = (d: Dados) => !d.dia || d.dia === 'Não';
 const hasNo = (d: Dados) => !d.has || d.has === 'Não';
+/** Só hipertensão sinalizada (sem diabetes): a Avaliação da Condição Diabetes sai do formulário. */
+const soHipertensao = (d: Dados) => !hasNo(d) && dmNo(d);
 const isSim = (v?: string) => /^Sim/.test(v || '');
 const paBad = (v?: string) => /^(Às vezes|Quase sempre)/.test(v || '');
 const domBad = (v?: string) => !!v && !/^Sim, meço regularmente/.test(v);
@@ -70,4 +68,4 @@ function itemIds(item: Pick<Item, 'parts'>): string[] {
   return ids;
 }
 
-export { LISTCTRL, listOn, LIST, OFF, cvOver, dmNo, hasNo, isSim, paBad, domBad, orientBad, rodBad, glicBad, labSt, statBad, compBad, esqBad, esqShort, finBad, insOff, dmOff, dcntOff, itemIds, condOn, isNutAPS, tipoKey, igSemanas, tri1, AUTO_IDS };
+export { LISTCTRL, listOn, LIST, OFF, soHipertensao, dmNo, hasNo, isSim, paBad, domBad, orientBad, rodBad, glicBad, labSt, statBad, compBad, esqBad, esqShort, finBad, insOff, dmOff, dcntOff, itemIds, condOn, isNutAPS, tipoKey, igSemanas, tri1, AUTO_IDS };

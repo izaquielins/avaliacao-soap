@@ -200,8 +200,7 @@ function assess(d, c) {
 
   // ---- risco cardiovascular
   if (cv && cv.cls) {
-    const why = cv.why && cv.why.length ? ' (por ' + list(cv.why) + ')' : '';
-    A.push(B('Risco cardiovascular:') + ' classificado como ' + cv.cls.label.toLowerCase() + ' pela classificação OPAS/HEARTS' + why + (d.dac === 'Sim' ? '; história familiar de doença arterial coronariana' : '') + '.');
+    A.push(B('Risco cardiovascular:') + ' classificado como ' + cv.cls.label.toLowerCase() + ' (OMS/OPAS), conforme sinalização do PEC' + (d.dac === 'Sim' ? '; história familiar de doença arterial coronariana' : '') + '.');
     if (cv.cls.key === 'c3' || cv.cls.key === 'c4' || cv.cls.key === 'c5') P.push(B('Risco cardiovascular:') + ' controle rigoroso de PA, glicemia e lipídios; avaliar uso de estatina e antiagregante conforme indicação (avaliação médica); abordar tabagismo e atividade física.');
   }
 
