@@ -199,6 +199,7 @@ function narrative(d, c) {
       d.has ? has_[d.has] : '',
       ({ 'Sim, sempre controlada': 'com PA controlada (abaixo de 140/90) nos últimos 6 meses', 'Às vezes fica alta': 'refere PA por vezes elevada nos últimos 6 meses', 'Quase sempre alta': 'refere PA quase sempre elevada nos últimos 6 meses', 'Não sei / Não acompanhei': 'não sabe informar o controle da PA nos últimos 6 meses' })[d.pa_meta] || '',
       ({ 'Sim, meço regularmente (quase todos os dias)': 'mede a PA em casa com aparelho próprio regularmente (quase todos os dias)', 'Sim, mas só quando me sinto mal': 'mede a PA em casa apenas quando se sente mal', 'Não tenho aparelho': 'não possui aparelho para aferir a PA em casa', 'Não sei usar / Não confio no aparelho': 'refere não saber usar ou não confiar no aparelho de PA domiciliar' })[d.pa_domic] || '',
+      ({ 'Sim, entendo bem': 'refere entender por que a pressão alta é perigosa, mesmo quando não sente nada', 'Entendo mais ou menos': 'refere entender parcialmente por que a pressão alta é perigosa mesmo sem sintomas', 'Não entendo': 'refere não entender por que a pressão alta é perigosa mesmo sem sintomas' })[d.pa_entende] || '',
       yn('dac', 'com história familiar de doença arterial coronariana (DAC) precoce', 'sem história familiar de doença arterial coronariana (DAC) precoce'),
       /^Não sei/.test(d.dac || '') ? 'não sabe informar história familiar de DAC precoce' : '',
       d.dia ? dia_[d.dia] : '',
@@ -232,7 +233,7 @@ function narrative(d, c) {
     const s3 = hp.length ? 'No histórico, ' + hp.join('; ') + '.' : '';
     const esq = { 'Nunca esqueço (tomo certinho)': 'não esquece de tomar os medicamentos de uso contínuo', 'Esqueço raramente (1 a 2 vezes por semana)': 'esquece raramente os medicamentos (1 a 2 vezes por semana)', 'Esqueço frequentemente (3 ou mais vezes por semana)': 'esquece frequentemente os medicamentos (3 ou mais vezes por semana)', 'Parei de tomar por conta própria': 'parou de tomar os medicamentos por conta própria' };
     const s4 = sentence('', [
-      ({ 'Sim, entendo bem e sei o que fazer': 'verbaliza entender bem a doença crônica e saber o que fazer', 'Entendo mais ou menos, tenho algumas dúvidas': 'refere entender parcialmente a doença crônica, com dúvidas', 'Não entendo muito bem / Gostaria de saber mais': 'refere não entender bem a doença crônica e deseja saber mais', 'Prefiro não falar sobre isso': 'prefere não falar sobre a doença crônica' })[d.compreensao] || '',
+      ({ 'Entendo bem minhas condições e me sinto seguro(a) para gerenciá-las': 'refere entender bem as suas condições de saúde crônicas e sentir-se seguro(a) para gerenciá-las', 'Entendo, mas ainda tenho dúvidas sobre o tratamento ou como lidar com elas no dia a dia': 'refere entender as suas condições de saúde crônicas, mas ainda ter dúvidas sobre o tratamento ou como lidar com elas no dia a dia', 'Não entendo bem / Gostaria que a equipe de saúde me explicasse melhor': 'refere não entender bem as suas condições de saúde crônicas e gostaria que a equipe de saúde explicasse melhor' })[d.compreensao] || '',
       ({ 'Não, consigo acesso fácil': 'refere acesso fácil aos medicamentos', 'Sim, já deixei de tomar por falta de dinheiro': 'já deixou de tomar medicamento por falta de dinheiro', 'Sim, mas consigo pegar na farmácia popular/SUS': 'refere dificuldade de acesso, mas obtém os medicamentos na Farmácia Popular/SUS', 'Não uso remédios contínuos': 'não usa medicamentos contínuos' })[d.dif_fin] || '',
       d.esquece ? esq[d.esquece] : '',
       ({ 'Sim, tomo todos os dias': 'faz uso diário de estatina', 'Tomei, mas parei': 'usou estatina, mas interrompeu', 'Não tomo': 'não faz uso de estatina' })[d.estatina] || '',
@@ -482,15 +483,12 @@ function narrative(d, c) {
       const ab = [];
       if (d.abd_forma) ab.push('abdome ' + low(d.abd_forma));
       if (d.abd_abaul === 'Ausentes') ab.push('sem abaulamentos'); else if (d.abd_abaul === 'Presentes') ab.push('abaulamento' + (d.abd_abaul_loc ? ' (' + low(d.abd_abaul_loc) + ')' : ''));
-      if (d.abd_cicatriz === 'Ausentes') ab.push('sem cicatrizes'); else if (d.abd_cicatriz === 'Presentes') ab.push('cicatriz' + (d.abd_cicatriz_desc ? ' (' + low(d.abd_cicatriz_desc) + ')' : ''));
       if (d.abd_rha) ab.push('ruídos hidroaéreos ' + low(d.abd_rha));
       if ((d.abd_aus_outros || '').trim()) ab.push('à ausculta, ' + low(d.abd_aus_outros.trim()).replace(/[.]+$/, ''));
       if (d.abd_perc) ab.push('percussão ' + (d.abd_perc === 'Outro' ? (d.abd_perc_outro ? low(d.abd_perc_outro) : 'alterada') : low(d.abd_perc)));
-      if (d.abd_traube) ab.push('espaço de Traube ' + low(d.abd_traube));
       if (d.abd_palp === 'Indolor') ab.push('palpação indolor'); else if (d.abd_palp === 'Dolorosa') ab.push('palpação dolorosa' + (d.abd_dor_loc ? ' (' + low(d.abd_dor_loc) + ')' : ''));
       if (d.abd_massas === 'Ausentes') ab.push('sem massas palpáveis'); else if (d.abd_massas === 'Presentes') ab.push('massa palpável' + (d.abd_massas_desc ? ' (' + low(d.abd_massas_desc) + ')' : ''));
       if (d.abd_visc === 'Ausentes') ab.push('sem visceromegalias'); else if (d.abd_visc === 'Presentes') ab.push('visceromegalia' + (d.abd_visc_desc ? ' (' + low(d.abd_visc_desc) + ')' : ''));
-      if (d.abd_hepat) ab.push('hepatimetria de ' + d.abd_hepat + ' cm');
       const abS = sentence('Ao exame do abdome, ', ab);
       if (abS) O_.push(abS);
     }
@@ -536,10 +534,6 @@ function narrative(d, c) {
 
   O_.push(...EX_);
   if (isNutAPS(d)) O_.push(...nutObjTexto(d, c));
-  {
-    const rt = (c.rot || []).filter((x) => x.st).map((x) => x.name.split(' (')[0].toLowerCase() + (x.st === 'nunca' ? ' nunca realizado' : x.st === 'ok' ? ' em dia (há ' + x.months + ' mes' + (x.months === 1 ? '' : 'es') + ')' : ' vencido (há ' + x.months + ' meses)'));
-    if (rt.length) O_.push('Exames de rotina: ' + list(rt) + '.');
-  }
   const join = (a) => a.filter(Boolean).join('\n\n');
   return { cidadao: (() => { const g = [[]]; C_.forEach((x) => { if (x === '\u0001') g.push([]); else if (x) g[g.length - 1].push(x); }); const T3 = ['Geral', 'Histórico de Condições de Saúde', 'Ginecológicos', 'Obstétricos']; return g.map((a, i) => (a.length ? '**' + T3[i] + '**\n' + a.join(' ') : '')).filter(Boolean).join('\n\n'); })(), familiar: '', subjetivo: join(S_), objetivo: O_.filter(Boolean).join(' ') };
 }

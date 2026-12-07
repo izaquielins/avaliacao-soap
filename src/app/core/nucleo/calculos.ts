@@ -3,7 +3,7 @@
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
 import { nutCalc } from './nutricao';
 import { tipoKey, tri1 } from './esquema-regras';
-import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, CV_PEC, PE_RISCO, ROT } from './esquema-opcoes';
+import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, CV_PEC, PE_RISCO } from './esquema-opcoes';
 import { sigLine } from './sinalizacoes';
 import { ganhoFaixa, igCurta } from './gestante-1tri';
 import { ageOn, fmtDate, fmtNum, parseDate, toNum } from './util';
@@ -203,21 +203,6 @@ function calc(data) {
         r.notes.peTxt = 'Sugestão com base no IWGDF; confirme com o protocolo da rede.' + (data.pe_ult === 'Nunca' || data.pe_ult === 'Há mais de 12 meses' ? ' Exame dos pés atrasado: realizar hoje.' : '');
       }
     }
-    const ref = parseDate(data.data_aval) || new Date();
-    const mIdx = (y, m) => y * 12 + (m - 1);
-    ROT.forEach((x) => {
-      let st = '', months = null, txt = '';
-      const mm = /^(\d{2})\/(\d{4})$/.exec(data[x.id] || '');
-      if (data[x.id] && (!mm || +mm[1] < 1 || +mm[1] > 12)) txt = 'Informe o mês e o ano (mm/aaaa).';
-      else if (mm) months = mIdx(ref.getFullYear(), ref.getMonth() + 1) - mIdx(+mm[2], +mm[1]);
-      else if (x.lab.some((id) => data[id]) && parseDate(data.lab_data)) { const ld = parseDate(data.lab_data); months = mIdx(ref.getFullYear(), ref.getMonth() + 1) - mIdx(ld.getFullYear(), ld.getMonth() + 1); }
-      if (!txt) {
-        if (months !== null) { if (months < 0) txt = 'A data é posterior à data da avaliação.'; else { st = months <= 12 ? 'ok' : 'venc'; txt = (st === 'ok' ? 'Em dia' : 'Vencido: solicitar') + ' (há ' + months + (months === 1 ? ' mês' : ' meses') + ')'; } }
-        else if ((data[x.id + '_nunca'] || []).length) { st = 'nunca'; txt = 'Nunca realizado: solicitar.'; }
-      }
-      r.notes[x.id + 'Txt'] = txt;
-      r.rot.push({ id: x.id, name: x.name, st, months });
-    });
   }
 
   // risco cardiovascular

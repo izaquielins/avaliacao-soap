@@ -223,6 +223,7 @@ function assess(d, c) {
     if (esqBad(d.esquece)) { t.push('baixa adesão medicamentosa (' + esqShort(d.esquece) + ')'); p.push('estratégias de adesão: caixa organizadora, alarmes, apoio familiar'); }
     if (finBad(d.dif_fin)) { t.push('dificuldade financeira para adquirir medicamentos'); p.push('verificar acesso na farmácia da UBS e Farmácia Popular; acionar assistência social'); }
     if (compBad(d.compreensao)) { t.push('baixa compreensão das doenças crônicas'); p.push('educação em saúde com linguagem simples e material ilustrado'); }
+    if (/^(Entendo mais ou menos|Não entendo)$/.test(d.pa_entende || '')) { t.push('não compreende bem por que a pressão alta é perigosa mesmo sem sintomas'); p.push('explicar os riscos da hipertensão silenciosa (AVC, infarto, doença renal) e a importância do tratamento contínuo'); }
     if (/^Relatado/.test(d.deficit || '') || d.memoria === 'Prejudicada') { t.push('déficit cognitivo ou de memória'); p.push('envolver cuidador na administração dos medicamentos'); }
     if (d.suporte === 'Não') { t.push('sem suporte familiar ou rede de apoio'); p.push('mapear rede de apoio'); }
     if (Array.isArray(d.vulnerab) && d.vulnerab.length && !d.vulnerab.includes('Não')) { t.push('vulnerabilidade social'); p.push('articular com assistência social/CRAS'); }
@@ -293,14 +294,17 @@ function assess(d, c) {
     if (c.pe_risco && c.pe_risco[0] !== '0') { A.push(B('Pé diabético:') + ' risco categoria ' + c.pe_risco[0] + '.'); P.push(B('Pé diabético:') + ' inspeção e cuidados dos pés em cada consulta, calçado adequado' + (c.pe_risco[0] >= '2' ? '; encaminhar ao serviço de referência' : '') + '; confirmar o intervalo de reavaliação com o protocolo da rede.'); }
     else if (d.pe_ult === 'Nunca' || d.pe_ult === 'Há mais de 12 meses') P.push(B('Pés:') + ' realizar o exame dos pés (monofilamento e pulsos) na consulta.');
     if (c.phq !== null && c.phq !== undefined && c.phq >= 3) { A.push(B('Rastreamento de depressão:') + ' PHQ-2 positivo (' + c.phq + ' pontos).'); P.push(B('Humor:') + ' aplicar o PHQ-9 e avaliar encaminhamento ao CAPS/eMulti.'); }
-    const rv = (c.rot || []).filter((x) => x.st === 'venc' || x.st === 'nunca').map((x) => x.name.split(' (')[0].toLowerCase());
-    if (rv.length) { A.push(B('Exames de rotina:') + ' ' + list(rv) + ' vencido(s) ou nunca realizado(s).'); P.push(B('Exames de rotina:') + ' solicitar ' + list(rv) + '.'); }
     const hv = (v) => v !== undefined && v !== null && v !== '';
     const mt = [];
-    if (hv(d.meta_pas) && hv(d.meta_pad)) mt.push('PA < ' + d.meta_pas + ' x ' + d.meta_pad + ' mmHg');
-    if (hv(d.meta_hba1c)) mt.push('HbA1c até ' + d.meta_hba1c + '%');
-    if (hv(d.meta_peso)) mt.push('peso de ' + d.meta_peso + ' kg');
-    if (hv(d.meta_ativ)) mt.push('atividade física de ' + d.meta_ativ + ' min/semana');
+    const naMeta = (id) => _A(d[id + '_ok']).length > 0; // SOAPP v1.2: "Já na meta desejável"
+    if (hv(d.meta_pas) && hv(d.meta_pad)) mt.push('PA < ' + d.meta_pas + ' x ' + d.meta_pad + ' mmHg' + (naMeta('meta_pa') ? ' (já na meta desejável)' : ''));
+    else if (naMeta('meta_pa')) mt.push('PA já na meta desejável');
+    if (hv(d.meta_hba1c)) mt.push('HbA1c até ' + d.meta_hba1c + '%' + (naMeta('meta_hba1c') ? ' (já na meta desejável)' : ''));
+    else if (naMeta('meta_hba1c')) mt.push('HbA1c já na meta desejável');
+    if (hv(d.meta_peso)) mt.push('peso de ' + d.meta_peso + ' kg' + (naMeta('meta_peso') ? ' (já na meta desejável)' : ''));
+    else if (naMeta('meta_peso')) mt.push('peso já na meta desejável');
+    if (hv(d.meta_ativ)) mt.push('atividade física de ' + d.meta_ativ + ' min/semana' + (naMeta('meta_ativ') ? ' (já na meta desejável)' : ''));
+    else if (naMeta('meta_ativ')) mt.push('atividade física já na meta desejável');
     if (mt.length) P.push(B('Metas pactuadas:') + ' ' + list(mt) + '.');
     { const esc = _A(d.metas_esc);
       const its = META.filter((m) => esc.includes(m.label)).map((m) => { return m.label; })

@@ -156,6 +156,7 @@ export class AppComponent {
     let v = el.value;
     if (p.my) { const dg = v.replace(/\D/g, '').slice(0, 6); v = dg.length > 2 ? dg.slice(0, 2) + '/' + dg.slice(2) : dg; el.value = v; }
     else if (p.title) { const pos = el.selectionStart; v = C.tcText(v); if (v !== el.value) { el.value = v; el.setSelectionRange(pos, pos); } }
+    else if (p.upper) { const pos = el.selectionStart; v = v.toLocaleUpperCase('pt-BR'); if (v !== el.value) { el.value = v; el.setSelectionRange(pos, pos); } }
     else if (p.initials) { v = Array.from(v).filter((ch) => /\p{L}/u.test(ch)).slice(0, 12).map((ch) => ch.toLocaleUpperCase('pt-BR')).join('.'); el.value = v; }
     this.s.alterar((d) => {
       d[p.id] = v;
@@ -306,7 +307,6 @@ export class AppComponent {
           Object.entries(r.urine).forEach(([id, v]: [string, any]) => put(id, v));
           if (!older && r.date) data.lab_data = r.date;
           if (!data.lab_data && r.date) data.lab_data = r.date;
-          if (r.found.tfg && r.date && !older) data.tfg_data = r.date;
           if (r.alt && (r.alt.afro || r.alt.nafro)) {
             if (!older) data.lab_tfgalt = r.alt;
             notes.push('RFG: usei o valor para ' + (data.etnia === 'Preta' ? 'afro-americanos' : 'não afro-americanos') + (data.etnia ? ' (etnia informada: ' + data.etnia.toLowerCase() + ').' : '. Informe a etnia nos Antecedentes para trocar o valor, se precisar.'));

@@ -6,7 +6,7 @@ const ci = !!process.env['CI'];
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 30_000,
+  timeout: 60_000, // a consulta completa digita muito; em máquina lenta passa de 30 s
   retries: ci ? 1 : 0,
   reporter: ci ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {

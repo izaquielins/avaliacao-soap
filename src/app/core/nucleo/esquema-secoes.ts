@@ -2,12 +2,12 @@
 /* Seções e itens do questionário (SECTIONS), tipos de consulta e seguimento.
    Parte do núcleo clínico do SOAPP (porta do HTML original; correções marcadas com "SOAPP v1:"). */
 import type { Secao } from '../tipos';
-import { D, G, I, M, N, NOTE, OL, S, SEP, T, TC_LISTS_GS } from './esquema-construtores';
+import { D, G, I, M, META_OK, N, NOTE, OL, S, SEP, T, TC_LISTS_GS } from './esquema-construtores';
 import { nutModelo } from './nutricao';
 import { GS } from './gestante-subjetivo';
 import { LIST, LISTCTRL, OFF, condOn, soHipertensao, dmNo, dmOff, hasNo, insOff, isSim, tipoKey, tri1 } from './esquema-regras';
 import { TC_LISTS } from './util';
-import { CA_OPTS, CB_OPTS, CP_IDOSO, CP_OPTS, CV_PEC_OPTS, LABS, MY, NS, PE_RISCO, PHQ, ROT, SN, URINA } from './esquema-opcoes';
+import { CA_OPTS, CB_OPTS, CP_IDOSO, COMPREENSAO, CP_OPTS, CV_PEC_OPTS, LABS, NS, PE_RISCO, PHQ, SN, URINA } from './esquema-opcoes';
 import { META } from './sinalizacoes';
 
 const SECTIONS: Secao[] = [
@@ -17,7 +17,7 @@ const SECTIONS: Secao[] = [
     groupNote: 'Nome completo e data de nascimento ficam só no PDF; o texto usa iniciais e idade.',
     id: 'cadastro', title: 'Nome e data de nascimento', nav: 'Paciente',
     items: [
-      I('A', 'Nome completo', T('nome_completo', { title: true, w: 'xl', ph: 'Nome completo' })),
+      I('A', 'Nome completo', T('nome_completo', { upper: true, w: 'xl', ph: 'Nome completo' })),
       I('B', 'Data de nascimento', D('dnasc', { birth: true })),
     ],
   },
@@ -48,7 +48,7 @@ const SECTIONS: Secao[] = [
   {
     group: 'Subjetivo', id: 'saude', title: 'Condições de saúde e tratamento', nav: 'Saúde e tratamento',
     items: [
-      Object.assign(I('14', 'Diagnóstico de outras DCNT', M('dcnt_opts', ['Artrite / Reumatismo', 'Asma / Bronquite', 'Câncer', 'Depressão / Ansiedade / Tristeza profunda', 'Colesterol Alto / Dislipidemia', 'Problemas do Coração (Doença Arterial Coronariana)', 'Doença Renal Crônica (Problema nos Rins)', 'DPOC (Enfisema / Bronquite Crônica)', 'Hipotireoidismo (Tireoide preguiçosa)', 'Obesidade']), LIST('dcnt_lista', { label: 'Outras (uma doença por linha)', add: 'Adicionar doença', item: 'Doença' })), { desc: 'Marque todas as doenças crônicas que você tem diagnóstico. Não inclua Hipertensão nem Diabetes: elas são registradas em itens próprios.' }),
+      Object.assign(I('14', 'Diagnóstico de outras DCNT (Doença Crônica Não Transmissível)', M('dcnt_opts', ['Artrite / Reumatismo', 'Asma / Bronquite', 'Câncer', 'Depressão / Ansiedade / Tristeza profunda', 'Colesterol Alto / Dislipidemia', 'Problemas do Coração (Doença Arterial Coronariana)', 'Doença Renal Crônica (Problema nos Rins)', 'DPOC (Enfisema / Bronquite Crônica)', 'Hipotireoidismo (Tireoide preguiçosa)', 'Obesidade']), LIST('dcnt_lista', { label: 'Outras (uma doença por linha)', add: 'Adicionar doença', item: 'Doença' })), { desc: 'Marque todas as doenças crônicas que você tem diagnóstico. Não inclua Hipertensão nem Diabetes: elas são registradas em itens próprios.' }),
       I('15', 'Diagnóstico de Hipertensão Arterial Sistêmica (HAS)', S('has', ['Não', 'Sim, < 5 anos', 'Sim, > 5 anos'])),
       I('16', 'Nos últimos 6 meses sua pressão ficou controlada (abaixo de 140 X 90 mmHg)', S('pa_meta', ['Sim, sempre controlada', 'Às vezes fica alta', 'Quase sempre alta', 'Não sei / Não acompanhei'])),
       Object.assign(I('16b', 'Faz verificação da Pressão Arterial (PA) em Domicílio', S('pa_domic', ['Não tenho aparelho', 'Sim, meço regularmente (quase todos os dias)', 'Sim, mas só quando me sinto mal', 'Não sei usar / Não confio no aparelho'])), { desc: 'Você ou alguém da família mede sua pressão em casa com aparelho próprio?' }),
@@ -59,11 +59,11 @@ const SECTIONS: Secao[] = [
       OFF(I('21', 'Você muda ou quem aplica o local da picada (rodízio) a cada aplicação?', S('rodizio', ['Sim, sempre', 'Às vezes', 'Não, sempre no mesmo lugar'])), insOff, 'Desativado: aplica-se a quem usa insulina; confira a pergunta sobre o uso atual de insulina.'),
       I('22', 'Você tem aparelho para medir a glicose (glicosímetro) e faz o exame em casa?', S('glic_dom', ['Sim, faço regularmente', 'Tenho aparelho, mas não uso', 'Não tenho aparelho'])),
       I('23', 'Seu exame de sangue (Hemoglobina Glicada) dos últimos 12 meses mostrou que o açúcar está alto (acima de 7%)?', S('hba1c', ['Não, está bom', 'Sim, está alto', 'Não fiz o exame no último ano', 'Não sei'])),
-      I('24', 'Seu exame de triglicerídeos dos últimos 12 meses está acima de 150 mg/dL (alto)?', S('trig', ['Não', 'Sim', 'Não fiz / Não sei'])),
-      I('25', 'Seu exame de HDL (o "colesterol bom") está baixo (abaixo de 40 mg/dL)?', S('hdl', ['Sim, está baixo', 'Não, está bom', 'Não fiz / Não sei'])),
-      I('25b', 'Colesterol Total dos últimos 12 meses está acima de 200 mg/dL?', S('colest_h', ['Sim', 'Não', 'Não fiz / Não sei'])),
+      I('24', 'Você lembra se seu exame de triglicerídeos, nos últimos 12 meses, estava acima de 150 mg/dL?', S('trig', ['Não', 'Sim', 'Não fiz / Não sei'])),
+      I('25', 'Você lembra se seu exame de HDL (colesterol bom), nos últimos 12 meses, estava abaixo de 40 mg/dL?', S('hdl', ['Sim, está baixo', 'Não, está bom', 'Não fiz / Não sei'])),
+      I('25b', 'Você lembra se seu Colesterol Total, nos últimos 12 meses, estava acima de 200 mg/dL?', S('colest_h', ['Sim', 'Não', 'Não fiz / Não sei'])),
       I('26', 'Você tem parentes de primeiro grau (pai, mãe, irmãos) com histórico de infarto, derrame ou morte súbita antes dos 55 anos (homens) ou 65 anos (mulheres)?', S('dac', ['Não', 'Sim', 'Não sei informar'])),
-      I('27', 'Você entende bem o que é a sua doença crônica e como ela funciona no seu corpo?', S('compreensao', ['Sim, entendo bem e sei o que fazer', 'Entendo mais ou menos, tenho algumas dúvidas', 'Não entendo muito bem / Gostaria de saber mais', 'Prefiro não falar sobre isso'])),
+      I('27', 'Como você avalia o seu entendimento sobre as suas condições de saúde crônicas e os cuidados necessários?', S('compreensao', COMPREENSAO)),
       I('28', 'Você já deixou de comprar ou tomar algum remédio por falta de dinheiro ou dificuldade de acesso na farmácia?', S('dif_fin', ['Não, consigo acesso fácil', 'Sim, já deixei de tomar por falta de dinheiro', 'Sim, mas consigo pegar na farmácia popular/SUS', 'Não uso remédios contínuos'])),
       I('29', 'Com que frequência você esquece de tomar seus remédios de uso contínuo?', S('esquece', ['Nunca esqueço (tomo certinho)', 'Esqueço raramente (1 a 2 vezes por semana)', 'Esqueço frequentemente (3 ou mais vezes por semana)', 'Parei de tomar por conta própria'])),
       I('30', 'Você toma remédio para controlar o colesterol (ex: Sinvastatina) todos os dias?', S('estatina', ['Sim, tomo todos os dias', 'Tomei, mas parei', 'Não tomo'])),
@@ -145,7 +145,7 @@ const SECTIONS: Secao[] = [
       I('37', 'Para tomar remédios, medir a glicose ou ir às consultas, você:', S('dependencia', OL([['Independente', 'É independente (faz tudo sozinho(a))'], ['Parcialmente Dependente', 'Precisa de ajuda parcial (alguém lembra ou ajuda às vezes)'], ['Dependente', 'É dependente (precisa que outra pessoa faça ou administre)']]))),
       I('38', 'Higiene e Aparência:', S('higiene', OL([['Boa', 'Boa (cuidados pessoais preservados)'], ['Regular', 'Regular (higiene básica mantida)'], ['Ruim', 'Ruim (sinais de descuido ou dificuldade de autocuidado)']]))),
       I('39', 'Você consegue se comunicar e expressar o que sente de forma clara?', S('comunicacao', OL([['Sim', 'Sim, sem dificuldades'], ['Alguma dificuldade', 'Tenho alguma dificuldade (ex: voz fraca, gagueira, falta de palavras)'], ['Prejudicada', 'Minha comunicação é muito prejudicada (não consigo me expressar bem)']]))),
-      I('40', 'Como está sua visão atualmente?', S('visual', OL([['Íntegra', 'Boa / Íntegra (vejo bem, com ou sem óculos)'], ['Diminuída', 'Diminuída (vejo pouco, mesmo com óculos)'], ['Uso de lente/óculos', 'Uso de lentes / óculos'], ['Retinopatia Diabética', 'Tenho retinopatia diabética (alteração na vista pelo diabetes)'], ['Deficiente Visual', 'Sou deficiente visual (cegueira parcial ou total)'], ['Outros problemas', 'Tenho outros problemas (ex: olhos secos, catarata, glaucoma)']]))),
+      I('40', 'Como está sua visão atualmente?', S('visual', OL([['Íntegra', 'Boa / Íntegra (vejo bem, com ou sem óculos)'], ['Diminuída', 'Diminuída (vejo pouco, mesmo com óculos)'], ['Retinopatia Diabética', 'Tenho retinopatia diabética (alteração na vista pelo diabetes)'], ['Deficiente Visual', 'Sou deficiente visual (cegueira parcial ou total)'], ['Outros problemas', 'Tenho outros problemas (ex: olhos secos, catarata, glaucoma)']]))),
       I('41', 'Como está sua audição?', S('audicao', OL([['Preservada', 'Preservada (ouço bem)'], ['Diminuída', 'Diminuída (ouço com dificuldade)'], ['Zumbidos', 'Tenho zumbidos (barulho no ouvido)'], ['Deficiente Auditivo', 'Sou deficiente auditivo'], ['Uso de Aparelho', 'Uso aparelho auditivo']]))),
       I('42', 'Você percebe alguma alteração no paladar ou no gosto dos alimentos?', S('paladar', OL([['Preservado', 'Normal (sinto os sabores normalmente)'], ['Diminuído (hipogeusia)', 'Diminuído (sinto menos o gosto das coisas - hipogeusia)'], ['Ausente (ageusia)', 'Ausente (não sinto gosto de nada - ageusia)'], ['Alterado (disgeusia)', 'Alterado (sinto gostos diferentes do normal - disgeusia)']]))),
       I('43', 'Você tem percebido ou alguém comentou que seu hálito está diferente?', S('halitose', OL([['Ausente', 'Não, nunca percebi'], ['Presente', 'Sim, sinto mau hálito frequentemente'], ['Ocasional', 'Às vezes percebo, principalmente ao acordar']]))),
@@ -196,18 +196,13 @@ const SECTIONS: Secao[] = [
       Object.assign(I('11c', 'Classificação pela circunferência da panturrilha (CP)', S('cp_risco', CP_OPTS, { auto: true }), NOTE('cpTxt')), { desc: 'Parâmetros: mulher, alerta abaixo de 33 cm; homem, alerta abaixo de 34 cm.' }),
       OFF(Object.assign(I('11d', 'Classificação da CP em idosos (≥ 60 anos)', S('cp_idoso', [{ v: CP_IDOSO[0], label: 'Sem Alerta (≥ 31 cm)' }, CP_IDOSO[1]], { auto: true })), { desc: 'Abaixo de 31 cm indica alerta importante.' }), (d) => !(parseInt(d.idade, 10) >= 60), 'Desativado: aplica-se a pessoas com 60 anos ou mais.'),
       I('12', 'IMC ≥ 30 kg/m²', S('imc30', SN, { auto: true })),
-      I('13', 'Creatinina', N('creat', { unit: 'mg/dL' }), N('tfg', { label: 'TFG estimada', unit: 'mL/min/1,73 m²' }), D('tfg_data', { label: 'em' }), NOTE('tfgTxt')),
       I('14', 'Relação cintura/altura', N('rca', { auto: true, dec: 2 }), S('rca_cls', ['< 0,5', '≥ 0,5 (risco metabólico)'], { auto: true }), NOTE('rcaTxt')),
     ],
   },
   {
     group: 'Objetivo', id: 'exames', title: 'Resultados de exames laboratoriais', nav: 'Exames', labs: true, onlyFilled: true,
-    items: LABS.map((l, i) => I('E' + (i + 1), l.name, N(l.id, { unit: l.unit }), ...(l.abs ? [N(l.id + '_abs', { unit: '/mm³', label: 'absoluto' })] : [])))
+    items: LABS.map((l, i) => I('E' + (i + 1), l.name, N(l.id, { unit: l.unit }), ...(l.abs ? [N(l.id + '_abs', { unit: '/mm³', label: 'absoluto' })] : []), ...(l.id === 'tfg' ? [NOTE('tfgTxt')] : [])))
       .concat([I('U1', 'Urina Tipo I (Elementos Anormais e do Sedimento)', ...URINA.map((u) => T(u.id, { label: u.label, w: u.id === 'u_bact' || u.id === 'u_est' ? 'md' : 'sm' })))]),
-  },
-  {
-    group: 'Objetivo', id: 'rotina', title: 'Exames de rotina: data do último', nav: 'Exames em dia',
-    items: ROT.map((r, i) => I('R' + (i + 1), r.name, MY(r.id, { label: 'Último em' }), M(r.id + '_nunca', ['Nunca fez']), NOTE(r.id + 'Txt'))),
   },
   {
     group: 'Objetivo', id: 'fisico', title: 'Exame físico', nav: 'Exame físico',
@@ -255,15 +250,12 @@ const SECTIONS: Secao[] = [
     items: [
       Object.assign(I('99', 'Forma do abdome', S('abd_forma', ['Normal', 'Plano', 'Obeso', 'Globoso', 'Escavado', 'De batráquio', 'Em avental'])), { head: 'Abdome', head2: 'Inspeção' }),
       I('99', 'Abaulamentos', S('abd_abaul', ['Ausentes', { v: 'Presentes', sub: T('abd_abaul_loc', { w: 'xl', ph: 'Localização / descrição' }) }])),
-      I('99', 'Cicatrizes', S('abd_cicatriz', ['Ausentes', { v: 'Presentes', sub: T('abd_cicatriz_desc', { w: 'xl', ph: 'Localização / tipo' }) }])),
       Object.assign(I('99', 'Ruídos hidroaéreos (RHA)', S('abd_rha', ['Presentes', 'Diminuídos', 'Ausentes', 'Aumentados'])), { head2: 'Ausculta' }),
       I('99', 'Outros achados à ausculta', T('abd_aus_outros', { w: 'xl', ph: 'Ex.: sopro abdominal' })),
       Object.assign(I('99', 'Percussão', S('abd_perc', ['Timpânica', 'Maciça', 'Submaciça', 'Macicez móvel', { v: 'Outro', sub: T('abd_perc_outro', { w: 'xl', ph: 'Descreva' }) }])), { head2: 'Percussão' }),
-      I('99', 'Espaço de Traube', S('abd_traube', ['Timpânico', 'Maciço'])),
       Object.assign(I('99', 'Palpação', S('abd_palp', ['Indolor', { v: 'Dolorosa', sub: T('abd_dor_loc', { w: 'xl', ph: 'Local / quadrante' }) }])), { head2: 'Palpação' }),
       I('99', 'Massas', S('abd_massas', ['Ausentes', { v: 'Presentes', sub: T('abd_massas_desc', { w: 'xl', ph: 'Localização / característica' }) }])),
       I('99', 'Visceromegalias', S('abd_visc', ['Ausentes', { v: 'Presentes', sub: T('abd_visc_desc', { w: 'xl', ph: 'Qual víscera / tamanho' }) }])),
-      I('99', 'Hepatimetria', N('abd_hepat', { unit: 'cm', w: 'xs' })),
     ],
   },
   {
@@ -297,14 +289,20 @@ SECTIONS.push({
   group: 'Plano', groupTitle: 'Plano — Metas Pactuadas e Retorno', groupNote: 'Metas combinadas com o paciente e prazo de reavaliação.',
   id: 'metas', title: 'Metas pactuadas', nav: 'Metas',
   items: [
-    OFF(Object.assign(I('M1', 'Meta de pressão arterial', N('meta_pas', { w: 'xs' }), SEP('X'), N('meta_pad', { unit: 'mmHg', w: 'xs' })), { mflag: 'pa' }), hasNo, 'Desativado porque Hipertensão Arterial não foi sinalizada na Identificação do Paciente.'),
-    OFF(Object.assign(I('M2', 'Meta de HbA1c (até)', N('meta_hba1c', { unit: '%', w: 'xs' })), { mflag: 'hba1c' }), dmNo, 'Desativado porque Diabetes Mellitus não foi sinalizado na Identificação do Paciente.'),
-    Object.assign(I('M3', 'Meta de peso', N('meta_peso', { unit: 'kg', w: 'xs' })), { mflag: 'peso' }),
-    Object.assign(I('M4', 'Meta de atividade física', N('meta_ativ', { unit: 'min/semana', w: 'xs' })), { mflag: 'ativ' }),
+    OFF(Object.assign(I('M1', 'Meta de pressão arterial', N('meta_pas', { w: 'xs' }), SEP('X'), N('meta_pad', { unit: 'mmHg', w: 'xs' }), META_OK('meta_pa')), { mflag: 'pa' }), hasNo, 'Desativado porque Hipertensão Arterial não foi sinalizada na Identificação do Paciente.'),
+    OFF(Object.assign(I('M2', 'Meta de HbA1c (até)', N('meta_hba1c', { unit: '%', w: 'xs' }), META_OK('meta_hba1c')), { mflag: 'hba1c' }), (d) => dmNo(d) && hasNo(d), 'Desativado porque nem Hipertensão nem Diabetes foram sinalizadas na Identificação do Paciente.'),
+    Object.assign(I('M3', 'Meta de peso', N('meta_peso', { unit: 'kg', w: 'xs' }), META_OK('meta_peso')), { mflag: 'peso' }),
+    Object.assign(I('M4', 'Meta de atividade física', N('meta_ativ', { unit: 'min/semana', w: 'xs' }), META_OK('meta_ativ')), { mflag: 'ativ' }),
     I('M6', 'Reavaliar em', S('reav', ['15 dias', '1 mês', '3 meses'], { inline: true })),
     Object.assign(I('M7', 'Metas de autocuidado escolhidas pelo paciente', M('metas_esc', META.map((m) => m.label), { metaTbl: true }), LIST('metas_lista', { label: 'Outras metas escolhidas pelo paciente (uma por linha)', add: 'Adicionar meta', item: 'Meta' })), { desc: 'Coluna da esquerda: marcação identificada ao responder o questionário. Coluna da direita: marque a meta escolhida pelo paciente. Na consulta de seguimento será avaliada a adesão a cada meta.' }),
   ],
 });
+// SOAPP v1.2: Resultados de Exames Laboratoriais passa para antes do Plano — Metas Pactuadas e Retorno
+{
+  const ex = SECTIONS.splice(SECTIONS.findIndex((x) => x.id === 'exames'), 1)[0];
+  Object.assign(ex, { groupTitle: 'Resultados de Exames Laboratoriais', groupNote: 'Importe o PDF do laudo ou digite os resultados. Só os exames preenchidos aparecem no texto e no PDF.' });
+  SECTIONS.splice(SECTIONS.findIndex((x) => x.id === 'metas'), 0, ex);
+}
 SECTIONS.find((s) => s.diabetes)
 .items.forEach((it) => { it.off = dmOff; it.offMsg = 'Desativado porque Diabetes Mellitus não foi sinalizado na Identificação do Paciente.'; it.hideIf = soHipertensao; });
 const DESC_PRIM = ' (Focada no acolhimento inicial, anamnese completa, avaliação do risco e estabelecimento do plano terapêutico inicial)';
@@ -322,7 +320,9 @@ const SN_MAP = {};
   const sec = SECTIONS.find((x) => x.id === 'saude');
   const a = sec.items.findIndex((it) => it.parts.some((q) => q.id === 'dcnt_opts'));
   const by = (id) => sec.items.find((x) => x.parts.some((q) => q.id === id));
-  { const ac = SECTIONS.find((x) => x.id === 'acomp'); const am = ac.items.find((it) => it.parts.some((q) => q.id === 'automed')); ac.items = ac.items.filter((it) => !it.parts.some((q) => ['meds_lista', 'automed', 'receita'].includes(q.id))); sec.items.push(am); }
+  { const ac = SECTIONS.find((x) => x.id === 'acomp'); const am = ac.items.find((it) => it.parts.some((q) => q.id === 'automed')); ac.items = ac.items.filter((it) => !it.parts.some((q) => ['meds_lista', 'automed', 'receita'].includes(q.id))); sec.items.push(am);
+    sec.items.push(I('16c', 'Você entende por que a pressão alta é perigosa (mesmo quando não sente nada)?', S('pa_entende', ['Sim, entendo bem', 'Entendo mais ou menos', 'Não entendo']))); // SOAPP v1.2
+  }
   [
     Object.assign(I('DM1', 'Nos últimos 3 meses, sua glicemia (açúcar no sangue) ficou controlada?', S('dm_ctl', ['Sim, sempre controlada', 'Às vezes fica alta', 'Quase sempre alta', 'Não sei / Não acompanhei'])), { desc: 'Para diabetes, geralmente avalia-se o controle pelos últimos 3 meses por meio da hemoglobina glicada ou da média das medições.' }),
     Object.assign(I('DM2', 'Faz a verificação da glicemia capilar (HGT) em domicílio?', S('dm_hgt', ['Não tenho aparelho / Não recebo tiras de teste', 'Sim, meço regularmente (conforme prescrição médica)', 'Sim, mas só quando me sinto mal (ex: tontura, fraqueza)', 'Não sei usar / Não confio no aparelho'])), { desc: 'Você ou alguém da família mede a glicemia em casa com aparelho próprio?' }),
@@ -332,11 +332,12 @@ const SN_MAP = {};
     I('DM5', 'Além dos remédios receitados pelo médico, você costuma tomar outros remédios por conta própria, chás ou ervas para tentar controlar o diabetes?', S('dm_autoc', ['Não, só tomo o que o médico receita', 'Sim, tomo chás ou ervas caseiras (ex: chá de pata-de-vaca, carqueja)', 'Sim, tomo remédios por conta própria (automedicação)', 'Sim, suspendo o remédio do médico para usar apenas alternativas naturais'])),
     Object.assign(I('DM6', 'Você costuma examinar seus pés diariamente?', S('dm_pe', ['Sim, todos os dias (procuro feridas, rachaduras ou mudanças de cor)', 'Às vezes, só quando sinto dor ou desconforto', 'Raramente ou nunca examino', 'Não consigo enxergar ou alcançar meus pés'])), { desc: 'Essencial para prevenção do pé diabético.' }),
   ].forEach((it) => sec.items.push(it));
-  const order = ['has', 'dia', 'pa_meta', 'pa_domic', 'esquece', 'dif_fin', 'automed', 'dm_ctl', 'dm_hgt', 'dm_esq', 'dm_esqi', 'dm_fin', 'dm_autoc', 'dm_pe', 'insulina', 'orient_ins', 'quem_apl', 'rodizio', 'glic_dom', 'hba1c', 'dcnt_opts', 'dac', 'compreensao', 'trig', 'hdl', 'colest_h', 'estatina'];
+  const order = ['has', 'dia', 'pa_meta', 'pa_domic', 'esquece', 'dif_fin', 'automed', 'pa_entende', 'dm_ctl', 'dm_hgt', 'dm_esq', 'dm_esqi', 'dm_fin', 'dm_autoc', 'dm_pe', 'insulina', 'orient_ins', 'quem_apl', 'rodizio', 'glic_dom', 'hba1c', 'dcnt_opts', 'dac', 'compreensao', 'trig', 'hdl', 'colest_h', 'estatina'];
   sec.items = order.map(by);
-  by('pa_meta').head = 'Hipertensão - Atividades de Autocuidado'; ['pa_meta', 'pa_domic', 'esquece', 'dif_fin', 'automed'].forEach((id) => { const it = by(id), h0 = it.hideIf; it.hideIf = (d) => !!d.dia && d.dia !== 'Não' && hasNo(d); });
+  by('pa_meta').head = 'Hipertensão - Atividades de Autocuidado'; ['pa_meta', 'pa_domic', 'esquece', 'dif_fin', 'automed', 'pa_entende'].forEach((id) => { const it = by(id), h0 = it.hideIf; it.hideIf = (d) => !!d.dia && d.dia !== 'Não' && hasNo(d); });
   { const ac = SECTIONS.find((x) => x.id === 'acomp'); ac.items.forEach((it) => { if (it.parts.some((q) => ['hc_crise', 'hc_ps', 'hc_rim', 'hc_cor'].includes(q.id))) it.hideIf = (d) => !!d.dia && d.dia !== 'Não' && hasNo(d); }); } { const ac = SECTIONS.find((x) => x.id === 'acomp'); ac.items.forEach((it) => { if (it.parts.some((q) => ['hipo', 'hipo_freq', 'descomp', 'fundo', 'fundo_ano', 'phq1', 'phq2'].includes(q.id))) it.hideIf = (d) => !!d.has && d.has !== 'Não' && dmNo(d); }); } by('dm_ctl').head = 'Diabetes Mellitus - Atividades de Autocuidado'; by('insulina').head = 'Diabetes Mellitus e Insulinoterapia'; by('insulina').head = 'Diabetes Mellitus e Insulinoterapia'; by('trig').head = 'Perfil Lipídico'; by('dcnt_opts').head = 'Comorbidades';
   Object.assign(by('estatina'), { off: (d) => d.colest_h !== 'Sim', offMsg: 'Desativado: aplica-se apenas quando o colesterol total dos últimos 12 meses está acima de 200 mg/dL (item anterior = Sim).' });
+  Object.assign(by('pa_entende'), { off: hasNo, offMsg: 'Desativado porque Hipertensão Arterial não foi sinalizada na Identificação do Paciente.' });
   Object.assign(by('pa_meta'), { off: hasNo, offMsg: 'Desativado porque Hipertensão Arterial não foi sinalizada na Identificação do Paciente.' });
   ['dm_ctl', 'dm_hgt', 'dm_esq', 'dm_esqi', 'dm_fin', 'dm_autoc', 'dm_pe', 'insulina', 'orient_ins', 'quem_apl', 'rodizio', 'glic_dom', 'hba1c'].forEach((id) => Object.assign(by(id), { hideIf: (d) => !!d.has && d.has !== 'Não' && dmNo(d), off: dmNo, offMsg: 'Desativado porque Diabetes Mellitus não foi sinalizado na Identificação do Paciente.' }));
   ['dm_esq', 'dm_fin', 'dm_autoc'].forEach((id) => { const it = by(id), h0 = it.hideIf; it.hideIf = (d) => h0(d) || (!!d.has && d.has !== 'Não'); });

@@ -20,4 +20,6 @@ const G = (title: string, opts: Opcao[], icon?: string): GrupoOpcoes => ({ title
 /** Listas livres da gestante com iniciais maiúsculas (registradas pelo esquema; também entram em TC_LISTS). */
 const TC_LISTS_GS: string[] = [];
 
-export { OL, S, M, T, N, D, NOTE, SEP, I, G, TC_LISTS_GS };
+/** Marcação "Já na meta desejável" das metas pactuadas (id da meta + '_ok'). */
+const META_OK = (meta: string): ParteEscolha => M(meta + '_ok', ['Já na meta desejável']);
+export { OL, S, M, T, N, D, NOTE, SEP, I, G, META_OK, TC_LISTS_GS };

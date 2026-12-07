@@ -50,7 +50,8 @@ const rodBad = (v?: string) => !!v && !/^Sim, sempre/.test(v);
 const glicBad = (v?: string) => /^(Tenho aparelho|Não tenho aparelho)/.test(v || '');
 const labSt = (v?: string) => (!v ? '' : /^Sim/.test(v) ? 'pos' : /^Não (fiz|sei)/.test(v) ? 'unk' : /^Não/.test(v) ? 'neg' : '');
 const statBad = (v?: string) => /^(Tomei|Não tomo)/.test(v || '');
-const compBad = (v?: string) => /^(Entendo mais ou menos|Não entendo)/.test(v || '');
+// SOAPP v1.2: opções novas do entendimento; as antigas seguem valendo para textos de consultas anteriores
+const compBad = (v?: string) => /^(Entendo, mas|Entendo mais ou menos|Não entendo)/.test(v || '');
 const esqBad = (v?: string) => !!v && !/^Nunca/.test(v);
 const esqShort = (v?: string) => (/^Esqueço raramente/.test(v || '') ? '1 a 2 vezes por semana' : /^Esqueço frequentemente/.test(v || '') ? '3 ou mais vezes por semana' : /^Parei/.test(v || '') ? 'parou por conta própria' : '');
 const finBad = (v?: string) => /^Sim, já deixei/.test(v || '');

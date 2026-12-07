@@ -70,6 +70,25 @@ Com o repositório conectado ao Netlify, cada push na `main` publica uma nova ve
 - A opção "Nenhum pulso palpável" entra no risco do pé diabético.
 - O modo escuro foi corrigido, e o app não depende mais de CDN.
 
+## Mudanças da versão 1.2 (formulário)
+
+- Subjetivo:
+  - a visão não tem mais a opção "Uso de lentes / óculos"
+  - DCNT aparece por extenso
+  - a pergunta de entendimento foi trocada ("Como você avalia o seu entendimento sobre as suas condições de saúde crônicas…", com 3 opções)
+  - as perguntas do perfil lipídico começam com "Você lembra se…"
+  - o autocuidado da hipertensão ganhou "Você entende por que a pressão alta é perigosa (mesmo quando não sente nada)?"; quem não entende recebe orientação no Plano
+- Nome completo em maiúsculas.
+- Objetivo:
+  - saíram a creatinina das medidas (ela e a TFG continuam nos exames laboratoriais, com o cálculo CKD-EPI)
+  - saíram os exames de rotina (R1 a R5) e a sinalização "Exames de rotina em atraso"
+  - no abdome, saíram cicatrizes, espaço de Traube e hepatimetria
+- Resultados de Exames Laboratoriais passou a ser um capítulo logo antes do Plano (na gestante do 1º trimestre continua depois dos exames obstétricos).
+- Metas pactuadas:
+  - a meta de HbA1c fica ativa também para quem só tem hipertensão
+  - as metas de PA, HbA1c, peso e atividade física têm a opção "Já na meta desejável", que aparece no Plano
+- A linha "Registro para o seguimento" continua no Plano: é dela que a Consulta de Seguimento lê as respostas anteriores (decisão pendente com o analista de negócio).
+
 ## Mudanças da versão 1.1
 
 - O capítulo **Risco Cardiovascular (OPAS/HEARTS)** passou para antes da **Avaliação da Condição Diabetes**.
