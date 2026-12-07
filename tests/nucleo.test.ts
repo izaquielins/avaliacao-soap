@@ -104,3 +104,51 @@ test('a classificação do PEC entra no texto, na Avaliação/Plano, nas sinaliz
   assert.match(C.narrative(sem.d, sem.c).objetivo, /Sem sinalização de risco cardiovascular/);
   assert.ok(!/Risco cardiovascular:/.test(semMarcas(C.assess(sem.d, sem.c).avaliacao)));
 });
+
+// ---- melhorias v1.2 do formulário
+const ids = (secId: string) => C.SECTIONS.find((s: any) => s.id === secId).items.flatMap((it: any) => C.itemIds(it));
+const parte = (id: string) => { for (const s of C.SECTIONS) for (const it of s.items) for (const p of it.parts) { if (p.id === id) return { it, p }; const sub = (p.opts || []).map((o: any) => o.sub).find((q: any) => q && q.id === id); if (sub) return { it, p: sub }; } return null; };
+
+test('itens retirados: lentes/óculos, creatinina das medidas, exames de rotina e três itens do abdome', () => {
+  assert.ok(!JSON.stringify(parte('visual')!.p.opts).includes('óculos"'), 'sem a opção "Uso de lentes / óculos"');
+  assert.ok(!JSON.stringify(parte('visual')!.p.opts).includes('Uso de lente'));
+  assert.ok(!ids('medidas').includes('creat'));
+  assert.ok(ids('exames').includes('creat') && ids('exames').includes('tfg'), 'creatinina e TFG continuam nos exames laboratoriais');
+  assert.equal(C.SECTIONS.find((s: any) => s.id === 'rotina'), undefined);
+  for (const id of ['abd_cicatriz', 'abd_traube', 'abd_hepat']) assert.ok(!ids('abdome').includes(id), id);
+});
+
+test('textos novos: DCNT por extenso, entendimento, perfil lipídico e nome em maiúsculas', () => {
+  assert.match(parte('dcnt_opts')!.it.label, /DCNT \(Doença Crônica Não Transmissível\)/);
+  const comp = parte('compreensao')!;
+  assert.match(comp.it.label, /Como você avalia o seu entendimento sobre as suas condições de saúde crônicas e os cuidados necessários\?/i);
+  assert.equal(comp.p.opts.length, 3);
+  assert.match(parte('trig')!.it.label, /Você lembra se seu exame de triglicerídeos, nos últimos 12 meses, estava acima de 150 mg\/dL\?/i);
+  assert.match(parte('hdl')!.it.label, /Você lembra se seu exame de HDL \(colesterol bom\), nos últimos 12 meses, estava abaixo de 40 mg\/dL\?/i);
+  assert.match(parte('colest_h')!.it.label, /Você lembra se seu Colesterol Total, nos últimos 12 meses, estava acima de 200 mg\/dL\?/i);
+  assert.equal(parte('nome_completo')!.p.upper, true);
+  const { d, c } = efetivo({ ...base, compreensao: comp.p.opts[1] });
+  assert.match(C.narrative(d, c).subjetivo, /ainda ter dúvidas sobre o tratamento/);
+  assert.match(semMarcas(C.assess(d, c).avaliacao), /baixa compreensão das doenças crônicas/);
+});
+
+test('pergunta nova no autocuidado da hipertensão entra no texto e no plano', () => {
+  const saude = C.SECTIONS.find((s: any) => s.id === 'saude').items.map((it: any) => C.itemIds(it)[0]);
+  assert.equal(saude.indexOf('pa_entende'), saude.indexOf('automed') + 1);
+  const raw = { ...base, dia: 'Não', pa_entende: 'Não entendo' };
+  const { d, c } = efetivo(raw);
+  assert.match(C.narrative(d, c).subjetivo, /não entender por que a pressão alta é perigosa/);
+  assert.match(semMarcas(C.assess(d, c).plano), /riscos da hipertensão silenciosa/);
+  assert.equal(efetivo({ ...raw, has: 'Não', dia: 'Sim, < 10 anos' }).d.pa_entende, undefined, 'sem hipertensão a pergunta não vale');
+});
+
+test('exames laboratoriais logo antes do Plano, meta de HbA1c no hipertenso e "já na meta desejável"', () => {
+  const sec = C.SECTIONS.map((s: any) => s.id);
+  assert.equal(sec.indexOf('exames') + 1, sec.indexOf('metas'));
+  assert.equal(C.SECTIONS.find((s: any) => s.id === 'exames').groupTitle, 'Resultados de Exames Laboratoriais');
+  const m2 = parte('meta_hba1c')!.it;
+  assert.equal(m2.off({ ...base, dia: 'Não' }), false, 'ativa com só hipertensão');
+  for (const id of ['meta_pa_ok', 'meta_hba1c_ok', 'meta_peso_ok', 'meta_ativ_ok']) assert.deepEqual(parte(id)!.p.opts, ['Já na meta desejável']);
+  const { d, c } = efetivo({ ...base, dia: 'Não', meta_hba1c: '7', meta_peso_ok: ['Já na meta desejável'], meta_pas: '130', meta_pad: '80', meta_pa_ok: ['Já na meta desejável'] });
+  assert.match(semMarcas(C.assess(d, c).plano), /Metas pactuadas:\**\s*PA < 130 x 80 mmHg \(já na meta desejável\), HbA1c até 7% e peso já na meta desejável/);
+});

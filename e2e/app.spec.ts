@@ -70,7 +70,7 @@ test.describe('consulta', () => {
     const erros = vigiarErros(page);
     await marcar(page, 'tipo_consulta', /^\s*Primeira Consulta eSF/);
     await digitar(page, 'nome_completo', 'maria da silva souza');
-    await expect(campo(page, 'nome_completo')).toHaveValue('Maria da Silva Souza');
+    await expect(campo(page, 'nome_completo')).toHaveValue('MARIA DA SILVA SOUZA');
     await expect(campo(page, 'nome')).toHaveValue('M.S.S');
     await digitar(page, 'dnasc', '15031960');
     await marcar(page, 'genero', 'Feminino');

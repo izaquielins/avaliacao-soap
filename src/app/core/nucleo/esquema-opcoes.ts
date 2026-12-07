@@ -86,6 +86,8 @@ const PE_RISCO = ['0 — Sem neuropatia nem doença arterial', '1 — Neuropatia
 const PHQ = OL([['Nenhuma (0)', 'Nenhum dia (0)'], ['Vários dias (1)', 'Vários dias (1)'], ['Mais da metade dos dias (2)', 'Mais da metade dos dias (2)'], ['Quase todos os dias (3)', 'Quase todos os dias (3)']]);
 const SN = ['Não', 'Sim'];
 const NS = ['Sim', 'Não'];
+/** Entendimento das condições crônicas (item do Subjetivo). */
+const COMPREENSAO = ['Entendo bem minhas condições e me sinto seguro(a) para gerenciá-las', 'Entendo, mas ainda tenho dúvidas sobre o tratamento ou como lidar com elas no dia a dia', 'Não entendo bem / Gostaria que a equipe de saúde me explicasse melhor'];
 /** Classificação de risco cardiovascular (OMS/OPAS) sinalizada pelo PEC. */
 const CV_PEC_OPTS = ['Baixo', 'Moderado', 'Alto', 'Muito Alto', 'Crítico', 'Sem Sinalização'];
 /** Faixa de cada classe (cor c1 a c5 no painel e no PDF). */
@@ -97,4 +99,4 @@ const CV_PEC: Record<string, { label: string; key: string; range: string }> = {
   'Crítico': { label: 'Crítico', key: 'c5', range: '≥ 30%' },
 };
 
-export { LABS, labDateId, URINA, MY, ROT, CB_OPTS, CP_OPTS, CP_IDOSO, CA_OPTS, PE_RISCO, PHQ, SN, NS, CV_PEC_OPTS, CV_PEC };
+export { LABS, labDateId, URINA, MY, ROT, CB_OPTS, CP_OPTS, CP_IDOSO, CA_OPTS, PE_RISCO, PHQ, SN, NS, CV_PEC_OPTS, CV_PEC, COMPREENSAO };

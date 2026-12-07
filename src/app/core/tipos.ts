@@ -59,6 +59,8 @@ export interface ParteTexto extends ParteBase {
   ph?: string;
   /** capitaliza como título */
   title?: boolean;
+  /** tudo em maiúsculas */
+  upper?: boolean;
   /** só iniciais (N.O.M.E) */
   initials?: boolean;
   /** mês/ano (mm/aaaa) */

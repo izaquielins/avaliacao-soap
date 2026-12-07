@@ -53,7 +53,7 @@ function secoesDoc(d: Dados): Secao[] {
   let n = 0;
   const exame = planoExame(d).map((r) => Object.assign({}, get('fisico'), { title: 'Exame físico: ' + r.titulo, items: r.items.map((it) => Object.assign({}, it, { n: 'EF' + (++n), t1: it.t1 })) }));
   const usados = ([] as Item[]).concat(...planoExame(d).map((r) => r.items));
-  const depois = ['obst1t', 'exames', 'rotina'].map((id) => (id === 'obst1t' ? Object.assign({}, get(id), { items: get(id).items.filter((it) => !usados.includes(it)) }) : get(id)));
+  const depois = ['obst1t', 'exames'].map((id) => (id === 'obst1t' ? Object.assign({}, get(id), { items: get(id).items.filter((it) => !usados.includes(it)) }) : get(id)));
   const reuso = ([] as string[]).concat(...GS_REUSO.map((r) => r[1])).map(gsReuso).filter((x): x is Item => !!x);
   const gsit = get('gestsub').items, pid = (it: Item) => pidDe(it) as string;
   const byId = (id: string) => (/^gs_/.test(id) ? gsit.find((it) => pid(it) === id) : gsReuso(id));
