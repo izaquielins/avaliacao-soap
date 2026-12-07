@@ -10,7 +10,7 @@ function vigiarErros(page: Page): string[] {
   page.on('console', (m) => { if (m.type() === 'error' && !/kaspersky|504|extension/i.test(m.text())) erros.push(m.text()); });
   return erros;
 }
-async function entrar(page: Page, email = 'teste@exemplo.com', senha = 'vegetal') {
+async function entrar(page: Page, email = 'teste@exemplo.com', senha = 'pipoca') {
   await page.goto('/');
   await page.locator('input[name=email]').fill(email);
   await page.locator('input[name=senha]').fill(senha);
@@ -36,13 +36,13 @@ test.describe('acesso', () => {
     await expect(page.locator('.splash')).toHaveCount(0); // some quando o app inicia
     await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
 
-    await entrar(page, 'fulano', 'vegetal');
+    await entrar(page, 'fulano', 'pipoca');
     await expect(page.locator('.loginerro')).toHaveText('Informe um e-mail válido.');
     await page.locator('input[name=email]').fill('fulano@teste.com');
     await page.locator('input[name=senha]').fill('errada');
     await page.getByRole('button', { name: 'Entrar' }).click();
     await expect(page.locator('.loginerro')).toHaveText('E-mail ou senha incorretos.');
-    await page.locator('input[name=senha]').fill('vegetal');
+    await page.locator('input[name=senha]').fill('pipoca');
     await page.getByRole('button', { name: 'Entrar' }).click();
     await expect(page.locator('.sessao')).toContainText('fulano@teste.com');
 

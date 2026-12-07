@@ -7,7 +7,7 @@ O profissional preenche o formulário, e o app monta o texto corrido (Subjetivo,
 
 ## Acesso de teste
 
-O app abre com uma tela de login de **teste**: qualquer e-mail válido e a senha `vegetal`. A sessão dura até fechar a aba, e **Sair** apaga o formulário.
+O app abre com uma tela de login de **teste**: qualquer e-mail válido e a senha `pipoca`. A sessão dura até fechar a aba, e **Sair** apaga o formulário.
 Isso **não é segurança**, porque o app roda todo no navegador e a checagem pode ser contornada. Para restringir o acesso de verdade, use um serviço de contas (ex.: Supabase Auth) ou a proteção de acesso do Netlify.
 
 ## Tecnologia

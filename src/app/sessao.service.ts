@@ -4,7 +4,7 @@ import { Injectable, signal } from '@angular/core';
    O app roda todo no navegador; quem quiser consegue ler este código e pular a tela de login.
    Para restringir o acesso de verdade, use um serviço de contas (ex.: Supabase Auth) ou a
    proteção de acesso do Netlify. A senha fica guardada como hash SHA-256, não em texto. */
-const HASH_SENHA = '38f44036ae68efe76e87d7a71834a272485989cd33c0ddc2b832dc5521bc3cde';
+const HASH_SENHA = '893a69236c0d41179cd6a33ccfdcad118178d66f945fa916dd94f1e939e8216b';
 const CHAVE = 'soapp.sessao';
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
